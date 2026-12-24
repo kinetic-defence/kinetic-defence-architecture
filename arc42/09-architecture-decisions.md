@@ -26,9 +26,10 @@ Each important decision has an architecture decision record (ADR): a short note 
 | [0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md) | Cilium owns L3/L4 policy and Envoy owns L7 policy | Proposed |
 | [0004](../adr/0004-opentofu-and-no-consul.md) | OpenTofu replaces Terraform, and Consul is left out | Proposed |
 | [0005](../adr/0005-ci-pipeline-not-awx.md) | The CI pipeline runs deployments, not AWX | Proposed |
-| [0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md) | Reuse open-source projects and write mainly glue code | Proposed |
-| [0007](../adr/0007-write-our-own-code-only-in-rust.md) | Write our own code only in Rust | Proposed |
-| [0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md) | Document the architecture with arc42, C4 and adr-tools | Proposed |
+| [0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md) | Reuse open-source projects and write mainly glue code | Accepted |
+| [0007](../adr/0007-write-our-own-code-only-in-rust.md) | Write our own code only in Rust | Accepted |
+| [0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md) | Document the architecture with arc42, C4 and adr-tools | Accepted |
+| [0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) | Build virtual machine hosts from immutable Kairos images | Proposed |
 
 ## 9.2 What a status means
 

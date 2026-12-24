@@ -14,11 +14,11 @@ date: 2026-12-24
 
 # Layers and projects
 
-Each KINETIC layer has one document with its purpose, projects, requirements, failures and limits. This page lists the projects of all seven. They are the **initial selection**: proposed, not deployed or tested here.
+Each KINETIC layer has one document with its purpose, projects, requirements, failures and limits. This page lists the projects of all seven. They are the **initial selection**: chosen, but not deployed or tested here.
 
 | Layer | Projects |
 | :-- | :-- |
-| **K** [Kernel](kernel.md) (layer 5) | [Gitleaks](https://github.com/gitleaks/gitleaks), [Trivy](https://trivy.dev/), [cosign](https://www.sigstore.dev/), [Kyverno](https://kyverno.io/), [Tetragon](https://tetragon.io/) |
+| **K** [Kernel](kernel.md) (layer 5) | [Gitleaks](https://github.com/gitleaks/gitleaks), [Trivy](https://trivy.dev/), [cosign](https://www.sigstore.dev/), [Kyverno](https://kyverno.io/), [Tetragon](https://tetragon.io/), [Kairos](https://kairos.io/) |
 | **I** [Identity](identity.md) (layer 2) | [SPIRE](https://spiffe.io/), [OpenBao](https://openbao.org/) |
 | **N** [Network](network.md) (layer 4) | [Cilium](https://cilium.io/), [Calico](https://www.tigera.io/project-calico/) |
 | **E** [Edge](edge.md) (layer 1) | [Envoy](https://www.envoyproxy.io/), [Coraza](https://coraza.io/), [Keycloak](https://www.keycloak.org/), [NetBird](https://netbird.io/), [FreeRADIUS](https://www.freeradius.org/) |
@@ -28,7 +28,7 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *To confirm* marks a project added later to fill a role that had none: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic. The maintainer has not confirmed those.
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, and Kairos builds the hosts. How Kairos is used is still proposed, in [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md).
 - **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost ([Telemetry](telemetry.md#limits)).
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 

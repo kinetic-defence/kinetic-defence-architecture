@@ -26,7 +26,7 @@ Expose as little as possible, and verify every user and request that enters.
 | <a href="https://www.envoyproxy.io/"><img src="../assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> | [Envoy](https://www.envoyproxy.io/) | Terminates TLS and limits request rates at the entrance | Apache-2.0 | Initial |
 |  | [Coraza](https://coraza.io/) | Web application firewall inside Envoy, with the OWASP Core Rule Set | Apache-2.0 | Initial |
 | <a href="https://www.keycloak.org/"><img src="../assets/logos/keycloak.svg" alt="Keycloak logo" height="32"></a> | [Keycloak](https://www.keycloak.org/) | Signs users in, with passkeys or other phishing-resistant methods | Apache-2.0 | Initial |
-|  | [NetBird](https://netbird.io/) | The only access path to management interfaces, over WireGuard | BSD-3-Clause; AGPL-3.0 for the management, signal and relay services | To confirm |
+|  | [NetBird](https://netbird.io/) | The only access path to management interfaces, over WireGuard | BSD-3-Clause; AGPL-3.0 for the management, signal and relay services | Added |
 |  | [FreeRADIUS](https://www.freeradius.org/) | Admits wired and wireless clients to the network | GPL-2.0 | Initial |
 
 An **outbound proxy** is also needed, to allow named destinations only. The project is not chosen.

@@ -61,6 +61,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 scanners = container "Build checks" "Find secrets and vulnerabilities, and sign images." "Gitleaks, Trivy, cosign"
                 admission = container "Admission control" "Refuses unsigned images and unsafe settings." "Kyverno"
                 tetragon = container "Runtime enforcement" "Watches and blocks processes, files and connections." "Tetragon, eBPF"
+                hosts = container "Host image" "Immutable operating system of virtual machines and cluster nodes. Replaced, not changed." "Kairos"
             }
             group "6. Telemetry" {
                 zeek = container "Network sensor" "Records metadata at zone boundaries." "Zeek"
@@ -79,8 +80,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 }
                 pipeline = container "CI pipeline" "Renders, tests and deploys approved changes." "CI runners"
                 batfish = container "Network validation" "Checks reachability and shadowed rules before deployment." "Batfish"
-                ansible = container "Host and device deployment" "Applies configuration to devices and hosts." "Ansible"
-                tofu = container "Cloud deployment" "Applies cloud networks and security groups." "OpenTofu"
+                ansible = container "Host and device deployment" "Applies configuration to devices, and to hosts without Kairos." "Ansible"
+                tofu = container "Cloud deployment" "Applies cloud networks, security groups and virtual machines." "OpenTofu"
                 gitops = container "Cluster deployment" "Applies cluster policy from Git." "GitOps controller, product not chosen" {
                     tags "Undecided"
                 }
@@ -96,6 +97,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             cilium -> workloads "Limits connections of" "eBPF"
             admission -> workloads "Admits or refuses" "Admission webhook"
             proxy -> workloads "Passes allowed requests to" "HTTP, local"
+            hosts -> workloads "Runs" "Linux"
             egress -> destinations "Forwards allowed traffic to" "HTTPS"
             nac -> devices "Admits clients on" "RADIUS"
 
@@ -112,6 +114,9 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             pipeline -> spireServer "Applies registrations to" "gRPC"
             pipeline -> ansible "Runs" "CLI"
             pipeline -> tofu "Runs" "CLI"
+            pipeline -> hosts "Builds and signs" "OCI image"
+            tofu -> hosts "Creates virtual machines from" "Cloud or hypervisor API"
+            gitops -> hosts "Upgrades cluster nodes to" "Kubernetes API"
             ansible -> devices "Configures" "SSH, NETCONF"
             nautobot -> devices "Compares intended with actual configuration of" "SSH, NETCONF"
             tofu -> cloud "Provisions" "Cloud APIs"
@@ -163,7 +168,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "PolicyPath" "How policy changes reach enforcement." {
-            include engineer approver kinetic.access kinetic.nautobot kinetic.git kinetic.pipeline kinetic.scanners kinetic.batfish kinetic.secrets kinetic.ansible kinetic.tofu kinetic.gitops devices cloud kinetic.cilium kinetic.tetragon kinetic.admission kinetic.gateway kinetic.opa
+            include engineer approver kinetic.access kinetic.nautobot kinetic.git kinetic.pipeline kinetic.scanners kinetic.batfish kinetic.secrets kinetic.ansible kinetic.tofu kinetic.gitops kinetic.hosts devices cloud kinetic.cilium kinetic.tetragon kinetic.admission kinetic.gateway kinetic.opa
             autoLayout lr
         }
         dynamic kinetic "Request" "One user request, from the edge to the application." {

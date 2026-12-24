@@ -28,6 +28,7 @@ Part of the [arc42 documentation](README.md).
 | Fail closed | When a control fails, requests are refused |
 | GitOps | A controller applies what is in Git, and corrects differences |
 | Glue code | Code that connects two projects without being a control itself |
+| Immutable host image | An operating system that is read-only while it runs, and is replaced as a whole to change it |
 | Intent | What should exist and be allowed, as opposed to what is configured now |
 | L3/L4, L7 | Network layers. L3/L4 is about addresses and ports, L7 about the content of requests such as HTTP |
 | LSM | Linux Security Modules: the kernel's hooks for refusing an action |

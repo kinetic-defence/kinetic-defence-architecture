@@ -18,7 +18,7 @@ Part of the [arc42 documentation](README.md).
 
 KINETIC Defence is an open-source reference architecture for defence in depth. This section says which problem it addresses and what matters most in its design.
 
-**Status:** first draft. Every decision is proposed. Nothing is built or tested.
+**Status:** first draft. ADRs 0006 to 0008 are accepted, and all other decisions are proposed. Nothing is built or tested.
 
 ## 1.1 The problem and the answer
 
@@ -30,7 +30,7 @@ KINETIC Defence is an open-source reference architecture for defence in depth. T
 
 ## 1.2 Requirements overview
 
-KINETIC has 36 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
+KINETIC has 39 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
 
 1. limit what is reachable, and verify every user and request that enters;
 2. give each workload a provable, short-lived identity;

@@ -30,9 +30,9 @@ Tell a person quickly when a layer fails, and make recovery possible.
 | <a href="https://github.com/cilium/hubble"><img src="../assets/logos/cilium.svg" alt="Hubble logo" height="32"></a> | [Hubble](https://github.com/cilium/hubble) | Records flows between workloads. Part of Cilium, so shown with its logo | Apache-2.0 | Initial |
 | <a href="https://prometheus.io/"><img src="../assets/logos/prometheus.svg" alt="Prometheus logo" height="32"></a> | [Prometheus](https://prometheus.io/) | Collects metrics and raises alerts | Apache-2.0 | Initial |
 |  | [Grafana](https://grafana.com/oss/grafana/) | Dashboards and alerts for people | AGPL-3.0 | Initial |
-| <a href="https://wazuh.com/"><img src="../assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | [Wazuh](https://wazuh.com/) | Correlates logs and events | GPL-2.0; AGPL-3.0-or-later for the engine | To confirm |
+| <a href="https://wazuh.com/"><img src="../assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | [Wazuh](https://wazuh.com/) | Correlates logs and events | GPL-2.0; AGPL-3.0-or-later for the engine | Added |
 |  | [Mattermost](https://mattermost.com/) | Delivers alerts and approvals to people | **Mixed, see limits.** Source AGPL-3.0, enterprise parts not open source | Initial |
-|  | [restic](https://restic.net/) | Backups, with one copy that production credentials cannot delete | BSD-2-Clause | To confirm |
+|  | [restic](https://restic.net/) | Backups, with one copy that production credentials cannot delete | BSD-2-Clause | Added |
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
