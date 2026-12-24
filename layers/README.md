@@ -36,7 +36,7 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## Roles filled on 24 December 2026
 
-These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project.
+These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project except the last, which is proposed.
 
 | Role | Choice | Decision | Status |
 | :-- | :-- | :-- | :-- |
@@ -49,5 +49,6 @@ These roles had no project, or a new project was asked for. The maintainer has a
 | Storage of metrics and logs | VictoriaMetrics and VictoriaLogs, instead of Prometheus | [ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md) | Accepted |
 | Alternative to Forgejo | GitLab, under conditions | [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Accepted |
 | Incident response workflows | None yet. Kogito is the first candidate | [ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Accepted |
+| Continuous testing of every layer | Atomic Red Team, Chaos Mesh, and ARTEX with Strix in a closed range | [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | Proposed |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.
