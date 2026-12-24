@@ -23,21 +23,21 @@ Each important decision has an **architecture decision record** (ADR): a short n
 
 | ADR | Decision | Status |
 | :-- | :-- | :-- |
-| [0001](../adr/0001-seven-layers-named-kinetic.md) | Defence in depth is organised as seven layers named KINETIC | Proposed |
-| [0002](../adr/0002-nautobot-is-the-network-source-of-truth.md) | Nautobot is the source of truth for the network and L4 firewall intent, and Git for all other policy | Proposed |
-| [0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md) | Cilium owns L3/L4 policy and Envoy owns L7 policy | Proposed |
-| [0004](../adr/0004-opentofu-and-no-consul.md) | OpenTofu replaces Terraform, and Consul is left out | Proposed |
-| [0005](../adr/0005-ci-pipeline-not-awx.md) | The CI pipeline runs deployments, not AWX | Proposed |
+| [0001](../adr/0001-seven-layers-named-kinetic.md) | Defence in depth is organised as seven layers named KINETIC | Accepted |
+| [0002](../adr/0002-nautobot-is-the-network-source-of-truth.md) | Nautobot is the source of truth for the network and L4 firewall intent, and Git for all other policy | Accepted |
+| [0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md) | Cilium owns L3/L4 policy and Envoy owns L7 policy | Accepted |
+| [0004](../adr/0004-opentofu-and-no-consul.md) | OpenTofu replaces Terraform, and Consul is left out | Accepted |
+| [0005](../adr/0005-ci-pipeline-not-awx.md) | The CI pipeline runs deployments, not AWX | Accepted |
 | [0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md) | Reuse open-source projects and write mainly glue code | Accepted |
 | [0007](../adr/0007-write-our-own-code-only-in-rust.md) | Write our own code only in Rust | Accepted |
 | [0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md) | Document the architecture with arc42, C4 and adr-tools | Accepted |
 | [0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) | Build virtual machine hosts from immutable Kairos images | Proposed |
 | [0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Send outbound traffic through Envoy as a separate outbound proxy | Proposed |
 | [0011](../adr/0011-deploy-to-clusters-with-flux.md) | Deploy to clusters with Flux | Proposed |
-| [0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Host Git, the pipeline and the registry with Forgejo | Proposed |
+| [0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Host Git, the pipeline and the registry with Forgejo | Accepted |
 | [0013](../adr/0013-run-envoy-without-a-service-mesh-first.md) | Run Envoy without a service mesh first | Proposed |
 | [0014](../adr/0014-one-spiffe-trust-domain-per-environment.md) | Use one SPIFFE trust domain per environment, with short lifetimes | Proposed |
-| [0015](../adr/0015-five-zones-with-default-deny-between-them.md) | Divide the environment into five zones, with default deny between them | Proposed |
+| [0015](../adr/0015-five-zones-with-default-deny-between-them.md) | Divide the environment into five zones, with default deny between them | Accepted |
 | [0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) | Decide for each kind of component how it fails | Proposed |
 
 ### How they depend on each other
@@ -67,11 +67,13 @@ flowchart BT
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A6,A7,A8 h
-    class A1,A2,A3,A4,A5,A9,A10,A11,A12,A13,A14,A15,A16 k
+    class A1,A2,A3,A4,A5,A6,A7,A8,A12,A15 h
+    class A9,A10,A11,A13,A14,A16 k
 ```
 
-A sensible order to decide in: 0001 to 0005 first, then 0015 and 0012, then 0011 and 0014, and the rest after them.
+Six are left to decide. A sensible order: 0011 first, then 0014, then 0010 and 0013. 0016 can be decided at any time. 0009 waits for a test on a virtual machine.
+
+0002 and 0012 were accepted with tests still open. Each record names them under Verification.
 
 ## 9.2 What a status means
 

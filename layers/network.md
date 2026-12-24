@@ -29,7 +29,7 @@ Allow only listed connections, so that one compromised system cannot reach the r
 | <a href="https://cilium.io/"><img src="../assets/logos/cilium.svg" alt="Cilium logo" height="32"></a> | [Cilium](https://cilium.io/) | Default deny at L3/L4 by workload identity, and encryption between nodes | Apache-2.0 | Initial |
 |  | [Calico](https://www.tigera.io/project-calico/) | Option for hosts outside Kubernetes | Apache-2.0 | Initial |
 
-**Firewalls and routers** separate the zones, with rules from Nautobot. They are what an environment already has, not a project that KINETIC selects. The [five zones](../adr/0015-five-zones-with-default-deny-between-them.md) and the [flow matrix](../arc42/07-deployment-view.md#73-who-may-talk-to-whom) are proposed.
+**Firewalls and routers** separate the zones, with rules from Nautobot. They are what an environment already has, not a project that KINETIC selects. The [five zones](../adr/0015-five-zones-with-default-deny-between-them.md) and the [flow matrix](../arc42/07-deployment-view.md#73-who-may-talk-to-whom) say which zones may connect.
 
 The [project list](README.md) explains the columns and why some logos are missing.
 

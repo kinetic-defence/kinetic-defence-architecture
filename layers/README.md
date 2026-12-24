@@ -30,19 +30,19 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, and Kairos builds the hosts. How Kairos is used is still proposed, in [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md). *Proposed* projects are not confirmed yet.
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, and Forgejo hosts Git, the pipeline and the registry. How Kairos is used is still proposed, in [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md). *Proposed* projects are not confirmed yet.
 - **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost ([Telemetry](telemetry.md#limits)).
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 
-## Roles proposed on 24 December 2026
+## Roles filled on 24 December 2026
 
-These roles had no project. Each now has a proposal that waits for the maintainer.
+These roles had no project. One choice is accepted, and the others wait for the maintainer.
 
-| Role | Proposal | Decision |
-| :-- | :-- | :-- |
-| Outbound proxy | Envoy, as a separate deployment | [ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md) |
-| GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) |
-| Git hosting, pipeline and registry | Forgejo | [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) |
-| Export of network intent | Our own Rust program | [Section 5.4](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) |
+| Role | Choice | Decision | Status |
+| :-- | :-- | :-- | :-- |
+| Outbound proxy | Envoy, as a separate deployment | [ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Proposed |
+| GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) | Proposed |
+| Git hosting, pipeline and registry | Forgejo | [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Accepted |
+| Export of network intent | Our own Rust program | [Section 5.4](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) | Designed, not written |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

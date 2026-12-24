@@ -14,7 +14,7 @@ date: 2026-12-24
 
 # KINETIC architecture (arc42)
 
-The documentation follows the twelve sections of [arc42](https://arc42.org/overview), a common outline for describing a system ([ADR-0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md)). It describes one **proposed** target design. **Gap** marks content that does not exist yet.
+The documentation follows the twelve sections of [arc42](https://arc42.org/overview), a common outline for describing a system ([ADR-0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md)). It describes one target design. [Section 9](09-architecture-decisions.md) shows which decisions are accepted, and which are only **proposed**. **Gap** marks content that does not exist yet.
 
 ## Choose your way in
 
