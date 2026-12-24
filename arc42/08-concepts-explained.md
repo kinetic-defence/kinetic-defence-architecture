@@ -36,8 +36,9 @@ flowchart TB
     W --> P["Policy as code and GitOps<br/>how rules are changed"]
     H --> P
     P --> R["Telemetry and recovery<br/>notice, and repair"]
+    R --> Q["Testing the layers<br/>does it really hold?"]
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
-    class A,B,C,S,T,W,N,E,H,P,R k
+    class A,B,C,S,T,W,N,E,H,P,R,Q k
 ```
 
 ## Defence in depth
@@ -359,6 +360,24 @@ A door lock can fail in two ways: stuck shut or stuck open. So can every control
 | **Fail loud** | Let traffic continue, and tell a person | Systems that watch |
 
 [ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) decides which component does what, and [section 6.8](06-runtime-view.md#68-when-a-part-stops) shows the effect.
+
+## Testing the layers
+
+**The problem.** Seven layers on paper prove nothing. A rule may be missing, or two layers may share a weakness that nobody noticed.
+
+**The idea.** Attack your own system, regularly and with permission, and look at what stops you. There are three ways, and each answers another question:
+
+| Way | Comparable to | Question |
+| :-- | :-- | :-- |
+| **Known technique** | Trying each door handle on a list | Does this control still work? |
+| **Failure**, also called fault injection | Taking one lock off, then trying the door behind it | What is left when this part is gone? |
+| **Autonomous attacker**, a program that chooses its own steps | Hiring a burglar | Is there a way in that is not on the list? |
+
+The first two give the same result each time, so a change in the result means that the defence changed. The third does not. If it gets in, there is a gap. If it does not, it may just have had a bad day.
+
+**In KINETIC:** the first two run in the test environment. The third uses tools that criminals use as well, so it runs only in a **closed range**: a copy with invented data and no way out ([section 7.6](07-deployment-view.md#76-where-the-tests-run)). The attacker does not mark its own work. Telemetry does ([ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md)).
+
+**What it does not do:** tests show that gaps exist, never that there are none.
 
 ## Test yourself
 

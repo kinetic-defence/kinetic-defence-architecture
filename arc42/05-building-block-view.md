@@ -39,6 +39,8 @@ flowchart LR
 
 A *root of trust* is special: the others believe what it says. There are few, and they are protected most.
 
+The test tools stand outside this picture. They attack a copy of the design, and are never part of the running one ([ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md)).
+
 ## 5.2 Layer by layer
 
 In these diagrams blue is a part of KINETIC, dark blue is a person or a source of truth, green is our own code, and grey is outside KINETIC. The dashed frames are the layers.
@@ -189,6 +191,7 @@ graph LR
 
     end
 
+    28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
     50-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
     42-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
     54-. "<div>Applies workload<br />registrations to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->16
@@ -197,7 +200,6 @@ graph LR
     13-. "<div>Gets certificates from</div><div style='font-size: 70%'>[SDS, Unix socket]</div>" .->17
     17-. "<div>Attests to and gets<br />identities from</div><div style='font-size: 70%'>[gRPC]</div>" .->16
     16-. "<div>Gets its signing certificate<br />from</div><div style='font-size: 70%'>[gRPC]</div>" .->15
-    28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
 
   end
 ```
@@ -421,6 +423,7 @@ graph LR
 
     end
 
+    28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
     49-. "<div>Builds</div><div style='font-size: 70%'>[OCI image]</div>" .->31
     53-. "<div>Creates virtual machines from</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->31
     54-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->48
@@ -432,7 +435,6 @@ graph LR
     31-. "<div>Runs</div><div style='font-size: 70%'>[Linux]</div>" .->5
     49-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->28
     49-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->48
-    28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
 
   end
 ```
@@ -583,6 +585,8 @@ graph LR
     style 2 fill:#162436,stroke:#0f1925,color:#ffffff
     3["<div style='font-weight: bold'>Approver</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Reviews and approves changes.<br />Not the person who proposed<br />them.</div>"]
     style 3 fill:#162436,stroke:#0f1925,color:#ffffff
+    5["<div style='font-weight: bold'>Protected workloads</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>The applications and data<br />that KINETIC protects.</div>"]
+    style 5 fill:#475569,stroke:#313b49,color:#ffffff
     6["<div style='font-weight: bold'>Firewalls and network devices</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Enforce the zone rules that<br />KINETIC deploys.</div>"]
     style 6 fill:#475569,stroke:#313b49,color:#ffffff
     7["<div style='font-weight: bold'>Cloud platforms</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Networks, security groups and<br />accounts that KINETIC<br />provisions.</div>"]
@@ -614,16 +618,25 @@ graph LR
         style 53 fill:#1d4ed8,stroke:#143697,color:#ffffff
         54["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
         style 54 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        55["<div style='font-weight: bold'>Resilience tests</div><div style='font-size: 70%; margin-top: 0px'>[Container: Atomic Red Team, Chaos Mesh]</div><div style='font-size: 80%; margin-top:10px'>Try known techniques and<br />remove parts. Test<br />environment only.</div>"]
+        style 55 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        56["<div style='font-weight: bold'>Autonomous attacker</div><div style='font-size: 70%; margin-top: 0px'>[Container: ARTEX, Strix]</div><div style='font-size: 80%; margin-top:10px'>Looks for ways in that nobody<br />listed. Closed range only.</div>"]
+        style 56 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
+    47-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->50
     50-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->52
     50-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->53
     52-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
     42-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
     53-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
     54-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->48
+    54-. "<div>Schedules</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->55
+    53-. "<div>Creates and destroys the host<br />of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->56
+    55-. "<div>Attacks a test copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
+    56-. "<div>Attacks an invented copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
     2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->42
     2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->47
     3-. "<div>Approves changes in</div><div style='font-size: 70%'>[HTTPS]</div>" .->47
@@ -633,14 +646,15 @@ graph LR
     47-. "<div>Hands proposed changes to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->49
     49-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->51
     49-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->48
-    47-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->50
 
   end
 ```
 
 <!-- /c4:IntentLayer -->
 
-Note the two kinds of runners. The ones that test unapproved changes cannot deploy. More: [Intent](../layers/intent.md).
+Note the two kinds of runners. The ones that test unapproved changes cannot deploy.
+
+The **resilience tests** and the **autonomous attacker** touch copies of the workloads only: the first in the test environment, the second in a closed range ([section 7.6](07-deployment-view.md#76-where-the-tests-run)). More: [Intent](../layers/intent.md).
 
 ### All parts together
 
@@ -786,10 +800,16 @@ graph LR
         style 53 fill:#1d4ed8,stroke:#143697,color:#ffffff
         54["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
         style 54 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        55["<div style='font-weight: bold'>Resilience tests</div><div style='font-size: 70%; margin-top: 0px'>[Container: Atomic Red Team, Chaos Mesh]</div><div style='font-size: 80%; margin-top:10px'>Try known techniques and<br />remove parts. Test<br />environment only.</div>"]
+        style 55 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        56["<div style='font-weight: bold'>Autonomous attacker</div><div style='font-size: 70%; margin-top: 0px'>[Container: ARTEX, Strix]</div><div style='font-size: 80%; margin-top:10px'>Looks for ways in that nobody<br />listed. Closed range only.</div>"]
+        style 56 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
+    28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
+    47-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->50
     50-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
     50-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->52
     50-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->53
@@ -810,6 +830,10 @@ graph LR
     54-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->26
     54-. "<div>Applies workload<br />registrations to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->16
     54-. "<div>Upgrades cluster nodes to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->31
+    54-. "<div>Schedules</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->55
+    53-. "<div>Creates and destroys the host<br />of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->56
+    55-. "<div>Attacks a test copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
+    56-. "<div>Attacks an invented copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
     33-. "<div>Reads flows from</div><div style='font-size: 70%'>[gRPC]</div>" .->27
     33-. "<div>Writes flows for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
     30-. "<div>Writes events for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
@@ -871,8 +895,6 @@ graph LR
     49-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->28
     49-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->51
     49-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->48
-    28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    47-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->50
 
   end
 ```

@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on all 21 ADRs: 19 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
+**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on all 22 ADRs: 20 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
 
 ## Principles
 
@@ -29,7 +29,7 @@ The maintainer has confirmed all projects. No project has been deployed or teste
 | **N** | [Network](layers/network.md) | <a href="https://cilium.io/"><img src="assets/logos/cilium.svg" alt="Cilium logo" height="32"></a> | Cilium, Calico |
 | **E** | [Edge](layers/edge.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.keycloak.org/"><img src="assets/logos/keycloak.svg" alt="Keycloak logo" height="32"></a> | Envoy, Coraza, Keycloak, NetBird, FreeRADIUS |
 | **T** | [Telemetry](layers/telemetry.md) | <a href="https://opentelemetry.io/"><img src="assets/logos/opentelemetry.svg" alt="OpenTelemetry logo" height="32"></a> <a href="https://wazuh.com/"><img src="assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | Zeek, Hubble, OpenTelemetry Collector, VictoriaMetrics, VictoriaLogs, Grafana, Wazuh, Mattermost, restic |
-| **I** | [Intent](layers/intent.md) | <a href="https://git-scm.com/"><img src="assets/logos/git.svg" alt="Git logo" height="32"></a> <a href="https://forgejo.org/"><img src="assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> <a href="https://fluxcd.io/"><img src="assets/logos/flux.svg" alt="Flux logo" height="32"></a> <a href="https://opentofu.org/"><img src="assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | Nautobot, Git, Forgejo (or GitLab), Flux, Batfish, Ansible, OpenTofu |
+| **I** | [Intent](layers/intent.md) | <a href="https://git-scm.com/"><img src="assets/logos/git.svg" alt="Git logo" height="32"></a> <a href="https://forgejo.org/"><img src="assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> <a href="https://fluxcd.io/"><img src="assets/logos/flux.svg" alt="Flux logo" height="32"></a> <a href="https://opentofu.org/"><img src="assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | Nautobot, Git, Forgejo (or GitLab), Flux, Batfish, Ansible, OpenTofu. For tests only: Atomic Red Team, Chaos Mesh, ARTEX, Strix |
 | **C** | [Control](layers/control.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.openpolicyagent.org/"><img src="assets/logos/open-policy-agent.svg" alt="Open Policy Agent (OPA) logo" height="32"></a> | Envoy, Cilium, Open Policy Agent (OPA) |
 
 [Layers and projects](layers/README.md) gives the purpose and licence of each. A logo is shown only where its owner's published terms allow it, so a missing logo says nothing about the project.

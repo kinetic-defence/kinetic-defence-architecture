@@ -43,6 +43,7 @@ flowchart TB
 | One source of truth for each item | [Ownership table](../layers/intent.md#ownership) |
 | Policy as reviewed code | [Explanation](08-concepts-explained.md#policy-as-code-and-gitops), [ADR-0005](../adr/0005-ci-pipeline-not-awx.md), [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) |
 | How each part fails | [Section 6.8](06-runtime-view.md#68-when-a-part-stops), [ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) |
+| Tests that each layer holds, and the next one after it | [Explanation](08-concepts-explained.md#testing-the-layers), [threat model](08-threat-model.md#how-each-row-is-tested), [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) |
 | Rust for our own code | [ADR-0007](../adr/0007-write-our-own-code-only-in-rust.md) |
 
 ## Checks for Rust code
