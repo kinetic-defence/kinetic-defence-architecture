@@ -31,9 +31,9 @@ Tell a person quickly when a layer fails, and make recovery possible.
 | :-: | :-- | :-- | :-- | :-- |
 |  | [Zeek](https://zeek.org/) | Records network metadata at zone boundaries | BSD-3-Clause | Initial |
 | <a href="https://github.com/cilium/hubble"><img src="../assets/logos/cilium.svg" alt="Hubble logo" height="32"></a> | [Hubble](https://github.com/cilium/hubble) | Records flows between workloads. Part of Cilium, so shown with its logo | Apache-2.0 | Initial |
-| <a href="https://opentelemetry.io/"><img src="../assets/logos/opentelemetry.svg" alt="OpenTelemetry logo" height="32"></a> | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) | Reads logs and metrics on every node, removes secrets, and sends them to a gateway in the Telemetry zone ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md)) | Apache-2.0 | Proposed |
-|  | [VictoriaMetrics](https://victoriametrics.com/) | Stores metrics ([ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)) | Apache-2.0. **Open core, see limits** | Proposed |
-|  | [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) | Stores logs and events, and by default lets nobody delete them (ADR-0019) | Apache-2.0. **Open core, see limits** | Proposed |
+| <a href="https://opentelemetry.io/"><img src="../assets/logos/opentelemetry.svg" alt="OpenTelemetry logo" height="32"></a> | [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) | Reads logs and metrics on every node, removes secrets, and sends them to a gateway in the Telemetry zone ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md)) | Apache-2.0 | Added |
+|  | [VictoriaMetrics](https://victoriametrics.com/) | Stores metrics ([ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)) | Apache-2.0. **Open core, see limits** | Added |
+|  | [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) | Stores logs and events, and by default lets nobody delete them (ADR-0019) | Apache-2.0. **Open core, see limits** | Added |
 |  | [Grafana](https://grafana.com/oss/grafana/) | Reads both stores, and gives people dashboards and alerts | AGPL-3.0 | Initial |
 | <a href="https://wazuh.com/"><img src="../assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | [Wazuh](https://wazuh.com/) | Correlates security events, when Grafana's alerts are not enough | GPL-2.0; AGPL-3.0-or-later for the engine | Added |
 |  | [Mattermost](https://mattermost.com/) | Delivers alerts and approvals to people | **Mixed, see limits.** Source AGPL-3.0, enterprise parts not open source | Initial |
@@ -41,7 +41,7 @@ Tell a person quickly when a layer fails, and make recovery possible.
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
-**Prometheus** was in the initial selection. ADR-0019 proposes to leave it out, because the Collector and VictoriaMetrics do its work. Its format for metrics stays in use.
+**Prometheus** was in the initial selection. ADR-0019 leaves it out, because the Collector and VictoriaMetrics do its work. Its format for metrics stays in use.
 
 ## How the parts work together
 

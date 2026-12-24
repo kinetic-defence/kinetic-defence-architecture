@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on ADRs 0001 to 0017: 15 are accepted, 0003 is superseded and 0013 is rejected. ADRs 0018 to 0021 are proposed, and the design already shows what they would change. Nothing is built or tested.
+**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on all 21 ADRs: 19 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
 
 ## Principles
 
@@ -20,7 +20,7 @@ This repository holds the architecture: principles, requirements, decisions, C4 
 
 ## The layers and their projects
 
-The maintainer has confirmed all projects except four that wait for a decision: the OpenTelemetry Collector, VictoriaMetrics, VictoriaLogs and GitLab. No project has been deployed or tested here.
+The maintainer has confirmed all projects. No project has been deployed or tested here.
 
 | | Layer | | Projects |
 | :-: | :-- | :-- | :-- |

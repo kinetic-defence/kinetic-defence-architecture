@@ -73,7 +73,7 @@ Independence is our first goal, so we looked for what the layers share. This mat
 | Cilium | Network, Control, Telemetry (Hubble) | Inside a cluster, connections and requests are open, and nobody sees it. We accepted this in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Envoy at the cluster borders, firewalls, Kyverno, and Zeek at the zone borders |
 | The Linux kernel | Network, Kernel | An attacker with kernel rights stops both | Signed host images, firewalls outside the host |
 | The pipeline and Forgejo | All | A harmful change reaches every layer | Second approval, signatures, separate runners |
-| OpenTelemetry Collector | Telemetry, and through it what every layer reports | Enforcement continues, but the signals from a node vanish together (proposed in [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md)) | An alert when a source goes silent, and Zeek, which does not pass through the nodes |
+| OpenTelemetry Collector | Telemetry, and through it what every layer reports | Enforcement continues, but the signals from a node vanish together ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md)) | An alert when a source goes silent, and Zeek, which does not pass through the nodes |
 | SPIRE | Edge, Identity, Control | No certificates, so no calls | One server in each cluster, and a repair within hours |
 
 [Risks R2, R5, R13, R17 and R18](11-risks-and-technical-debt.md) follow from this table.

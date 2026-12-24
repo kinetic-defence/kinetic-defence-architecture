@@ -16,7 +16,7 @@ date: 2026-12-24
 
 New to the subject? Read [the ideas behind the design](../arc42/08-concepts-explained.md) first.
 
-Each KINETIC layer has one document with its purpose, projects, requirements, failures and limits. This page lists the projects of all seven. They are chosen or proposed, but not deployed or tested here.
+Each KINETIC layer has one document with its purpose, projects, requirements, failures and limits. This page lists the projects of all seven. They are chosen, but not deployed or tested here.
 
 | Layer | Projects |
 | :-- | :-- |
@@ -30,13 +30,13 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, and Forgejo hosts Git, the pipeline and the registry. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used. *Proposed* projects were asked for by the maintainer later that day, and their role waits for a decision on ADRs 0018 to 0020.
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, Forgejo hosts Git, the pipeline and the registry, the OpenTelemetry Collector, VictoriaMetrics and VictoriaLogs carry and store telemetry, and GitLab is an alternative to Forgejo. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used.
 - **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost and the paid editions of VictoriaMetrics and VictoriaLogs ([Telemetry](telemetry.md#limits)), and parts of GitLab ([Intent](intent.md#limits)).
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 
 ## Roles filled on 24 December 2026
 
-These roles had no project, or a new project was asked for. The maintainer has accepted the first five.
+These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project.
 
 | Role | Choice | Decision | Status |
 | :-- | :-- | :-- | :-- |
@@ -45,9 +45,9 @@ These roles had no project, or a new project was asked for. The maintainer has a
 | GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) | Accepted |
 | Git hosting, pipeline and registry | Forgejo | [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Accepted |
 | Export of network intent | Our own Rust program | [Section 5.4](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) | Designed, not written |
-| Collection of telemetry | OpenTelemetry Collector | [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | Proposed |
-| Storage of metrics and logs | VictoriaMetrics and VictoriaLogs, instead of Prometheus | [ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md) | Proposed |
-| Alternative to Forgejo | GitLab, under conditions | [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Proposed |
-| Incident response workflows | None yet. Kogito is the first candidate | [ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Proposed |
+| Collection of telemetry | OpenTelemetry Collector | [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | Accepted |
+| Storage of metrics and logs | VictoriaMetrics and VictoriaLogs, instead of Prometheus | [ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md) | Accepted |
+| Alternative to Forgejo | GitLab, under conditions | [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Accepted |
+| Incident response workflows | None yet. Kogito is the first candidate | [ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Accepted |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

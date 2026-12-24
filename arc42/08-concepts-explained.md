@@ -344,7 +344,7 @@ The collector also **cleans**. Programs sometimes write a password into a log by
 
 Attackers who want a ransom also look for the backups. One copy must therefore be out of reach of every credential that production has, and restoring must be practised ([CISA's ransomware guide](https://www.cisa.gov/stopransomware/ransomware-guide) advises offline, encrypted and tested backups).
 
-**In KINETIC:** the OpenTelemetry Collector gathers, VictoriaMetrics and VictoriaLogs store, Grafana warns, and Wazuh correlates when that is not enough. restic keeps the copies. The first three are proposed. See [Telemetry](../layers/telemetry.md).
+**In KINETIC:** the OpenTelemetry Collector gathers, VictoriaMetrics and VictoriaLogs store, Grafana warns, and Wazuh correlates when that is not enough. restic keeps the copies. See [Telemetry](../layers/telemetry.md).
 
 **What it does not do:** seeing is not stopping. An alert that nobody reads has no effect.
 
