@@ -52,9 +52,9 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 Debt is something we know is not right yet, and must pay back.
 
 - The projects for the outbound proxy, Git hosting and cluster deployment are chosen from documentation, not from a trial.
-- ADRs 0002 and 0012 were accepted before their tests were done.
+- ADRs 0002, 0009 and 0012 were accepted before the tests that they name were done here.
 - Two connections are not verified: OpenBao with Forgejo's sign-in tokens, and Nautobot and Batfish from Rust.
 - SPIRE Controller Manager is labelled pre-production by its own project ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)).
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
-- Kairos hosts depend on a kernel choice that is not made or tested ([Kernel](../layers/kernel.md#limits)).
+- The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)).
 - The mapping of threats to layers has not been tested.

@@ -74,13 +74,13 @@ None is implemented or tested yet.
 - A signature proves who built an image, not that it is harmless.
 - A scanner is itself a supply-chain risk. Trivy's releases and GitHub Actions were compromised for some hours in March 2026. Pin it by digest or commit, and give its job no secrets.
 - **An immutable host is not a clean host.** By default Kairos keeps paths such as `/etc/systemd`, `/etc/ssh`, `/root`, `/home` and `/opt` across reboots. Watch them with Tetragon.
-- **Kairos can come with a kernel that does not fit Tetragon.** Its default base, Hadron, offers two. Read on 2026-12-24, the `cloud` kernel for VMs lacks options that Tetragon lists as required, among them `CONFIG_BPF_EVENTS` and `CONFIG_FTRACE_SYSCALLS`. The `default` kernel has those, and the BPF LSM, but not function error injection, so expect LSM hooks to work there and `Override` on kprobes not to. Test before choosing.
+- **Kairos can come with a kernel that does not fit Tetragon.** Its default base, Hadron, offers two. Read on 2026-12-24, the `cloud` kernel for VMs lacks options that Tetragon lists as required, among them `CONFIG_BPF_EVENTS` and `CONFIG_FTRACE_SYSCALLS`. The `default` kernel has those, and the BPF LSM, but not function error injection, so expect LSM hooks to work there and `Override` on kprobes not to. ADR-0009 therefore uses a general-purpose distribution that Kairos supports. Test its kernel too.
 - Kairos verifies image signatures only when configured, and only for images from a registry.
 - Kairos is a CNCF Sandbox project, the earliest maturity level.
 
 ## Open questions
 
 - Which kernel versions are in scope?
-- Which distribution is the base of the Kairos images: Hadron, or one the team already knows?
+- Which of the distributions that Kairos supports is the base of the images?
 - Which target platforms offer a virtual TPM, and does Trusted Boot work there with a cloud image? The Kairos guide describes an installation from ISO.
 - What do the agents cost in memory and CPU on the target hardware?

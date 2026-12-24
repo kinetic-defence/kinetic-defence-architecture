@@ -4,8 +4,9 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Rejected
 
+The maintainer rejected this record on 2026-12-24: use Cilium Service Mesh rather than Istio. [ADR-0017](0017-use-cilium-service-mesh-between-services.md) proposes how. The text below is kept as it was proposed.
 ## Context
 
 Each protected service has an Envoy proxy beside it, for mutual TLS and the service allowlist. The proxies can read their configuration from files, or from a control plane that manages all of them. A control plane plus its proxies is called a service mesh. It removes repeated work, but it is a new critical system.

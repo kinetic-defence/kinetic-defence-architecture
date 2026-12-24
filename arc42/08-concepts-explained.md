@@ -332,7 +332,7 @@ A door lock can fail in two ways: stuck shut or stuck open. So can every control
 | **Fail static** | Keep the last approved rules, and accept no new ones | Systems that manage rules |
 | **Fail loud** | Let traffic continue, and tell a person | Systems that watch |
 
-[ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) proposes which component does what, and [section 6.8](06-runtime-view.md#68-when-a-part-stops) shows the effect.
+[ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) decides which component does what, and [section 6.8](06-runtime-view.md#68-when-a-part-stops) shows the effect.
 
 ## Test yourself
 

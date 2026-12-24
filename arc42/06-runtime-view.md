@@ -288,7 +288,7 @@ The bottom box is there on purpose. No design prevents everything.
 
 ## 6.8 When a part stops
 
-[ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) proposes three behaviours: controls fail **closed**, management fails **static**, and telemetry fails **loud**. The effect:
+[ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) sets three behaviours: controls fail **closed**, management fails **static**, and telemetry fails **loud**. The effect:
 
 ![What keeps working when one part stops](../assets/diagrams/what-keeps-working.svg)
 

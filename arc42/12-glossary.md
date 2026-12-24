@@ -69,7 +69,7 @@ Part of the [arc42 documentation](README.md).
 | Pull request | A proposed change that others can read, test and approve before it counts |
 | Registry | The store for images and policy bundles |
 | Root of trust | The part that all others believe, and that must therefore be protected most |
-| Service mesh | Proxies beside every service, plus a central system that manages them |
+| Service mesh | Proxies that carry the calls between services, plus a central system that manages them. They run beside each service, or once per machine |
 | Shell | A program that takes typed commands. Attackers want one |
 | Source of truth | The one place that is right when two places disagree |
 | SPIFFE, SPIRE | SPIFFE is a standard for workload identity. SPIRE is a program that issues such identities. [Explained](08-concepts-explained.md#workload-identity) |

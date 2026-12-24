@@ -30,18 +30,18 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, and Forgejo hosts Git, the pipeline and the registry. How Kairos is used is still proposed, in [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md). *Proposed* projects are not confirmed yet.
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, and Forgejo hosts Git, the pipeline and the registry. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used.
 - **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost ([Telemetry](telemetry.md#limits)).
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 
 ## Roles filled on 24 December 2026
 
-These roles had no project. One choice is accepted, and the others wait for the maintainer.
+These roles had no project. The maintainer has accepted the three choices of a project.
 
 | Role | Choice | Decision | Status |
 | :-- | :-- | :-- | :-- |
-| Outbound proxy | Envoy, as a separate deployment | [ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Proposed |
-| GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) | Proposed |
+| Outbound proxy | Envoy, as a separate deployment | [ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Accepted |
+| GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) | Accepted |
 | Git hosting, pipeline and registry | Forgejo | [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Accepted |
 | Export of network intent | Our own Rust program | [Section 5.4](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) | Designed, not written |
 
