@@ -1,0 +1,43 @@
+---
+type: index
+scope: Architecture
+subject: "The seven KINETIC layers and the open-source projects used in each"
+artifact: layer-index
+status: proposed
+owner: "@atterdag"
+concepts: [defence-in-depth, licensing]
+tags: [architecture, kinetic, index]
+sources:
+  - "The licence file of each project, read in its repository on 2026-12-24"
+date: 2026-12-24
+---
+
+# Layers and projects
+
+Each KINETIC layer has one document with its purpose, projects, requirements, failures and limits. This page lists the projects of all seven. They are the **initial selection**: proposed, not deployed or tested here.
+
+| Layer | Projects |
+| :-- | :-- |
+| **K** [Kernel](kernel.md) (layer 5) | [Gitleaks](https://github.com/gitleaks/gitleaks), [Trivy](https://trivy.dev/), [cosign](https://www.sigstore.dev/), [Kyverno](https://kyverno.io/), [Tetragon](https://tetragon.io/) |
+| **I** [Identity](identity.md) (layer 2) | [SPIRE](https://spiffe.io/), [OpenBao](https://openbao.org/) |
+| **N** [Network](network.md) (layer 4) | [Cilium](https://cilium.io/), [Calico](https://www.tigera.io/project-calico/) |
+| **E** [Edge](edge.md) (layer 1) | [Envoy](https://www.envoyproxy.io/), [Coraza](https://coraza.io/), [Keycloak](https://www.keycloak.org/), [NetBird](https://netbird.io/), [FreeRADIUS](https://www.freeradius.org/) |
+| **T** [Telemetry](telemetry.md) (layer 6) | [Zeek](https://zeek.org/), [Hubble](https://github.com/cilium/hubble), [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/oss/grafana/), [Wazuh](https://wazuh.com/), [Mattermost](https://mattermost.com/), [restic](https://restic.net/) |
+| **I** [Intent](intent.md) (layer 7) | [Nautobot](https://docs.nautobot.com/), [Git](https://git-scm.com/), [Batfish](https://batfish.org/), [Ansible](https://docs.ansible.com/), [OpenTofu](https://opentofu.org/) |
+| **C** [Control](control.md) (layer 3) | [Envoy](https://www.envoyproxy.io/), [Open Policy Agent (OPA)](https://www.openpolicyagent.org/) |
+
+## How to read the project tables
+
+- **Choice.** *Initial* projects were named in the starting material. *To confirm* marks a project added later to fill a role that had none: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic. The maintainer has not confirmed those.
+- **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost ([Telemetry](telemetry.md#limits)).
+- **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
+
+## Roles without a project
+
+| Role | Layer |
+| :-- | :-- |
+| Outbound proxy | [Edge](edge.md) |
+| CI pipeline | [Intent](intent.md) |
+| GitOps controller | [Intent](intent.md) |
+
+A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

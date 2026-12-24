@@ -1,0 +1,12 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+description = "Checks for the KINETIC Defence architecture repository"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true

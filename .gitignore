@@ -1,0 +1,6 @@
+.DS_Store
+.obsidian/
+.structurizr/
+workspace.json
+/target/
+.claude/settings.local.json
