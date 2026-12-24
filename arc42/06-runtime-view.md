@@ -24,6 +24,7 @@ The first diagram shows the steps in order.
 <!-- c4:Request -->
 
 ```mermaid
+%%{init: {"theme": "default"}}%%
 graph LR
   linkStyle default fill:#ffffff
 
@@ -74,6 +75,7 @@ The second shows every component that can stop the request, including those that
 <!-- c4:RequestPath -->
 
 ```mermaid
+%%{init: {"theme": "default"}}%%
 graph LR
   linkStyle default fill:#ffffff
 
@@ -162,6 +164,7 @@ An engineer changes intent in Nautobot. The pipeline deploys only a fixed versio
 <!-- c4:PolicyChange -->
 
 ```mermaid
+%%{init: {"theme": "default"}}%%
 graph LR
   linkStyle default fill:#ffffff
 
@@ -214,6 +217,7 @@ Nautobot's webhook fires when the change is saved, which is before approval. The
 <!-- c4:PolicyPath -->
 
 ```mermaid
+%%{init: {"theme": "default"}}%%
 graph LR
   linkStyle default fill:#ffffff
 

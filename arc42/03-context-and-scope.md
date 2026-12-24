@@ -24,6 +24,7 @@ The diagram shows KINETIC as one box, with the people who use it and the systems
 <!-- c4:Context -->
 
 ```mermaid
+%%{init: {"theme": "default"}}%%
 graph TB
   linkStyle default fill:#ffffff
 
