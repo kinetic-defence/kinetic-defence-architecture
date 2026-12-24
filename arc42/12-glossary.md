@@ -36,9 +36,11 @@ Part of the [arc42 documentation](README.md).
 | Artefact | Anything the pipeline produces and stores, such as an image or a policy bundle |
 | Authentication | Proving who someone or something is. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | Authorisation | Deciding what they may do. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
+| Autonomous attacker | A program that chooses its own steps in an attack, usually with AI agents. [Explained](08-concepts-explained.md#testing-the-layers) |
 | C4 | A way to draw a system at four levels of detail: context, containers, components, code |
 | Certificate | A document, signed by an authority, that ties a name to a key. [Explained](08-concepts-explained.md#tls-and-mutual-tls) |
 | Cluster, node, pod | In Kubernetes: a group of machines, one machine, and the smallest unit that is started on it |
+| Closed range | A copy of the environment with invented data and no way out, where attack tools may run. [Explained](08-concepts-explained.md#testing-the-layers) |
 | Collector | A program that gathers logs and metrics, puts them into one form, and passes them on. [Explained](08-concepts-explained.md#the-road-from-an-event-to-a-person) |
 | Container | In Kubernetes, a packaged program. In C4 diagrams, any program that runs on its own |
 | Correlation | Joining several events into one story. [Explained](08-concepts-explained.md#telemetry-and-recovery) |
@@ -50,6 +52,7 @@ Part of the [arc42 documentation](README.md).
 | Fail closed | When a control fails, requests are refused |
 | Fail loud | When a part fails, traffic continues and a person is told |
 | Fail static | When a control fails, the last approved rules stay in force and no new ones are accepted |
+| Fault injection | Stopping a part or cutting a connection on purpose, to see what is left. [Explained](08-concepts-explained.md#testing-the-layers) |
 | GitOps | A controller applies what is in Git, and corrects differences. [Explained](08-concepts-explained.md#policy-as-code-and-gitops) |
 | Glue code | Code that connects two projects without being a control itself |
 | Image | A complete, fixed copy of a program or an operating system, ready to start |
@@ -68,6 +71,7 @@ Part of the [arc42 documentation](README.md).
 | OSI-approved licence | A licence that the Open Source Initiative recognises as open source |
 | Passkey | A sign-in method that works only for the real site and never sends a secret. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | Pipeline, runner | The automatic steps that test and build a change, and the machine that performs them |
+| Planted marker | A harmless file or record with a unique text. Reading it proves that an attacker got that far |
 | Policy decision and enforcement | Deciding whether something is allowed, and carrying out that decision. KINETIC keeps them apart |
 | Proxy | A program that stands between two others and passes, checks or refuses what they send |
 | Pull request | A proposed change that others can read, test and approve before it counts. GitLab calls it a merge request |

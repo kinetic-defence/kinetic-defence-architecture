@@ -75,6 +75,7 @@ None is implemented or tested yet.
 | TEL-05 | A restore is tested on a schedule | Date and result of the latest restore |
 | TEL-06 | Neither a source nor a reader can change or delete stored events | Try to delete one with the account of the gateway, and with the account of Grafana |
 | TEL-07 | Events recorded while the connection to the Telemetry zone is broken arrive afterwards | Break the connection, cause a denial, restore it, and find the denial |
+| TEL-08 | The result of a resilience test comes from the log store, never from the tool that attacked | Report a false success on purpose, and confirm that it is rejected |
 
 ## When it fails
 

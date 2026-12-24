@@ -39,6 +39,12 @@ Hold what should exist, change it only through tests and approval, and report an
 |  | [Batfish](https://batfish.org/) | Checks reachability and shadowed rules before deployment, on supported platforms | Apache-2.0 | Initial |
 |  | [Ansible](https://docs.ansible.com/) | Configures devices, and hosts that do not run Kairos | GPL-3.0 | Initial |
 | <a href="https://opentofu.org/"><img src="../assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | [OpenTofu](https://opentofu.org/) | Provisions cloud networks, security groups and virtual machines | MPL-2.0 | Initial |
+|  | [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) | Tries known attack techniques, one at a time. Test environment only | MIT | Added |
+|  | [Chaos Mesh](https://chaos-mesh.org/) | Stops parts and cuts connections on purpose. Test environment only | Apache-2.0 | Added |
+|  | [ARTEX](https://github.com/BaaRai/ARTEX), the BaaRai fork | Autonomous attacker. **Closed range only, see limits** | AGPL-3.0 | Added |
+|  | [Strix](https://github.com/usestrix/strix) | Second autonomous attacker, for applications. Closed range only | Apache-2.0 | Added |
+
+The last four test the other layers, and never run in production ([ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md)).
 
 One part is our own: the **intent exporter**, a small Rust program that turns saved network intent into a pull request. It is designed in [section 5](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) and not written.
 
@@ -56,6 +62,7 @@ The [project list](README.md) explains the columns and why some logos are missin
 | WAF rules, service allowlists, allowed destinations and OPA policy | Git | Flux |
 | Host operating system images | Image definitions in Git | The pipeline builds, OpenTofu creates VMs, Flux upgrades cluster nodes |
 | Workload identities | SPIRE registrations in Git | Flux |
+| Resilience tests, their targets and time limits | Git | Flux in the test environment, OpenTofu for the closed range |
 
 ## Requirements
 
@@ -72,6 +79,9 @@ None is implemented or tested yet.
 | INT-07 | A cluster applies only policy signed by the pipeline | Publish an unsigned bundle and confirm that nothing changes |
 | INT-08 | A job that tests a proposed change has no secrets and no path to production | Print the environment and try to connect, from a test job |
 | INT-09 | Enforcement continues when Nautobot, Forgejo and Flux are down | Stop all three, and repeat one allowed and one refused request |
+| INT-10 | Each row of the threat model has a test. It runs with every layer in place, and again without the first barrier. The next layer stops the attack or, where that layer is Telemetry, a person is told | Read the latest two results of each row |
+| INT-11 | The closed range cannot reach another environment, or an internet address that is not listed | Try both from the attacker's host |
+| INT-12 | A run of an autonomous attacker can be stopped without the help of the tool | Block its console, use the stop switch, and confirm that its traffic ends |
 
 ## When it fails
 
@@ -80,6 +90,8 @@ None is implemented or tested yet.
 | Nautobot is down | Changes stop. **Enforcement continues** |
 | Forgejo or its runners are down | Changes stop. Clusters keep the policy they have. Keep a reviewed emergency procedure |
 | Flux is down in a cluster | Policy stays as it is, but drift is not corrected. Alert on it |
+| A resilience test fails | Treat it as a finding, not as an outage. Restore the layer that was switched off, then repair the one that did not hold |
+| An autonomous attacker leaves its targets | Cut the network of the range and destroy its hosts (INT-12). Find out why the range let it through |
 | Batfish does not support a platform | Test in a lab instead, and record the gap |
 
 ## Limits
@@ -92,6 +104,9 @@ None is implemented or tested yet.
 - **GitLab is open core.** Its open-source code can record an approval but not require one. Requiring it needs the Premium tier, which is not open source ([ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md)).
 - Nautobot's apps and Jobs are Python, and Batfish's documented client is too. [ADR-0007](../adr/0007-write-our-own-code-only-in-rust.md) says how the Rust rule treats them.
 - Capirca's latest release is from January 2023.
+- **ARTEX is an attack tool with a record of misuse.** We found no independent review of the fork, and its own limits have had several flaws. Firewalls outside it set the border ([ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md)).
+- An autonomous attacker that finds nothing proves nothing. Only the repeatable tests show that a control works.
+- Atomic Red Team is mostly about hosts. Tests for Edge, Identity and Control come from their own requirements.
 
 ## Open questions
 

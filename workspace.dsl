@@ -107,6 +107,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 ansible = container "Host and device deployment" "Applies configuration to devices, and to hosts without Kairos." "Ansible"
                 tofu = container "Cloud deployment" "Applies cloud networks, security groups and virtual machines." "OpenTofu"
                 gitops = container "Cluster deployment" "Pulls signed policy into its own cluster and corrects drift." "Flux"
+                tester = container "Resilience tests" "Try known techniques and remove parts. Test environment only." "Atomic Red Team, Chaos Mesh"
+                attacker = container "Autonomous attacker" "Looks for ways in that nobody listed. Closed range only." "ARTEX, Strix"
             }
 
             // Request path
@@ -168,6 +170,12 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             gitops -> opa "Applies request policy to" "Kubernetes API"
             gitops -> spireServer "Applies workload registrations to" "Kubernetes API"
             gitops -> hosts "Upgrades cluster nodes to" "Kubernetes API"
+
+            // Tests of the design. Never in production, so not in the reference environment.
+            gitops -> tester "Schedules" "Kubernetes API"
+            tofu -> attacker "Creates and destroys the host of" "Cloud or hypervisor API"
+            tester -> workloads "Attacks a test copy of" "Various"
+            attacker -> workloads "Attacks an invented copy of" "Various"
 
             // Telemetry
             hubble -> cilium "Reads flows from" "gRPC"
@@ -309,7 +317,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "IntentLayer" "How a change is proposed, approved and applied." {
-            include engineer approver kinetic.nautobot kinetic.exporter kinetic.git kinetic.registry kinetic.pipeline kinetic.deployer kinetic.batfish kinetic.ansible kinetic.tofu kinetic.gitops devices cloud
+            include engineer approver kinetic.nautobot kinetic.exporter kinetic.git kinetic.registry kinetic.pipeline kinetic.deployer kinetic.batfish kinetic.ansible kinetic.tofu kinetic.gitops kinetic.tester kinetic.attacker workloads devices cloud
             autoLayout lr
         }
         component kinetic.proxy "ProxyComponents" "The checks inside the service proxy, in order." {
