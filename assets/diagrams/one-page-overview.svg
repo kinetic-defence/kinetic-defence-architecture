@@ -42,7 +42,7 @@
   <text x="364" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
   <text x="364" y="359" font-size="13" fill="#475569">Misuse of a valid</text>
   <text x="364" y="376.55" font-size="13" fill="#475569">identity</text>
-  <text x="364" y="400" font-size="12.5" fill="#162436">Envoy, OPA</text>
+  <text x="364" y="400" font-size="12.5" fill="#162436">Envoy, Cilium, OPA</text>
   <path d="M427 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <path d="M589 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <rect x="514" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>

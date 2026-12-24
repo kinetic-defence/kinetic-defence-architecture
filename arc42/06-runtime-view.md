@@ -34,13 +34,13 @@ sequenceDiagram
   participant 10 as Edge gateway<br />[Container: Envoy, Coraza]
   participant 11 as Identity provider<br />[Container: Keycloak]
   participant 19 as Service proxy<br />[Container: Envoy]
-  participant 25 as Policy engine<br />[Container: Open Policy Agent]
+  participant 26 as Policy engine<br />[Container: Open Policy Agent]
   participant 5 as Protected workloads<br />[Software System]
 
   1->>10: Opens the application<br />[HTTPS]
   10->>11: Passes the sign-in on<br />[OIDC]
   10->>19: Forwards the request over mutual TLS<br />[HTTPS, mTLS]
-  19->>25: Asks whether this user may do this<br />[gRPC, ext_authz]
+  19->>26: Asks whether this user may do this<br />[gRPC, ext_authz]
   19->>5: Passes the allowed request<br />[HTTP, local]
 ```
 
@@ -54,7 +54,29 @@ sequenceDiagram
 | 4. The proxy asks OPA | May Anna do this, to this item? | Refused, with a reason in the log |
 | 5. The application answers | – | – |
 
-Three more controls act **without being asked**, so they are not in the diagram. Cilium lets only the gateway connect to this service. Tetragon watches what the application does. Kyverno checked its image before it started.
+Three more controls act **without being asked**, so they are not in the diagram. Cilium lets only listed callers connect to this service. Tetragon watches what the application does. Kyverno checked its image before it started.
+
+### When that service calls another one
+
+The web service needs the stock level, from a service in the same cluster.
+
+<!-- c4:InternalCall -->
+
+```mermaid
+sequenceDiagram
+
+  participant 51 as Cluster deployment<br />[Container: Flux]
+  participant 25 as Service mesh<br />[Container: Cilium, Envoy]
+  participant 5 as Protected workloads<br />[Software System]
+
+  51->>25: Applied the list of callers and paths earlier<br />[Kubernetes API]
+  5->>25: The web service asks for the stock level<br />[HTTP]
+  25->>5: Passes the call to the stock service, if it is listed<br />[HTTP]
+```
+
+<!-- /c4:InternalCall -->
+
+Neither program notices the mesh. Cilium knows the caller by its identity in the cluster, and checks the list, the path and the method. There is no certificate on this call yet, because Cilium's mutual TLS is not ready ([ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md)). A service that needs one keeps its own proxy.
 
 ## 6.3 A service gets its identity
 
@@ -67,12 +89,12 @@ sequenceDiagram
 
   participant 16 as SPIRE cluster server<br />[Container: SPIRE, Controller Manager]
   participant 15 as SPIRE root server<br />[Container: SPIRE]
-  participant 50 as Cluster deployment<br />[Container: Flux]
+  participant 51 as Cluster deployment<br />[Container: Flux]
   participant 19 as Service proxy<br />[Container: Envoy]
   participant 17 as SPIRE agent<br />[Container: SPIRE]
 
   16->>15: Gets a signing certificate for this cluster<br />[gRPC]
-  50->>16: Registers which workload gets which name<br />[Kubernetes API]
+  51->>16: Registers which workload gets which name<br />[Kubernetes API]
   19->>17: Asks who am I<br />[SDS, Unix socket]
   17->>16: Proves the node, and requests the identity<br />[gRPC]
   19->>17: Receives a certificate that expires in hours<br />[SDS, Unix socket]
@@ -97,12 +119,12 @@ sequenceDiagram
   participant 19 as Service proxy<br />[Container: Envoy]
   participant 13 as Outbound proxy<br />[Container: Envoy]
   participant 8 as External services<br />[Software System]
-  participant 35 as Event correlation<br />[Container: Wazuh]
+  participant 36 as Event correlation<br />[Container: Wazuh]
 
   5->>19: Calls an outside service<br />[HTTP, local]
   19->>13: Forwards the call over mutual TLS<br />[HTTPS, mTLS]
   13->>8: Connects, if this service may use this destination<br />[HTTPS]
-  13->>35: Reports a refused destination<br />[JSON]
+  13->>36: Reports a refused destination<br />[JSON]
 ```
 
 <!-- /c4:OutboundCall -->
@@ -136,20 +158,20 @@ An engineer needs a new rule between two zones. No person ever types it into a f
 sequenceDiagram
 
   actor 2 as Engineer<br />[Person]
-  participant 38 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
-  participant 39 as Intent exporter<br />[Container: Rust, not written yet]
-  participant 43 as Policy source of truth<br />[Container: Forgejo]
-  participant 45 as Build and test runners<br />[Container: Forgejo Runner]
-  participant 47 as Network validation<br />[Container: Batfish]
+  participant 39 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
+  participant 40 as Intent exporter<br />[Container: Rust, not written yet]
+  participant 44 as Policy source of truth<br />[Container: Forgejo]
+  participant 46 as Build and test runners<br />[Container: Forgejo Runner]
+  participant 48 as Network validation<br />[Container: Batfish]
   actor 3 as Approver<br />[Person]
 
-  2->>38: Saves a new rule<br />[HTTPS]
-  38->>39: Notifies<br />[Webhook, HTTPS]
-  39->>38: Reads the intent<br />[REST or GraphQL]
-  39->>43: Opens a pull request with a fixed version<br />[HTTPS]
-  43->>45: Starts the checks<br />[HTTPS, polled by the runner]
-  45->>47: Tests the rendered rules<br />[API]
-  3->>43: Approves that version<br />[HTTPS]
+  2->>39: Saves a new rule<br />[HTTPS]
+  39->>40: Notifies<br />[Webhook, HTTPS]
+  40->>39: Reads the intent<br />[REST or GraphQL]
+  40->>44: Opens a pull request with a fixed version<br />[HTTPS]
+  44->>46: Starts the checks<br />[HTTPS, polled by the runner]
+  46->>48: Tests the rendered rules<br />[API]
+  3->>44: Approves that version<br />[HTTPS]
 ```
 
 <!-- /c4:FirewallPropose -->
@@ -161,18 +183,18 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
 
-  participant 43 as Policy source of truth<br />[Container: Forgejo]
-  participant 46 as Deploy runners<br />[Container: Forgejo Runner]
+  participant 44 as Policy source of truth<br />[Container: Forgejo]
+  participant 47 as Deploy runners<br />[Container: Forgejo Runner]
   participant 18 as Secrets store<br />[Container: OpenBao]
-  participant 48 as Host and device deployment<br />[Container: Ansible]
+  participant 49 as Host and device deployment<br />[Container: Ansible]
   participant 6 as Firewalls and network devices<br />[Software System]
-  participant 38 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
+  participant 39 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
 
-  43->>46: Starts the deployment of that version<br />[HTTPS, polled by the runner]
-  46->>18: Gets a credential for this job<br />[HTTPS]
-  46->>48: Deploys that version<br />[CLI]
-  48->>6: Configures the firewall<br />[SSH, NETCONF]
-  38->>6: Compares later, and reports drift<br />[SSH, NETCONF]
+  44->>47: Starts the deployment of that version<br />[HTTPS, polled by the runner]
+  47->>18: Gets a credential for this job<br />[HTTPS]
+  47->>49: Deploys that version<br />[CLI]
+  49->>6: Configures the firewall<br />[SSH, NETCONF]
+  39->>6: Compares later, and reports drift<br />[SSH, NETCONF]
 ```
 
 <!-- /c4:FirewallDeploy -->
@@ -195,19 +217,19 @@ The road is the same for an application, a policy for Cilium and a rule in OPA. 
 sequenceDiagram
 
   actor 2 as Engineer<br />[Person]
-  participant 43 as Policy source of truth<br />[Container: Forgejo]
-  participant 45 as Build and test runners<br />[Container: Forgejo Runner]
-  participant 27 as Build checks<br />[Container: Gitleaks, Trivy, cosign]
+  participant 44 as Policy source of truth<br />[Container: Forgejo]
+  participant 46 as Build and test runners<br />[Container: Forgejo Runner]
+  participant 28 as Build checks<br />[Container: Gitleaks, Trivy, cosign]
   actor 3 as Approver<br />[Person]
   participant 18 as Secrets store<br />[Container: OpenBao]
-  participant 44 as Artefact registry<br />[Container: Forgejo packages]
+  participant 45 as Artefact registry<br />[Container: Forgejo packages]
 
-  2->>43: Proposes a change<br />[Git, HTTPS]
-  43->>45: Starts the checks<br />[HTTPS, polled by the runner]
-  45->>27: Looks for secrets and vulnerabilities<br />[CLI]
-  3->>43: Approves the change<br />[HTTPS]
-  27->>18: Requests a signature<br />[HTTPS]
-  45->>44: Stores the signed artefact<br />[OCI, HTTPS]
+  2->>44: Proposes a change<br />[Git, HTTPS]
+  44->>46: Starts the checks<br />[HTTPS, polled by the runner]
+  46->>28: Looks for secrets and vulnerabilities<br />[CLI]
+  3->>44: Approves the change<br />[HTTPS]
+  28->>18: Requests a signature<br />[HTTPS]
+  46->>45: Stores the signed artefact<br />[OCI, HTTPS]
 ```
 
 <!-- /c4:SoftwareBuild -->
@@ -219,14 +241,14 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
 
-  participant 50 as Cluster deployment<br />[Container: Flux]
-  participant 44 as Artefact registry<br />[Container: Forgejo packages]
-  participant 28 as Admission control<br />[Container: Kyverno]
+  participant 51 as Cluster deployment<br />[Container: Flux]
+  participant 45 as Artefact registry<br />[Container: Forgejo packages]
+  participant 29 as Admission control<br />[Container: Kyverno]
   participant 5 as Protected workloads<br />[Software System]
 
-  50->>44: Pulls it and verifies the signature<br />[OCI, HTTPS]
-  50->>28: Applies policy in the cluster<br />[Kubernetes API]
-  28->>5: Admits the signed image<br />[Admission webhook]
+  51->>45: Pulls it and verifies the signature<br />[OCI, HTTPS]
+  51->>29: Applies policy in the cluster<br />[Kubernetes API]
+  29->>5: Admits the signed image<br />[Admission webhook]
 ```
 
 <!-- /c4:SoftwareDeploy -->
@@ -244,18 +266,18 @@ An attacker finds a flaw in a web application and tries to start a shell. The WA
 ```mermaid
 sequenceDiagram
 
-  participant 29 as Runtime enforcement<br />[Container: Tetragon, eBPF]
+  participant 30 as Runtime enforcement<br />[Container: Tetragon, eBPF]
   participant 5 as Protected workloads<br />[Software System]
-  participant 35 as Event correlation<br />[Container: Wazuh]
-  participant 32 as Flow observer<br />[Container: Hubble]
-  participant 36 as Alert delivery<br />[Container: Mattermost]
+  participant 36 as Event correlation<br />[Container: Wazuh]
+  participant 33 as Flow observer<br />[Container: Hubble]
+  participant 37 as Alert delivery<br />[Container: Mattermost]
   actor 4 as Security analyst<br />[Person]
 
-  29->>5: Blocks a shell in a web service<br />[eBPF]
-  29->>35: Sends the event<br />[JSON]
-  32->>35: Sends the related flows<br />[JSON]
-  35->>36: Raises one correlated alert<br />[Webhook, HTTPS]
-  36->>4: Notifies a named person<br />[HTTPS]
+  30->>5: Blocks a shell in a web service<br />[eBPF]
+  30->>36: Sends the event<br />[JSON]
+  33->>36: Sends the related flows<br />[JSON]
+  36->>37: Raises one correlated alert<br />[Webhook, HTTPS]
+  37->>4: Notifies a named person<br />[HTTPS]
 ```
 
 <!-- /c4:AlertFlow -->

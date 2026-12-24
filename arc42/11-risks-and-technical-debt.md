@@ -42,18 +42,21 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R10 | A reused project is compromised upstream, as Trivy was in March 2026 | Medium | High | Pin by digest or commit, verify signatures, and give scanners no secrets | [Kernel](../layers/kernel.md) |
 | R11 | A project cannot be connected from Rust | Medium | Medium | Test Batfish and Nautobot from Rust before layer 7 is built | [Intent](../layers/intent.md) |
 | R12 | The key that signs host images is stolen or lost, so every host is exposed or cannot be upgraded | Low | Critical | Separate key from container images, hardware-backed storage, tested replacement | [Kernel](../layers/kernel.md) |
-| R13 | A flaw in Envoy affects the edge, the services and the way out together | Medium | High | Cilium and firewalls as other products behind it, fast updates, separate deployments | [Edge](../layers/edge.md), [Control](../layers/control.md) |
+| R13 | A flaw in Envoy affects the edge, the services and the way out together | Medium | High | Cilium and firewalls as other products behind it, fast updates, separate deployments. Fewer copies, because calls inside a cluster no longer need it | [Edge](../layers/edge.md), [Control](../layers/control.md) |
 | R14 | Forgejo or its administrator account is taken over, and unapproved changes look approved | Low | Critical | Signing keys only in OpenBao, few administrators, audit trail in Telemetry, separate deploy runners | [Intent](../layers/intent.md) |
 | R15 | The outbound proxy resolves a name to an internal address, and becomes a way in | Low | High | Refuse private and metadata addresses after resolving, and test it | [Edge](../layers/edge.md) |
 | R16 | Certificates expire during a long outage of a SPIRE server, and healthy services stop calling each other | Medium | High | One server in each cluster with replicas, alert at once, measure the real time | [Identity](../layers/identity.md) |
+| R17 | A flaw in Cilium opens connections and requests inside a cluster together, and may hide it from Hubble | Medium | High | Envoy at the cluster borders, firewalls between zones, Kyverno, fast updates. Accepted in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | [Network](../layers/network.md), [Control](../layers/control.md) |
 
 ## 11.3 Technical debt
 
 Debt is something we know is not right yet, and must pay back.
 
 - The projects for the outbound proxy, Git hosting and cluster deployment are chosen from documentation, not from a trial.
-- ADRs 0002, 0009 and 0012 were accepted before the tests that they name were done here.
+- ADRs 0002, 0009, 0012 and 0017 were accepted before the tests that they name were done here.
 - Two connections are not verified: OpenBao with Forgejo's sign-in tokens, and Nautobot and Batfish from Rust.
+- Calls inside a cluster carry no certificate until Cilium's ztunnel passes the conditions in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md). Review them with each Cilium release.
+- When ztunnel is switched on, its names differ from the ones in ADR-0014, and one of the two must change.
 - SPIRE Controller Manager is labelled pre-production by its own project ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)).
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
 - The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)).
