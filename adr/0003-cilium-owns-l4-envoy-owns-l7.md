@@ -16,6 +16,7 @@ Both can enforce HTTP rules. Cilium's documentation advises against using Cilium
 
 1. No L7 rules in Cilium policies.
 2. Envoy calls OPA only for decisions about users or data.
+3. The same split applies to traffic that leaves: Cilium lets only the outbound proxy out, and Envoy decides which names it may reach ([ADR-0010](0010-send-outbound-traffic-through-envoy.md)).
 
 ## Options considered
 

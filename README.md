@@ -2,9 +2,13 @@
 
 **KINETIC: open-source defence in depth.** Assume that each layer will fail, and make the next one independent of it.
 
+![KINETIC on one page](assets/diagrams/one-page-overview.svg)
+
+**New to the subject?** Start with [the ideas, explained](arc42/08-concepts-explained.md). It needs no knowledge of security.
+
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft, 24 December 2026. ADRs 0006 to 0008 are accepted, and all other decisions are proposed. Nothing is built or tested.
+**Status:** first draft of a proposed target design, 24 December 2026. ADRs 0006 to 0008 are accepted, and all other decisions are proposed. Nothing is built or tested.
 
 ## Principles
 
@@ -16,7 +20,7 @@ This repository holds the architecture: principles, requirements, decisions, C4 
 
 ## The layers and their projects
 
-This is the initial selection. No project has been deployed or tested here.
+This is the initial selection. Forgejo and Flux are proposed, and the others are confirmed. No project has been deployed or tested here.
 
 | | Layer | | Projects |
 | :-: | :-- | :-- | :-- |
@@ -25,7 +29,7 @@ This is the initial selection. No project has been deployed or tested here.
 | **N** | [Network](layers/network.md) | <a href="https://cilium.io/"><img src="assets/logos/cilium.svg" alt="Cilium logo" height="32"></a> | Cilium, Calico |
 | **E** | [Edge](layers/edge.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.keycloak.org/"><img src="assets/logos/keycloak.svg" alt="Keycloak logo" height="32"></a> | Envoy, Coraza, Keycloak, NetBird, FreeRADIUS |
 | **T** | [Telemetry](layers/telemetry.md) | <a href="https://prometheus.io/"><img src="assets/logos/prometheus.svg" alt="Prometheus logo" height="32"></a> <a href="https://wazuh.com/"><img src="assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | Zeek, Hubble, Prometheus, Grafana, Wazuh, Mattermost, restic |
-| **I** | [Intent](layers/intent.md) | <a href="https://git-scm.com/"><img src="assets/logos/git.svg" alt="Git logo" height="32"></a> <a href="https://opentofu.org/"><img src="assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | Nautobot, Git, Batfish, Ansible, OpenTofu |
+| **I** | [Intent](layers/intent.md) | <a href="https://git-scm.com/"><img src="assets/logos/git.svg" alt="Git logo" height="32"></a> <a href="https://forgejo.org/"><img src="assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> <a href="https://fluxcd.io/"><img src="assets/logos/flux.svg" alt="Flux logo" height="32"></a> <a href="https://opentofu.org/"><img src="assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | Nautobot, Git, Forgejo, Flux, Batfish, Ansible, OpenTofu |
 | **C** | [Control](layers/control.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.openpolicyagent.org/"><img src="assets/logos/open-policy-agent.svg" alt="Open Policy Agent (OPA) logo" height="32"></a> | Envoy, Open Policy Agent (OPA) |
 
 [Layers and projects](layers/README.md) gives the purpose and licence of each. A logo is shown only where its owner's published terms allow it, so a missing logo says nothing about the project.
@@ -38,6 +42,7 @@ This is the initial selection. No project has been deployed or tested here.
 | [`layers/`](layers/README.md) | One document per layer: projects, requirements, failures and limits |
 | [`adr/`](arc42/09-architecture-decisions.md) | Architecture decision records, listed in section 9 |
 | [`workspace.dsl`](workspace.dsl) | The C4 model in Structurizr DSL, the source of every system diagram |
+| [`assets/diagrams/`](assets/diagrams/) | Pictures that explain an idea, drawn by hand |
 | [`assets/logos/`](assets/logos/README.md) | Project logos, with source and terms |
 | [`xtask/`](xtask/) | The checks for this repository, in Rust |
 
@@ -51,7 +56,7 @@ cargo xtask check
 cargo xtask model
 ```
 
-The first checks notes, links, requirement IDs, ADRs, logos and workflows. The second validates the model and updates the diagrams in `arc42/`. It needs Docker or Podman.
+The first checks notes, links, requirement IDs, ADRs, images, logos and workflows. The second validates the model and updates the diagrams in `arc42/`. It needs Docker or Podman.
 
 ## Contributing
 

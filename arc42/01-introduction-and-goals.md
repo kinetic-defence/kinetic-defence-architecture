@@ -16,46 +16,80 @@ date: 2026-12-24
 
 Part of the [arc42 documentation](README.md).
 
-KINETIC Defence is an open-source reference architecture for defence in depth. This section says which problem it addresses and what matters most in its design.
+**You learn here:** which problem KINETIC addresses, its answer on one page, and what matters most when two wishes conflict.
 
-**Status:** first draft. ADRs 0006 to 0008 are accepted, and all other decisions are proposed. Nothing is built or tested.
+**Status:** first draft of a target design. ADRs 0006 to 0008 are accepted, and all other decisions are proposed. Nothing is built or tested.
 
-## 1.1 The problem and the answer
+## 1.1 The problem
 
-- **Situation:** estates span clouds, clusters, on-premises and branch networks. There is no single perimeter to defend.
-- **Complication:** attack frameworks run by AI agents automate intrusion. The FBI reports that some intrusions reached privileged access in under three hours.
-- **Resolution:** give access by verified identity, deny by default, block harmful behaviour in the kernel, and change policy only through a tested pipeline.
+An organisation's systems used to be in one building, behind one entrance. Now they are spread over clouds, branch offices and suppliers. There is no single entrance to guard.
 
-**KINETIC** stands for its seven layers: Kernel, Identity, Network, Edge, Telemetry, Intent and Control. Each is designed on the assumption that another has failed.
+At the same time, attackers work faster. The FBI reports on ARTEX, an attack tool that uses AI agents: some intrusions reached privileged access in under three hours. A person who reads an alert the next morning is too late.
 
-## 1.2 Requirements overview
+A break-in rarely is one step. It is a chain, and each link needs the one before:
 
-KINETIC has 39 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
+```mermaid
+flowchart LR
+    A["Find an<br/>open door"] --> B["Run own<br/>program"] --> C["Take a<br/>password"] --> D["Move to the<br/>next system"] --> E["Copy data out,<br/>or destroy it"]
+    A1["Edge"] -.-> A
+    B1["Kernel"] -.-> B
+    C1["Identity"] -.-> C
+    D1["Network, Control"] -.-> D
+    E1["Edge, Telemetry"] -.-> E
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class A,B,C,D,E d
+    class A1,B1,C1,D1,E1 k
+```
+
+That is good news for the defender: breaking *one* link is enough. The dark boxes are the attacker's steps, and the blue ones the KINETIC layer that works against each.
+
+## 1.2 The answer on one page
+
+KINETIC Defence is an open-source reference architecture for **defence in depth**: several independent controls, designed so that the failure of one is not the failure of all. It assumes that every layer will fail one day.
+
+![KINETIC on one page](../assets/diagrams/one-page-overview.svg)
+
+The name stands for the seven layers: **K**ernel, **I**dentity, **N**etwork, **E**dge, **T**elemetry, **I**ntent and **C**ontrol. In four sentences:
+
+1. Access follows a proven identity, never an address.
+2. What is not listed is refused, on the way in and on the way out.
+3. Harmful behaviour is stopped where programs run.
+4. Rules change only through a test and a second person.
+
+Are some words new? [The ideas, explained](08-concepts-explained.md) builds them up from the beginning.
+
+## 1.3 Requirements overview
+
+KINETIC has 45 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
 
 1. limit what is reachable, and verify every user and request that enters;
-2. give each workload a provable, short-lived identity;
+2. give each workload (a running program) a provable, short-lived identity;
 3. allow only listed connections and listed calls;
 4. stop harmful behaviour while software runs;
 5. tell a person quickly when a layer fails, and make recovery possible;
 6. change policy only through tests and approval.
 
-## 1.3 Quality goals
+## 1.4 Quality goals
 
 When two goals conflict, the higher one wins. [Section 10](10-quality-requirements.md) turns them into checks. The order is a proposal.
 
-| Rank | Goal | Meaning |
+| Rank | Goal | Meaning | What it costs |
+| :-- | :-- | :-- | :-- |
+| 1 | Independence | One failed layer or stolen credential does not open a second layer | More products, and separate credentials |
+| 2 | Verifiability | Every requirement can be shown to pass or fail | Tests must be written and run |
+| 3 | Continuity | Enforcement continues when the management systems are down | Quick changes are harder |
+| 4 | Operability | A small team can run the selected parts | Some useful parts are left out |
+
+## 1.5 Stakeholders
+
+| Who | What they need | Start with |
 | :-- | :-- | :-- |
-| 1 | Independence | One failed layer or stolen credential does not open a second layer |
-| 2 | Verifiability | Every requirement can be shown to pass or fail |
-| 3 | Continuity | Enforcement continues when the management plane is down |
-| 4 | Operability | A small team can run the selected parts |
-
-## 1.4 Stakeholders
-
-| Who | What they need |
-| :-- | :-- |
-| Architect | Decisions with their reasons, and visible gaps |
-| Engineer | One owner for each policy, and a tested way to change it |
-| Approver | A clear view of what a change does before it is deployed |
-| Security analyst | Alerts that name a recipient and an action |
-| Contributor | Rules for code, projects and documents |
+| Newcomer | The ideas, without prior knowledge | [The ideas, explained](08-concepts-explained.md) |
+| Architect | Decisions with their reasons, and visible gaps | [Section 4](04-solution-strategy.md), [section 9](09-architecture-decisions.md) |
+| Engineer | One owner for each policy, and a tested way to change it | [Section 5](05-building-block-view.md), [Intent](../layers/intent.md) |
+| Approver | A clear view of what a change does before it is deployed | [Section 6.5](06-runtime-view.md#65-a-firewall-change) |
+| Security analyst | Alerts that name a recipient and an action | [Section 6.7](06-runtime-view.md#67-an-attack-that-is-stopped-and-seen) |
+| Contributor | Rules for code, projects and documents | [AGENTS.md](../AGENTS.md) |

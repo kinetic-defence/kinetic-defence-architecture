@@ -14,6 +14,8 @@ date: 2026-12-24
 
 # Layers and projects
 
+New to the subject? Read [the ideas behind the design](../arc42/08-concepts-explained.md) first.
+
 Each KINETIC layer has one document with its purpose, projects, requirements, failures and limits. This page lists the projects of all seven. They are the **initial selection**: chosen, but not deployed or tested here.
 
 | Layer | Projects |
@@ -23,21 +25,24 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 | **N** [Network](network.md) (layer 4) | [Cilium](https://cilium.io/), [Calico](https://www.tigera.io/project-calico/) |
 | **E** [Edge](edge.md) (layer 1) | [Envoy](https://www.envoyproxy.io/), [Coraza](https://coraza.io/), [Keycloak](https://www.keycloak.org/), [NetBird](https://netbird.io/), [FreeRADIUS](https://www.freeradius.org/) |
 | **T** [Telemetry](telemetry.md) (layer 6) | [Zeek](https://zeek.org/), [Hubble](https://github.com/cilium/hubble), [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/oss/grafana/), [Wazuh](https://wazuh.com/), [Mattermost](https://mattermost.com/), [restic](https://restic.net/) |
-| **I** [Intent](intent.md) (layer 7) | [Nautobot](https://docs.nautobot.com/), [Git](https://git-scm.com/), [Batfish](https://batfish.org/), [Ansible](https://docs.ansible.com/), [OpenTofu](https://opentofu.org/) |
+| **I** [Intent](intent.md) (layer 7) | [Nautobot](https://docs.nautobot.com/), [Git](https://git-scm.com/), [Forgejo](https://forgejo.org/), [Flux](https://fluxcd.io/), [Batfish](https://batfish.org/), [Ansible](https://docs.ansible.com/), [OpenTofu](https://opentofu.org/) |
 | **C** [Control](control.md) (layer 3) | [Envoy](https://www.envoyproxy.io/), [Open Policy Agent (OPA)](https://www.openpolicyagent.org/) |
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, and Kairos builds the hosts. How Kairos is used is still proposed, in [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md).
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, and Kairos builds the hosts. How Kairos is used is still proposed, in [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md). *Proposed* projects are not confirmed yet.
 - **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost ([Telemetry](telemetry.md#limits)).
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 
-## Roles without a project
+## Roles proposed on 24 December 2026
 
-| Role | Layer |
-| :-- | :-- |
-| Outbound proxy | [Edge](edge.md) |
-| CI pipeline | [Intent](intent.md) |
-| GitOps controller | [Intent](intent.md) |
+These roles had no project. Each now has a proposal that waits for the maintainer.
+
+| Role | Proposal | Decision |
+| :-- | :-- | :-- |
+| Outbound proxy | Envoy, as a separate deployment | [ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md) |
+| GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) |
+| Git hosting, pipeline and registry | Forgejo | [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) |
+| Export of network intent | Our own Rust program | [Section 5.4](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

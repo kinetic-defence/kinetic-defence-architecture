@@ -14,25 +14,49 @@ date: 2026-12-24
 
 # KINETIC architecture (arc42)
 
-The documentation follows the twelve sections of [arc42](https://arc42.org/overview) ([ADR-0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md)). Start with section 1. **Gap** marks content that does not exist yet.
+The documentation follows the twelve sections of [arc42](https://arc42.org/overview), a common outline for describing a system ([ADR-0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md)). It describes one **proposed** target design. **Gap** marks content that does not exist yet.
 
-| Section | Content |
+## Choose your way in
+
+You need no knowledge of security to begin.
+
+```mermaid
+flowchart LR
+    Q{"What do you<br/>want?"}
+    Q -- "Understand<br/>the subject" --> A1["1. Goals"] --> A2["8. Ideas,<br/>explained"] --> A3["6. Runtime:<br/>follow a request"]
+    Q -- "Judge<br/>the design" --> B1["4. Strategy"] --> B2["9. Decisions"] --> B3["11. Risks"]
+    Q -- "Build<br/>something" --> C1["5. Parts"] --> C2["7. Zones and<br/>build order"] --> C3["Layer<br/>documents"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class Q d
+    class A1,A2,A3 h
+    class B1,B2,B3 n
+    class C1,C2,C3 k
+```
+
+| Section | What you learn |
 | :-- | :-- |
-| [1. Introduction and goals](01-introduction-and-goals.md) | Problem, quality goals, stakeholders |
-| [2. Constraints](02-constraints.md) | Reuse, Rust, licences, and how the project works |
-| [3. Context and scope](03-context-and-scope.md) | C4 system context, and what is out of scope |
-| [4. Solution strategy](04-solution-strategy.md) | The seven layers, nine principles, and candidates for glue code |
-| [5. Building block view](05-building-block-view.md) | C4 containers by layer. **Gap:** our own code |
-| [6. Runtime view](06-runtime-view.md) | A request and a policy change, step by step |
-| [7. Deployment view](07-deployment-view.md) | Build order. **Gap:** target environment |
-| [8. Crosscutting concepts](08-crosscutting-concepts.md) | Checks for Rust code, and the [threat model](08-threat-model.md) |
-| [9. Architecture decisions](09-architecture-decisions.md) | How decisions are recorded |
-| [10. Quality requirements](10-quality-requirements.md) | Scenarios per goal. **Gap:** performance |
-| [11. Risks and technical debt](11-risks-and-technical-debt.md) | Risk register and known shortcuts |
-| [12. Glossary](12-glossary.md) | Terms |
+| [1. Introduction and goals](01-introduction-and-goals.md) | The problem, the answer on one page, and what matters most |
+| [2. Constraints](02-constraints.md) | What the design had to accept |
+| [3. Context and scope](03-context-and-scope.md) | Who and what is around KINETIC, and what it leaves out |
+| [4. Solution strategy](04-solution-strategy.md) | The seven layers, nine principles, and the choices behind them |
+| [5. Building block view](05-building-block-view.md) | The parts of each layer, drawn |
+| [6. Runtime view](06-runtime-view.md) | Requests, identities, changes and alerts, step by step, and what happens when a part stops |
+| [7. Deployment view](07-deployment-view.md) | Five zones, who may talk to whom, and the build order |
+| [8. Crosscutting concepts](08-crosscutting-concepts.md) | [The ideas, explained](08-concepts-explained.md), the [threat model](08-threat-model.md), and checks for our code |
+| [9. Architecture decisions](09-architecture-decisions.md) | Every decision, its status, and how they depend on each other |
+| [10. Quality requirements](10-quality-requirements.md) | How each goal is checked. **Gap:** performance |
+| [11. Risks and technical debt](11-risks-and-technical-debt.md) | What can go wrong with the design itself |
+| [12. Glossary](12-glossary.md) | Every term in one sentence |
 
-The C4 diagrams in sections 3, 5 and 6 are generated from [`workspace.dsl`](../workspace.dsl). Change the model, then run:
+## About the diagrams
+
+Diagrams with the title "Container View", "Dynamic View" and similar are generated from [`workspace.dsl`](../workspace.dsl). Change the model, then run:
 
 ```bash
 cargo xtask model
 ```
+
+Pictures in [`assets/diagrams/`](../assets/diagrams/) and small flowcharts explain an idea. They are drawn by hand. On GitHub, use the controls on a diagram to zoom.

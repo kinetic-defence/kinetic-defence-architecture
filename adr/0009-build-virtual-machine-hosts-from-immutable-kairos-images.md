@@ -19,7 +19,7 @@ The maintainer asked on 2026-12-24 for [Kairos](https://kairos.io/) to deploy im
 1. **One layer.** Kairos belongs to Kernel (layer 5), because the host image decides what may run and which kernel controls exist. Intent governs it, as it governs every layer: definitions are in Git, and changes go through the pipeline.
 2. **Build.** The pipeline builds the image from a pinned base, scans it with Trivy and signs it with cosign.
 3. **Create.** OpenTofu creates VMs from the image.
-4. **Upgrade.** Cluster nodes are upgraded by the Kairos operator, from a version in Git. A VM outside a cluster is replaced by a new one, with its data on a separate disk.
+4. **Upgrade.** Cluster nodes are upgraded by the Kairos operator, from a version in Git that Flux applies. A VM outside a cluster is replaced by a new one, with its data on a separate disk.
 5. **Verify.** Signature verification is switched on in the Kairos configuration, with our public key. It is off unless configured.
 6. **Kernel.** The image uses a kernel that has what Tetragon needs. The `cloud` kernel of Hadron, the default Kairos base, does not have it today.
 7. **Ansible** keeps network devices and hosts that cannot run Kairos. It does not configure Kairos hosts.

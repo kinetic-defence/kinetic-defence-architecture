@@ -16,7 +16,7 @@ Segmentation needs a reliable list of networks, devices and allowed flows. Sprea
 
 1. The ownership table in [Intent](../layers/intent.md) is binding: one item, one owner.
 2. Apps: Firewall Models for rules, Golden Config for compliance, and SSoT where data must be synchronised.
-3. A webhook starts the pipeline. The pipeline deploys only an approved, exported version.
+3. A webhook tells the *intent exporter* that something changed. It writes a fixed version to Git as a pull request. A second person approves it there, and only that version is deployed. Nautobot stays the owner: the copy in Git is never edited by hand.
 4. Nautobot stores no device credentials. Golden Config reads them from OpenBao when it runs.
 
 ## Options considered

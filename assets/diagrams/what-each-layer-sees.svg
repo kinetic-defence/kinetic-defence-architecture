@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">What a control can see of a message</title>
+  <desc id="d">A message is drawn as nested boxes. L3 sees the addresses, L4 also sees the port, and L7 sees the request itself, but only where the encryption ends.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="498" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">What a control can see of a message</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">A control can only decide about what it can see.</text>
+  <rect x="28" y="90" width="560" height="370" rx="10" fill="#FFFFFF" stroke="#162436" stroke-width="2"/>
+  <text x="48" y="120" font-size="17" fill="#162436" font-weight="700">L3: addresses</text>
+  <text x="48" y="142" font-size="14.5" fill="#475569">From 192.0.2.10, to 198.51.100.20</text>
+  <rect x="58" y="162" width="500" height="280" rx="10" fill="#DBE6FB" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="78" y="192" font-size="17" fill="#162436" font-weight="700">L4: port and protocol</text>
+  <text x="78" y="214" font-size="14.5" fill="#475569">TCP, to port 443</text>
+  <rect x="88" y="234" width="440" height="190" rx="10" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="108" y="264" font-size="17" fill="#FFFFFF" font-weight="700">L7: the request (encrypted on the way)</text>
+  <text x="108" y="294" font-size="15" fill="#FFFFFF">POST /payments</text>
+  <text x="108" y="322" font-size="15" fill="#FFFFFF">User: anna, signed in 5 minutes ago</text>
+  <text x="108" y="350" font-size="15" fill="#FFFFFF">Service: spiffe://production/…/shop</text>
+  <text x="108" y="378" font-size="15" fill="#FFFFFF">Content: amount 250</text>
+  <rect x="616" y="90" width="356" height="100" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="634" y="118" font-size="15.5" fill="#162436" font-weight="700">"May these two machines talk?"</text>
+  <text x="634" y="142" font-size="14" fill="#475569">Firewalls</text>
+  <rect x="616" y="206" width="356" height="100" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="634" y="234" font-size="15.5" fill="#162436" font-weight="700">"May they talk on this port?"</text>
+  <text x="634" y="258" font-size="14" fill="#475569">Cilium and firewalls. Cilium also knows</text>
+  <text x="634" y="276.9" font-size="14" fill="#475569">which workload it is, not only its address</text>
+  <rect x="616" y="322" width="356" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="634" y="350" font-size="15.5" fill="#162436" font-weight="700">"May this service and this user do this?"</text>
+  <text x="634" y="374" font-size="14" fill="#475569">Envoy and OPA. They stand where the</text>
+  <text x="634" y="392.9" font-size="14" fill="#475569">encryption ends, so they can read the</text>
+  <text x="634" y="411.8" font-size="14" fill="#475569">request</text>
+</svg>

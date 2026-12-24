@@ -1,0 +1,357 @@
+---
+type: architecture
+scope: Architecture
+subject: "The ideas behind KINETIC, explained for a reader who is new to them"
+artifact: arc42-08-concepts-explained
+status: draft
+owner: "@atterdag"
+concepts: [arc42, defence-in-depth, zero-trust, mtls, ebpf, gitops]
+tags: [architecture, kinetic, arc42, learning]
+sources:
+  - "[NIST glossary: defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth)"
+  - "[NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)"
+  - "[SPIFFE: concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)"
+  - "[eBPF: what is eBPF?](https://ebpf.io/what-is-ebpf/)"
+  - "[OpenGitOps: principles](https://opengitops.dev/)"
+date: 2026-12-24
+---
+
+# 8. The ideas, explained
+
+Part of the [arc42 documentation](README.md).
+
+This page needs no knowledge of security. It explains the ideas that the other sections use, in the order in which they build on each other. Each part has the same form: the problem, the idea, how KINETIC uses it, and what it does **not** do.
+
+```mermaid
+flowchart TB
+    A["Defence in depth<br/>several independent controls"] --> B["Zero trust<br/>no trust from location"]
+    B --> C["Authentication and authorisation<br/>who are you, and what may you do?"]
+    B --> S["Segmentation<br/>who can reach whom?"]
+    C --> T["TLS and mutual TLS<br/>proof on a connection"]
+    T --> W["Workload identity<br/>proof for programs"]
+    S --> N["Layers 3, 4 and 7<br/>what a control can see"]
+    N --> E["eBPF<br/>control inside the kernel"]
+    E --> H["Immutable hosts<br/>and signed software"]
+    W --> P["Policy as code and GitOps<br/>how rules are changed"]
+    H --> P
+    P --> R["Telemetry and recovery<br/>notice, and repair"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    class A,B,C,S,T,W,N,E,H,P,R k
+```
+
+## Defence in depth
+
+**The problem.** Every control fails sooner or later: a product has a flaw, a rule has a mistake, a person is deceived. If everything depends on one control, that day is the day of the break-in.
+
+**The idea.** Put several controls after each other, so that an attack that passes one meets another. NIST describes it as barriers across several layers that combine people, technology and operations ([glossary](https://csrc.nist.gov/glossary/term/defense_in_depth)).
+
+![One control compared with several independent controls](../assets/diagrams/why-independent-layers.svg)
+
+The important word is **independent**. Two controls that share a password, a product or an administrator can fail together. They count as one.
+
+**In KINETIC:** seven layers with different products and separate credentials. For each one we ask: *when this fails, what is left?*
+
+**What it does not do:** more layers also mean more to run and more to misconfigure. A control that nobody maintains is not a layer.
+
+## Zero trust
+
+**The problem.** Networks used to have a trusted inside and an untrusted outside. An attacker who got inside, through one laptop or one server, was trusted too.
+
+**The idea.** Being "inside" proves nothing. Each request is checked for who asks and what they ask for, wherever it comes from. NIST puts it this way: no implicit trust is given because of network location or because of who owns the device ([SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final)).
+
+```mermaid
+flowchart LR
+    S["Someone or something<br/>that asks"] --> E["Enforcement point<br/>stands in the way"]
+    E -- "may this pass?" --> D["Decision point<br/>knows the policy"]
+    D -- "yes or no" --> E
+    E -- "only after a yes" --> R["The application<br/>or the data"]
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    class S,R n
+    class E,D k
+```
+
+Two roles matter in this picture. The **enforcement point** stops or passes a request. The **decision point** knows the rules. Keeping them apart means that rules can change without touching what enforces them.
+
+**In KINETIC:** Envoy enforces, and Open Policy Agent (OPA) decides where a rule needs data. See [Control](../layers/control.md).
+
+**What it does not do:** zero trust is a way to design, not a product. It does not say that people are dishonest.
+
+## Authentication and authorisation
+
+Two words that look alike and mean different things.
+
+| | Authentication | Authorisation |
+| :-- | :-- | :-- |
+| Question | Who are you? | What may you do? |
+| Everyday example | Showing a passport | The visa inside it |
+| For people, in KINETIC | Keycloak, with passkeys | OPA rules |
+| For programs, in KINETIC | SPIRE certificates | Envoy's list of allowed callers |
+| Typical failure | A stolen password | A user who can open another customer's invoice |
+
+A **passkey** is a sign-in method where the device proves that it holds a key, and never sends it. The key works only for the real site, so a false site gets nothing that it can use ([W3C WebAuthn](https://www.w3.org/TR/webauthn-3/)). This is what "phishing-resistant" means here.
+
+**Least privilege** belongs here too: give each person and program only the rights that the task needs ([NIST glossary](https://csrc.nist.gov/glossary/term/least_privilege)).
+
+## TLS and mutual TLS
+
+**The problem.** Anyone on the path between two machines can read or change what they send, unless it is protected.
+
+**The idea.** **TLS** is the protection behind `https`. It encrypts the connection, and the server proves its name with a **certificate**: a document that says "this key belongs to this name", signed by an authority that both sides trust ([RFC 8446](https://www.rfc-editor.org/rfc/rfc8446)).
+
+With normal TLS only the server proves who it is. With **mutual TLS** (mTLS), the caller does too.
+
+```mermaid
+sequenceDiagram
+    participant A as Shop service
+    participant B as Payment service
+    A->>B: Hello, I want to connect
+    B->>A: My certificate: I am "payment"
+    Note over A: Is it signed by an authority I trust?
+    rect rgba(29, 78, 216, 0.18)
+        Note over A,B: The extra step in mutual TLS
+        B->>A: And who are you?
+        A->>B: My certificate: I am "shop"
+        Note over B: Signed? And is "shop" on my list?
+    end
+    A->>B: The request, encrypted
+```
+
+**In KINETIC:** every call between services uses mutual TLS. The Envoy proxy beside each service does it, so the application needs no change.
+
+**What it does not do:** it proves *who* calls, not that the caller is healthy or allowed. A stolen certificate works until it expires. That is why the next idea is needed.
+
+## Workload identity
+
+**The problem.** Programs also sign in: to databases, to other services. Usually they do it with a password in a file. Such passwords are copied, leaked in source code, and rarely changed.
+
+**The idea.** Do not give the program a secret. Let the platform *observe* what the program is, and hand it a certificate that expires soon. A **workload** is simply a running program. **SPIFFE** is the standard for its name, and **SPIRE** is the program that checks and issues ([SPIFFE concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)).
+
+```mermaid
+sequenceDiagram
+    participant W as Program
+    participant A as SPIRE agent, on the same machine
+    participant S as SPIRE server
+    A->>S: Proof of which machine this is
+    S->>A: Accepted. These programs belong on it
+    W->>A: Who am I?
+    Note over A: Asks the kernel and Kubernetes:<br/>which program is really asking?
+    A->>W: You are "shop". Certificate, valid for 4 hours
+    Note over W,A: Renewed again and again, without a person
+```
+
+The program never says who it is. It is recognised, like a colleague at the door instead of a visitor with a password.
+
+A SPIFFE name looks like a web address: `spiffe://production/cluster-1/shop/frontend`. The first part is the **trust domain**, the area that one root of trust covers. The document that carries it is called an **SVID**.
+
+![A short-lived certificate over one day](../assets/diagrams/certificate-lifetime.svg)
+
+**In KINETIC:** one trust domain for each environment ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)). Secrets that cannot be replaced this way are in OpenBao.
+
+**What it does not do:** it proves what a program is, not that an attacker has not taken it over.
+
+## Layers 3, 4 and 7 of the network
+
+**The problem.** "Block that traffic" can mean many things. A control can only judge what it can see.
+
+**The idea.** Network functions are numbered. Three numbers matter here: **L3** is addresses, **L4** is ports, and **L7** is the content of the request. Please do not confuse them with the seven KINETIC layers, which are another list.
+
+![What a control can see of a message](../assets/diagrams/what-each-layer-sees.svg)
+
+**In KINETIC:** Cilium and the firewalls own L3 and L4, and Envoy owns L7. One owner for each kind of rule means that everyone knows where to look when something is refused ([ADR-0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md)).
+
+A **web application firewall** (WAF) is an L7 control that refuses requests that look like known attacks. KINETIC uses Coraza with the [OWASP Core Rule Set](https://coreruleset.org/).
+
+## Segmentation and default deny
+
+**The problem.** In a flat network every machine can reach every other one. One stolen machine is then enough to try them all. This is called *lateral movement*.
+
+**The idea.** Divide the network, and allow only the connections that have a purpose. **Default deny** means that anything not listed is refused. The list is then short, and each line has an owner.
+
+```mermaid
+flowchart LR
+    subgraph AFTER["Segmented, default deny"]
+        direction LR
+        X2["Stolen web server"] -- "listed" --> D2["Database"]
+        X2 -. "refused" .-x P2["Payroll"]
+        X2 -. "refused" .-x B2["Backups"]
+        X2 -. "refused" .-x M2["Management"]
+    end
+    subgraph BEFORE["Flat network"]
+        direction LR
+        X1["Stolen web server"] --> D1["Database"]
+        X1 --> P1["Payroll"]
+        X1 --> B1["Backups"]
+        X1 --> M1["Management"]
+    end
+    classDef bad fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef hit fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef ok fill:#D5EFEC,stroke:#0D9488,color:#162436
+    class X1,X2 bad
+    class D1,P1,B1,M1,D2 hit
+    class P2,B2,M2 ok
+```
+
+In the segmented network the attacker still reaches the database, because the web server needs it. Segmentation makes the damage smaller, not zero. The Control layer checks what is asked over the allowed connection.
+
+It applies to traffic that **leaves** too. An attacker needs a way out to fetch tools and to send data away. **Egress** is the word for traffic that leaves.
+
+**In KINETIC:** five zones for the environment ([ADR-0015](../adr/0015-five-zones-with-default-deny-between-them.md)), and rules for each workload inside them with Cilium.
+
+## eBPF and the kernel
+
+**The problem.** The **kernel** is the core of an operating system. Every program must ask it to open a file, start another program or use the network. It sees everything, but changing the kernel itself is slow and risky.
+
+**The idea.** **eBPF** lets small programs run inside the kernel without changing it. Before one is loaded, a *verifier* in the kernel checks that it is safe and that it will finish ([ebpf.io](https://ebpf.io/what-is-ebpf/)).
+
+```mermaid
+flowchart TB
+    subgraph U["Where programs run"]
+        P["Web service<br/>taken over by an attacker"]
+    end
+    subgraph K["Inside the kernel"]
+        H["Hook: 'start a program'"] --> E["Tetragon's eBPF program<br/>may this service start a shell?"]
+        E -- "yes" --> R["The program starts"]
+        E -- "no" --> X["Refused, and reported"]
+    end
+    P -- "wants to start a shell" --> H
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    class P,R n
+    class H,E k
+    class X d
+```
+
+A **shell** is the program that takes typed commands. A web service has no reason to start one, but an attacker almost always wants to. That makes it a good thing to refuse.
+
+**In KINETIC:** Tetragon uses eBPF to watch and block programs, and Cilium uses it to control connections. Hubble reads what Cilium sees.
+
+**What it does not do:** it cannot protect against someone who controls the kernel itself. The host image and its signature are there for that. See the [limits of the Kernel layer](../layers/kernel.md#limits).
+
+## Immutable hosts and signed software
+
+**The problem.** A server that is patched and adjusted by hand for years becomes unique. Nobody knows exactly what is on it, and an intruder's changes look like all the others.
+
+**The idea.** Do not change a running server. Build an **image** (a complete, fixed copy of the system), and replace the whole server's system when something must change. *Immutable* means "cannot be changed".
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> A: installed
+    A: Running image 1
+    B: Trying image 2
+    C: Running image 2
+    A --> B: signed upgrade
+    B --> C: boots
+    B --> A: does not boot
+    A --> A: reboot removes most changes
+```
+
+How do we know that an image is ours? By its **signature**. The pipeline signs what it builds with a private key. Anyone with the public key can check that the image comes from the pipeline and has not been changed since.
+
+```mermaid
+flowchart LR
+    C["Source code"] --> B["Build"] --> S["Check and sign"] --> R["Registry<br/>(the store)"] --> V{"Signature<br/>correct?"}
+    V -- "yes" --> G["Starts"]
+    V -- "no" --> N["Refused"]
+    A["Attacker swaps<br/>the image"] -.-> R
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    class C,B,S,R,V k
+    class G n
+    class A,N d
+```
+
+The road from source code to running program is called the **supply chain**, and each step can be attacked ([SLSA](https://slsa.dev/spec/v1.0/threats-overview)).
+
+**In KINETIC:** Kairos for hosts, cosign for signatures, and Kyverno, Flux and Kairos to check them. The check that a cluster makes before it accepts anything new is called **admission control**.
+
+**What it does not do:** a signature proves origin, not quality. If the pipeline builds something harmful, it is signed too.
+
+## Policy as code and GitOps
+
+**The problem.** Rules that are clicked together on many screens cannot be tested, compared or undone. After a year nobody knows why a rule exists.
+
+**The idea.** Write rules as text, keep them in **Git** (a system that remembers every version and who changed it), and treat a change like a change to software: propose, test, approve, apply. That is **policy as code**.
+
+**GitOps** adds the last step. A small program in each cluster reads the approved version, applies it, and corrects anything that differs ([OpenGitOps](https://opengitops.dev/)).
+
+```mermaid
+flowchart LR
+    P["Propose"] --> T["Test<br/>automatically"] --> A["A second<br/>person approves"] --> S["Sign"] --> F["Flux pulls<br/>and applies"] --> O["Rule in force"]
+    O -- "Flux compares, again and again" --> F
+    O -- "something is wrong" --> P
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class T,S,F,O k
+    class P,A h
+```
+
+Green steps need a person. Blue steps are automatic. Note the direction: the cluster **pulls**. Nothing outside needs a key to the cluster.
+
+A difference between the approved and the real state is called **drift**. It can be a harmless shortcut, or the first sign of an intruder.
+
+**In KINETIC:** Nautobot holds facts about the network and its firewall rules, and Git holds everything else. A **source of truth** is the one place that is right when two places disagree. See [Intent](../layers/intent.md).
+
+**What it does not do:** the pipeline can change everything, so it is itself a target. See [risk R2](11-risks-and-technical-debt.md).
+
+## Telemetry and recovery
+
+**The problem.** Some attack will pass. What matters then is how soon somebody knows, and whether the data can be brought back.
+
+**The idea.** **Telemetry** is what systems report about themselves: logs (what happened), metrics (numbers over time) and flows (who talked to whom). One event alone rarely proves anything. Several together tell a story, and joining them is called **correlation**.
+
+```mermaid
+flowchart LR
+    A["Kernel: a web service<br/>tried to start a shell"] --> C["Correlation<br/>same service, same minute"]
+    B["Network: the same service<br/>tried an unknown address"] --> C
+    D["Edge: an odd request<br/>one second earlier"] --> C
+    C --> E["One alert, with a story"] --> F["A named person,<br/>with a written action"]
+    F --> G["Isolate"] --> H["Rebuild from<br/>signed images"] --> I["Restore data from<br/>a protected copy"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class A,B,C,D,E k
+    class F,G,H,I h
+```
+
+Attackers who want a ransom also look for the backups. One copy must therefore be out of reach of every credential that production has, and restoring must be practised ([CISA's ransomware guide](https://www.cisa.gov/stopransomware/ransomware-guide) advises offline, encrypted and tested backups).
+
+**In KINETIC:** see [Telemetry](../layers/telemetry.md).
+
+**What it does not do:** seeing is not stopping. An alert that nobody reads has no effect.
+
+## When a control itself fails
+
+A door lock can fail in two ways: stuck shut or stuck open. So can every control.
+
+| Behaviour | Meaning | Used for |
+| :-- | :-- | :-- |
+| **Fail closed** | Refuse everything | Controls that decide about requests |
+| **Fail static** | Keep the last approved rules, and accept no new ones | Systems that manage rules |
+| **Fail loud** | Let traffic continue, and tell a person | Systems that watch |
+
+[ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) proposes which component does what, and [section 6.8](06-runtime-view.md#68-when-a-part-stops) shows the effect.
+
+## Test yourself
+
+Can you answer these? If so, you are ready for [section 3](03-context-and-scope.md).
+
+<details>
+<summary>A service has a valid certificate. Does that mean its request is allowed?</summary>
+
+No. The certificate says who it is (authentication). Whether it may do this is a separate question (authorisation).
+</details>
+
+<details>
+<summary>Why does an outbound rule help, when the attacker is already inside?</summary>
+
+The attacker needs a way out to fetch tools, to receive commands and to send data away.
+</details>
+
+<details>
+<summary>Two firewalls of the same make stand behind each other. Is that defence in depth?</summary>
+
+Only partly. A flaw in the product, or one stolen administrator account, opens both.
+</details>

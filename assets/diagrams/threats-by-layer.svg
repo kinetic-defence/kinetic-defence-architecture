@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Which layer answers which attack</title>
+  <desc id="d">A matrix of ten attack techniques against the seven layers. Each cell says whether the layer is the first barrier, a next barrier, only sees the attack, or does nothing.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="568" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">Which layer answers which attack</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">Our own assessment. Nothing has been tested.</text>
+  <text x="346.143" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">1. Edge</text>
+  <text x="442.429" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">2. Identity</text>
+  <text x="538.714" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">3. Control</text>
+  <text x="635" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">4. Network</text>
+  <text x="731.286" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">5. Kernel</text>
+  <text x="827.571" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">6. Telemetry</text>
+  <text x="923.857" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">7. Intent</text>
+  <text x="28" y="144" font-size="14.5" fill="#162436" font-weight="600">Exploiting a public application</text>
+  <rect x="300" y="122" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="346.143" y="144" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="396.286" y="122" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="144" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="122" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="144" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="122" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="635" y="144" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="685.143" y="122" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="731.286" y="144" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="781.429" y="122" width="92.2857" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="827.571" y="144" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Sees</text>
+  <rect x="877.714" y="122" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="144" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="182" font-size="14.5" fill="#162436" font-weight="600">Web shell</text>
+  <rect x="300" y="160" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346.143" y="182" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="396.286" y="160" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="182" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="160" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="182" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="160" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="635" y="182" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="685.143" y="160" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="731.286" y="182" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="781.429" y="160" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="827.571" y="182" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="877.714" y="160" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="182" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="220" font-size="14.5" fill="#162436" font-weight="600">Leaked or hard-coded credentials</text>
+  <rect x="300" y="198" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="346.143" y="220" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="396.286" y="198" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="442.429" y="220" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="492.571" y="198" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="220" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="198" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="635" y="220" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="685.143" y="198" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="731.286" y="220" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="781.429" y="198" width="92.2857" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="827.571" y="220" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Sees</text>
+  <rect x="877.714" y="198" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="220" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="258" font-size="14.5" fill="#162436" font-weight="600">Password spraying</text>
+  <rect x="300" y="236" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="346.143" y="258" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="396.286" y="236" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="258" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="236" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="258" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="236" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="635" y="258" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="685.143" y="236" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="731.286" y="258" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="781.429" y="236" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="827.571" y="258" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="877.714" y="236" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="258" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="296" font-size="14.5" fill="#162436" font-weight="600">Cloud metadata abuse</text>
+  <rect x="300" y="274" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346.143" y="296" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="396.286" y="274" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="442.429" y="296" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="492.571" y="274" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="296" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="274" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="635" y="296" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="685.143" y="274" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="731.286" y="296" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="781.429" y="274" width="92.2857" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="827.571" y="296" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Sees</text>
+  <rect x="877.714" y="274" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="296" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="334" font-size="14.5" fill="#162436" font-weight="600">Supply-chain compromise</text>
+  <rect x="300" y="312" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346.143" y="334" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="396.286" y="312" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="334" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="312" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="334" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="312" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="635" y="334" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="685.143" y="312" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="731.286" y="334" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="781.429" y="312" width="92.2857" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="827.571" y="334" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Sees</text>
+  <rect x="877.714" y="312" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="334" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="372" font-size="14.5" fill="#162436" font-weight="600">Pass-the-ticket, pass-the-hash</text>
+  <rect x="300" y="350" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346.143" y="372" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="396.286" y="350" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="372" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="350" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="372" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="350" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="635" y="372" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="685.143" y="350" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="731.286" y="372" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="781.429" y="350" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="827.571" y="372" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="877.714" y="350" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="372" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="410" font-size="14.5" fill="#162436" font-weight="600">Forgotten or legacy systems</text>
+  <rect x="300" y="388" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346.143" y="410" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="396.286" y="388" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="410" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="388" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="410" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="388" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="635" y="410" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="685.143" y="388" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="731.286" y="410" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="781.429" y="388" width="92.2857" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="827.571" y="410" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Sees</text>
+  <rect x="877.714" y="388" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="923.857" y="410" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <text x="28" y="448" font-size="14.5" fill="#162436" font-weight="600">Misuse of a valid service identity</text>
+  <rect x="300" y="426" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="346.143" y="448" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="396.286" y="426" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="448" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="426" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="538.714" y="448" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="588.857" y="426" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="635" y="448" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="685.143" y="426" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="731.286" y="448" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="781.429" y="426" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="827.571" y="448" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="877.714" y="426" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="448" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="486" font-size="14.5" fill="#162436" font-weight="600">Sending data out</text>
+  <rect x="300" y="464" width="92.2857" height="34" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="346.143" y="486" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">First</text>
+  <rect x="396.286" y="464" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="442.429" y="486" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="492.571" y="464" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="538.714" y="486" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="588.857" y="464" width="92.2857" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="635" y="486" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Next</text>
+  <rect x="685.143" y="464" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="731.286" y="486" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="781.429" y="464" width="92.2857" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="827.571" y="486" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Sees</text>
+  <rect x="877.714" y="464" width="92.2857" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="923.857" y="486" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <text x="28" y="546" font-size="14" fill="#475569">First: the first barrier.  Next: acts if the first one fails.  Sees: records it, for a person to act on.</text>
+</svg>
