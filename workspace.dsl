@@ -72,9 +72,12 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             group "6. Telemetry" {
                 zeek = container "Network sensor" "Records metadata at zone boundaries." "Zeek"
                 hubble = container "Flow observer" "Records flows between workloads." "Hubble"
-                collector = container "Metrics collector" "Collects metrics in each cluster and sends them on." "Prometheus, agent mode"
-                metrics = container "Metrics and dashboards" "Stores metrics, draws dashboards and raises alerts." "Prometheus, Grafana"
-                siem = container "Event correlation" "Stores and correlates logs and events from all layers." "Wazuh"
+                collector = container "Telemetry collector" "Reads logs and metrics on every node, removes secrets and sends the rest on." "OpenTelemetry Collector"
+                intake = container "Telemetry gateway" "Receives from listed senders only, and passes on to the stores." "OpenTelemetry Collector"
+                metrics = container "Metrics store" "Keeps numbers over time." "VictoriaMetrics"
+                logs = container "Log store" "Keeps every event, and lets no sender or reader delete one." "VictoriaLogs"
+                dashboards = container "Dashboards and alerts" "Reads both stores, draws dashboards and raises alerts." "Grafana"
+                siem = container "Event correlation" "Joins security events into one story, where needed." "Wazuh"
                 chat = container "Alert delivery" "Brings alerts to people." "Mattermost"
                 backup = container "Backup store" "Accepts new copies, and lets no sender delete old ones." "restic, append-only"
             }
@@ -168,19 +171,25 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
 
             // Telemetry
             hubble -> cilium "Reads flows from" "gRPC"
-            hubble -> siem "Sends flows to" "JSON"
-            zeek -> siem "Sends metadata to" "JSON"
-            tetragon -> siem "Sends events to" "JSON"
-            gateway -> siem "Sends WAF events to" "JSON"
-            egress -> siem "Sends refused destinations to" "JSON"
-            idp -> siem "Sends sign-in events to" "JSON"
-            proxy -> siem "Sends refused calls to" "JSON"
-            nac -> siem "Sends admission decisions to" "JSON"
-            opa -> siem "Sends decisions to" "JSON"
+            hubble -> collector "Writes flows for" "JSON, local file"
+            tetragon -> collector "Writes events for" "JSON, local file"
+            gateway -> collector "Writes WAF events for" "JSON, local file"
+            egress -> collector "Writes refused destinations for" "JSON, local file"
+            idp -> collector "Writes sign-in events for" "JSON, local file"
+            proxy -> collector "Writes refused calls for" "JSON, local file"
+            nac -> collector "Writes admission decisions for" "Local file"
+            opa -> collector "Writes decisions for" "JSON, local file"
+            zeek -> intake "Writes metadata for" "JSON, local file"
             collector -> tetragon "Collects metrics from" "HTTP"
             collector -> cilium "Collects metrics from" "HTTP"
-            collector -> metrics "Sends metrics to" "Remote write, HTTPS"
-            metrics -> chat "Sends alerts to" "Webhook, HTTPS"
+            collector -> intake "Sends logs and metrics to" "OTLP, mTLS"
+            intake -> metrics "Writes metrics to" "OTLP, HTTPS"
+            intake -> logs "Writes logs and events to" "OTLP, HTTPS"
+            intake -> siem "Hands security events to" "JSON, local file"
+            dashboards -> metrics "Queries" "HTTPS"
+            dashboards -> logs "Queries" "HTTPS"
+            dashboards -> chat "Sends alerts to" "Webhook, HTTPS"
+            gitops -> collector "Applies configuration to" "Kubernetes API"
             siem -> chat "Sends alerts to" "Webhook, HTTPS"
             nautobot -> backup "Sends copies to" "HTTPS"
             secrets -> backup "Sends copies to" "HTTPS"
@@ -210,12 +219,12 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                     containerInstance kinetic.tetragon
                     containerInstance kinetic.spireAgent
                     containerInstance kinetic.hubble
+                    containerInstance kinetic.collector
                 }
                 deploymentNode "Cluster services" "The same base, with these agents, also runs in the edge and platform clusters." "Kubernetes Deployments" {
                     containerInstance kinetic.admission
                     containerInstance kinetic.gitops
                     containerInstance kinetic.spireServer
-                    containerInstance kinetic.collector
                 }
                 deploymentNode "Application pod" "One application, with its own proxy where it needs one." "Kubernetes Pod" {
                     softwareSystemInstance workloads
@@ -247,8 +256,11 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             }
             telemetryZone = deploymentNode "Telemetry zone" "Receives. Opens connections only to deliver alerts." "Kairos virtual machines" {
                 containerInstance kinetic.zeek
-                containerInstance kinetic.siem
+                containerInstance kinetic.intake
                 containerInstance kinetic.metrics
+                containerInstance kinetic.logs
+                containerInstance kinetic.dashboards
+                containerInstance kinetic.siem
                 containerInstance kinetic.chat
                 containerInstance kinetic.backup
             }
@@ -290,7 +302,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "TelemetryLayer" "How signals reach a person, and copies reach the backup store." {
-            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.metrics kinetic.siem kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
+            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.intake kinetic.metrics kinetic.logs kinetic.dashboards kinetic.siem kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
             exclude "kinetic.gateway -> kinetic.idp"
             exclude "kinetic.gateway -> kinetic.proxy"
             exclude "kinetic.nautobot -> kinetic.secrets"
@@ -346,7 +358,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             workloads -> kinetic.proxy "Calls an outside service"
             kinetic.proxy -> kinetic.egress "Forwards the call over mutual TLS"
             kinetic.egress -> destinations "Connects, if this service may use this destination"
-            kinetic.egress -> kinetic.siem "Reports a refused destination"
+            kinetic.egress -> kinetic.collector "Reports a refused destination"
             autoLayout lr
         }
         dynamic kinetic "FirewallPropose" "A firewall change, from intent to approval." {
@@ -399,8 +411,11 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 "mermaid.sequenceDiagram" "true"
             }
             kinetic.tetragon -> workloads "Blocks a shell in a web service"
-            kinetic.tetragon -> kinetic.siem "Sends the event"
-            kinetic.hubble -> kinetic.siem "Sends the related flows"
+            kinetic.tetragon -> kinetic.collector "Writes the event"
+            kinetic.hubble -> kinetic.collector "Writes the related flows"
+            kinetic.collector -> kinetic.intake "Sends both on, without secrets"
+            kinetic.intake -> kinetic.logs "Keeps them as evidence"
+            kinetic.intake -> kinetic.siem "Hands them over for correlation"
             kinetic.siem -> kinetic.chat "Raises one correlated alert"
             kinetic.chat -> analyst "Notifies a named person"
             autoLayout lr
@@ -409,13 +424,14 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             include reference.edgeZone reference.appZone
             exclude "kinetic.gitops -> *"
             exclude "kinetic.collector -> *"
+            exclude "kinetic.gateway -> kinetic.collector"
+            exclude "kinetic.egress -> kinetic.collector"
             exclude "workloads -> kinetic.proxy"
             autoLayout lr
         }
         deployment kinetic reference "DeploymentManagement" "Reference environment: the zones that govern and watch." {
             include reference.platformZone reference.deployZone reference.telemetryZone
             exclude "kinetic.exporter -> kinetic.nautobot"
-            exclude "kinetic.idp -> kinetic.siem"
             autoLayout lr
         }
         styles {

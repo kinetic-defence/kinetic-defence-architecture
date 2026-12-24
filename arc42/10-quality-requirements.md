@@ -53,6 +53,7 @@ flowchart LR
 | Independence | A service skips the outbound proxy, and Cilium refuses the connection | NET-06 |
 | Independence | A test identity calls a production service, and is refused | IDN-06 |
 | Verifiability | Each blocking layer refuses one test request, and each refusal is found in central logging | TEL-01 |
+| Verifiability | The connection to the Telemetry zone breaks for an hour. Events from that hour are found afterwards | TEL-07 |
 | Continuity | Nautobot, Forgejo and Flux are stopped. Existing policy stays in force | INT-09 |
 | Continuity | The SPIRE server of a cluster is stopped for one hour. No call fails | **Gap:** measure with IDN-02 |
 | Continuity | OPA is stopped. Requests that need it are refused, not allowed | CTL-04 |
@@ -69,7 +70,7 @@ The continuity scenario for OPA looks odd: refusing *stops* work. It is there be
 | [Control](../layers/control.md) | 5 | CTL-01 to CTL-04 | CTL-05 | |
 | [Network](../layers/network.md) | 7 | NET-01, 03, 04, 06, 07 | NET-02, 05 | |
 | [Kernel](../layers/kernel.md) | 9 | KRN-01 to KRN-04, 06, 07, 09 | | KRN-05, 08 |
-| [Telemetry](../layers/telemetry.md) | 5 | | TEL-01 to TEL-03 | TEL-04, 05 |
+| [Telemetry](../layers/telemetry.md) | 7 | | TEL-01 to TEL-03, 06 | TEL-04, 05, 07 |
 | [Intent](../layers/intent.md) | 9 | INT-03, 04, 06, 07, 08 | INT-01, 02, 05 | INT-09 |
 
 The empty cells are worth a discussion. Edge and Control have no requirement for staying available.

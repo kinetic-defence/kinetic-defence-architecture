@@ -39,6 +39,7 @@ Part of the [arc42 documentation](README.md).
 | C4 | A way to draw a system at four levels of detail: context, containers, components, code |
 | Certificate | A document, signed by an authority, that ties a name to a key. [Explained](08-concepts-explained.md#tls-and-mutual-tls) |
 | Cluster, node, pod | In Kubernetes: a group of machines, one machine, and the smallest unit that is started on it |
+| Collector | A program that gathers logs and metrics, puts them into one form, and passes them on. [Explained](08-concepts-explained.md#the-road-from-an-event-to-a-person) |
 | Container | In Kubernetes, a packaged program. In C4 diagrams, any program that runs on its own |
 | Correlation | Joining several events into one story. [Explained](08-concepts-explained.md#telemetry-and-recovery) |
 | Default deny | Everything is refused unless it is listed |
@@ -58,15 +59,18 @@ Part of the [arc42 documentation](README.md).
 | L3/L4, L7 | Network layers. L3/L4 is about addresses and ports, L7 about the content of requests such as HTTP. [Explained](08-concepts-explained.md#layers-3-4-and-7-of-the-network) |
 | Lateral movement | Moving from one stolen system to the next. [Explained](08-concepts-explained.md#segmentation-and-default-deny) |
 | Least privilege | Giving only the rights that a task needs |
+| Log, metric, trace | A sentence about one event, a number over time, and the path of one request through several programs |
 | LSM | Linux Security Modules: the kernel's hooks for refusing an action |
 | Metadata address | An internal address in many clouds where a machine can ask for its own credentials |
 | Mutual TLS (mTLS) | An encrypted connection in which both sides prove their identity. [Explained](08-concepts-explained.md#tls-and-mutual-tls) |
+| Open core | A product whose basis is open source, while some functions are sold under another licence |
+| OpenTelemetry, OTLP | An open standard for telemetry, and its protocol for sending it |
 | OSI-approved licence | A licence that the Open Source Initiative recognises as open source |
 | Passkey | A sign-in method that works only for the real site and never sends a secret. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | Pipeline, runner | The automatic steps that test and build a change, and the machine that performs them |
 | Policy decision and enforcement | Deciding whether something is allowed, and carrying out that decision. KINETIC keeps them apart |
 | Proxy | A program that stands between two others and passes, checks or refuses what they send |
-| Pull request | A proposed change that others can read, test and approve before it counts |
+| Pull request | A proposed change that others can read, test and approve before it counts. GitLab calls it a merge request |
 | Registry | The store for images and policy bundles |
 | Root of trust | The part that all others believe, and that must therefore be protected most |
 | Service mesh | Proxies that carry the calls between services, plus a central system that manages them. They run beside each service, or once per machine. In KINETIC it is Cilium, once per machine |
@@ -79,6 +83,7 @@ Part of the [arc42 documentation](README.md).
 | TPM | A chip, real or virtual, that keeps keys and can prove the state of a machine |
 | Trust domain | The set of names that one SPIFFE root of trust can issue. [Explained](08-concepts-explained.md#workload-identity) |
 | WAF | Web application firewall: refuses requests that match known attack patterns |
+| Workflow engine | A program that leads people and systems through the steps of a procedure, and remembers where it is |
 | Workload | A running program or service that KINETIC protects |
 | Zero trust | Giving no trust because of location or ownership. [Explained](08-concepts-explained.md#zero-trust) |
 | Zone | An area of the network with its own border and rules |

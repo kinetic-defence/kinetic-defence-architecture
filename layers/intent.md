@@ -12,6 +12,7 @@ sources:
   - "[Nautobot Firewall Models: overview](https://docs.nautobot.com/projects/firewall-models/en/latest/user/app_overview/)"
   - "[Nautobot Firewall Models: Capirca](https://docs.nautobot.com/projects/firewall-models/en/latest/user/capirca/)"
   - "[Nautobot Golden Config: overview](https://docs.nautobot.com/projects/golden-config/en/latest/user/app_overview/)"
+  - "[GitLab: merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)"
   - "[Nautobot: webhooks](https://docs.nautobot.com/projects/core/en/stable/user-guide/platform-functionality/webhook/)"
 date: 2026-12-24
 ---
@@ -33,6 +34,7 @@ Hold what should exist, change it only through tests and approval, and report an
 |  | [Nautobot](https://docs.nautobot.com/) | Source of truth for the network and L4 firewall intent. Reports drift | Apache-2.0, also for the apps Firewall Models, Golden Config and SSoT | Initial |
 | <a href="https://git-scm.com/"><img src="../assets/logos/git.svg" alt="Git logo" height="32"></a> | [Git](https://git-scm.com/) | Source of truth for all other policy | GPL-2.0 | Initial |
 | <a href="https://forgejo.org/"><img src="../assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> | [Forgejo](https://forgejo.org/) | Hosts Git, records approvals, runs the pipeline and stores signed artefacts ([ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md)) | GPL-3.0 | Added |
+|  | [GitLab](https://docs.gitlab.com/) | Takes the place of Forgejo where an environment already runs it, under conditions ([ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md)) | **Mixed, see limits.** Source MIT, enterprise parts not open source | Proposed, as an alternative |
 | <a href="https://fluxcd.io/"><img src="../assets/logos/flux.svg" alt="Flux logo" height="32"></a> | [Flux](https://fluxcd.io/) | Pulls signed policy into each cluster and corrects drift ([ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md)) | Apache-2.0 | Added |
 |  | [Batfish](https://batfish.org/) | Checks reachability and shadowed rules before deployment, on supported platforms | Apache-2.0 | Initial |
 |  | [Ansible](https://docs.ansible.com/) | Configures devices, and hosts that do not run Kairos | GPL-3.0 | Initial |
@@ -87,6 +89,7 @@ None is implemented or tested yet.
 - Importing existing rules from devices is listed as future development.
 - Nautobot's webhook fires when a change is saved, before approval. The intent exporter therefore proposes a fixed version, and never deploys.
 - Forgejo holds three roles, so its administrators need close control.
+- **GitLab is open core.** Its open-source code can record an approval but not require one. Requiring it needs the Premium tier, which is not open source ([ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md)).
 - Nautobot's apps and Jobs are Python, and Batfish's documented client is too. [ADR-0007](../adr/0007-write-our-own-code-only-in-rust.md) says how the Rust rule treats them.
 - Capirca's latest release is from January 2023.
 
@@ -94,3 +97,4 @@ None is implemented or tested yet.
 
 - Which firewall platforms must Capirca and Batfish support?
 - Does OpenBao accept the sign-in tokens that Forgejo issues? See [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md#verification).
+- Is GitLab an alternative to Forgejo, or should it replace it? [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) proposes the first.

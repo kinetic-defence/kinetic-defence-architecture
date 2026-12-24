@@ -19,8 +19,8 @@ The logos identify the projects that this architecture uses, and link to their h
 | `kyverno.svg` | Kyverno | [cncf/artwork](https://github.com/cncf/artwork/tree/61532d8121546117e3383c3c1654a22c9eec49a7/projects/kyverno) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
 | `open-policy-agent.svg` | Open Policy Agent | [cncf/artwork](https://github.com/cncf/artwork/tree/61532d8121546117e3383c3c1654a22c9eec49a7/projects/open-policy-agent) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
 | `openbao.svg` | OpenBao | [openbao/artwork](https://github.com/openbao/artwork/tree/2387118edc846d2ec82ffd72409a3e0fe3be8519/color) | By the OpenBao project, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `opentelemetry.svg` | OpenTelemetry | [cncf/artwork](https://github.com/cncf/artwork/tree/61532d8121546117e3383c3c1654a22c9eec49a7/projects/opentelemetry) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
 | `opentofu.svg` | OpenTofu | [cncf/artwork](https://github.com/cncf/artwork/tree/61532d8121546117e3383c3c1654a22c9eec49a7/projects/opentofu) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
-| `prometheus.svg` | Prometheus | [cncf/artwork](https://github.com/cncf/artwork/tree/61532d8121546117e3383c3c1654a22c9eec49a7/projects/prometheus) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
 | `spire.svg` | SPIRE | [cncf/artwork](https://github.com/cncf/artwork/tree/61532d8121546117e3383c3c1654a22c9eec49a7/projects/spire) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
 | `tetragon-dark.svg` | Tetragon, for dark backgrounds | [cilium/tetragon](https://github.com/cilium/tetragon/blob/c59c4677afd0a3e0e3c92d7ec99978bac1532aac/docs/assets/icons/logo-dark.svg) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
 | `tetragon.svg` | Tetragon | [cilium/tetragon](https://github.com/cilium/tetragon/blob/c59c4677afd0a3e0e3c92d7ec99978bac1532aac/docs/assets/icons/logo.svg) | [Linux Foundation trademark guidelines](https://www.linuxfoundation.org/legal/trademark-usage) |
@@ -38,8 +38,9 @@ These projects appear by name only. A logo can be added when its owner gives per
 | Grafana | [Requires written permission for this use](https://grafana.com/trademark-policy/) |
 | Ansible | [Red Hat's guidelines](https://www.redhat.com/en/about/trademark-guidelines-and-policies) give no general permission for logos |
 | Mattermost | Its licence file requires prior written approval |
+| GitLab | Its [trademark guidelines](https://handbook.gitlab.com/handbook/marketing/brand-and-product-marketing/brand/brand-activation/trademark-guidelines/) do not permit it |
 | NetBird | The [press kit](https://netbird.io/press) is offered for media use |
-| Batfish, Calico, Coraza, FreeRADIUS, Gitleaks, Nautobot, restic | No published logo terms found |
+| Batfish, Calico, Coraza, FreeRADIUS, Gitleaks, Nautobot, restic, VictoriaMetrics, VictoriaLogs | No published logo terms found |
 
 ## Adding a logo
 

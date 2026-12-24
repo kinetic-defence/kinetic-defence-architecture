@@ -13,6 +13,7 @@ sources:
   - "[SPIFFE: concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)"
   - "[eBPF: what is eBPF?](https://ebpf.io/what-is-ebpf/)"
   - "[OpenGitOps: principles](https://opengitops.dev/)"
+  - "[OpenTelemetry: what it is](https://opentelemetry.io/docs/what-is-opentelemetry/)"
 date: 2026-12-24
 ---
 
@@ -318,9 +319,32 @@ flowchart LR
     class F,G,H,I h
 ```
 
+### The road from an event to a person
+
+Every product writes its reports in its own way and place. If each also had to know every store, twenty products and three stores would need sixty connections. So KINETIC puts a **collector** in between: a program that gathers reports, puts them into one common form, and passes them on.
+
+```mermaid
+flowchart LR
+    A["Many products,<br/>many formats"] --> C["<b>Collector</b><br/>gather, clean,<br/>one form"]
+    C --> M["<b>Metrics store</b><br/>'refusals per minute: 40'"]
+    C --> L["<b>Log store</b><br/>'10:42, shop tried<br/>to start a shell'"]
+    M --> G["Dashboards<br/>and alerts"]
+    L --> G
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    class A n
+    class C,M,L,G k
+```
+
+Two stores, because the questions differ. A **metric** is a number, small and quick to compare: it shows *that* something is unusual. A **log** is a sentence about one event: it shows *what* happened. **OpenTelemetry** is an open standard for the common form, so no supplier owns it ([opentelemetry.io](https://opentelemetry.io/docs/what-is-opentelemetry/)).
+
+The collector also **cleans**. Programs sometimes write a password into a log by mistake. It is removed on the machine, before it travels.
+
+### Recovery
+
 Attackers who want a ransom also look for the backups. One copy must therefore be out of reach of every credential that production has, and restoring must be practised ([CISA's ransomware guide](https://www.cisa.gov/stopransomware/ransomware-guide) advises offline, encrypted and tested backups).
 
-**In KINETIC:** see [Telemetry](../layers/telemetry.md).
+**In KINETIC:** the OpenTelemetry Collector gathers, VictoriaMetrics and VictoriaLogs store, Grafana warns, and Wazuh correlates when that is not enough. restic keeps the copies. The first three are proposed. See [Telemetry](../layers/telemetry.md).
 
 **What it does not do:** seeing is not stopping. An alert that nobody reads has no effect.
 
