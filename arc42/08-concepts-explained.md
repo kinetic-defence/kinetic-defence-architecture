@@ -73,7 +73,7 @@ flowchart LR
 
 Two roles matter in this picture. The **enforcement point** stops or passes a request. The **decision point** knows the rules. Keeping them apart means that rules can change without touching what enforces them.
 
-**In KINETIC:** Envoy enforces, and Open Policy Agent (OPA) decides where a rule needs data. See [Control](../layers/control.md).
+**In KINETIC:** Cilium and Envoy enforce, and Open Policy Agent (OPA) decides where a rule needs data. See [Control](../layers/control.md).
 
 **What it does not do:** zero trust is a way to design, not a product. It does not say that people are dishonest.
 
@@ -86,7 +86,7 @@ Two words that look alike and mean different things.
 | Question | Who are you? | What may you do? |
 | Everyday example | Showing a passport | The visa inside it |
 | For people, in KINETIC | Keycloak, with passkeys | OPA rules |
-| For programs, in KINETIC | SPIRE certificates | Envoy's list of allowed callers |
+| For programs, in KINETIC | SPIRE certificates, or Cilium's identity inside a cluster | The list of allowed callers in Envoy or Cilium |
 | Typical failure | A stolen password | A user who can open another customer's invoice |
 
 A **passkey** is a sign-in method where the device proves that it holds a key, and never sends it. The key works only for the real site, so a false site gets nothing that it can use ([W3C WebAuthn](https://www.w3.org/TR/webauthn-3/)). This is what "phishing-resistant" means here.
@@ -117,7 +117,9 @@ sequenceDiagram
     A->>B: The request, encrypted
 ```
 
-**In KINETIC:** every call between services uses mutual TLS. The Envoy proxy beside each service does it, so the application needs no change.
+**In KINETIC:** every call that crosses the border of a cluster uses mutual TLS. An Envoy proxy beside the service does it, so the application needs no change.
+
+Inside a cluster it is not used yet. There, Cilium knows each program by its labels and encrypts what travels between machines. That is weaker: it proves the machine, not the program. Mutual TLS follows when Cilium's own version is ready ([ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md)).
 
 **What it does not do:** it proves *who* calls, not that the caller is healthy or allowed. A stolen certificate works until it expires. That is why the next idea is needed.
 
@@ -158,7 +160,7 @@ A SPIFFE name looks like a web address: `spiffe://production/cluster-1/shop/fron
 
 ![What a control can see of a message](../assets/diagrams/what-each-layer-sees.svg)
 
-**In KINETIC:** Cilium and the firewalls own L3 and L4, and Envoy owns L7. One owner for each kind of rule means that everyone knows where to look when something is refused ([ADR-0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md)).
+**In KINETIC:** Cilium and the firewalls own L3 and L4. For L7, each port has one owner: Cilium for calls inside a cluster, or the Envoy beside the service for the rest. One owner means that everyone knows where to look when something is refused ([ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md)).
 
 A **web application firewall** (WAF) is an L7 control that refuses requests that look like known attacks. KINETIC uses Coraza with the [OWASP Core Rule Set](https://coreruleset.org/).
 

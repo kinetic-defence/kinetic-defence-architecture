@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Accepted
+Superseded by [17. Use Cilium Service Mesh between services](0017-use-cilium-service-mesh-between-services.md)
 
 ## Context
 

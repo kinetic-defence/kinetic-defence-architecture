@@ -4,9 +4,9 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
-If accepted, this record supersedes [ADR-0003](0003-cilium-owns-l4-envoy-owns-l7.md).
+Supersedes [3. Cilium owns L3/L4 policy and Envoy owns L7 policy](0003-cilium-owns-l4-envoy-owns-l7.md)
 
 ## Context
 
@@ -18,7 +18,7 @@ Cilium is already on every node. Its mesh adds HTTP rules through one Envoy per 
 2. **The successor and HTTP rules are not documented to work together.** An open issue in the Cilium project asks for exactly this to be written down.
 3. **HTTP rules match path, method, host and headers.** They do not validate a user's token.
 
-ADR-0003 forbids HTTP rules in Cilium, so the maintainer's choice cannot be carried out without replacing it.
+ADR-0003 forbade HTTP rules in Cilium, so the maintainer's choice could not be carried out without replacing it.
 
 ## Decision
 
@@ -64,14 +64,14 @@ flowchart LR
 - **CTL-01 is not met inside a cluster until step 4.** Cilium knows the caller by the labels of its pod, not by a certificate. WireGuard proves the node, not the service, and does not encrypt traffic that stays on one node.
 - **The Network and Control layers become less independent.** One product then decides about both connections and requests inside a cluster, so one flaw can open both. Kyverno and the Envoy at the borders are other products. Tetragon is a separate program, but from the same project. This weakens principle P4 on purpose.
 
-**If accepted, also change:** ADR-0003 to superseded; CTL-01, CTL-02 and NET-02; the Control and Network layers; sections 5 to 8 and the C4 model; and R13, with a new risk for Cilium. Step 4 also touches [ADR-0014](0014-one-spiffe-trust-domain-per-environment.md), because ztunnel names a service `/ns/<namespace>/sa/<service account>`, without the cluster.
+**Changed with it:** CTL-01, CTL-03 and NET-02, a new NET-07 and risk R17, the Control and Network layers, sections 4 to 8 and the C4 model. Step 4 also touches [ADR-0014](0014-one-spiffe-trust-domain-per-environment.md), because ztunnel names a service `/ns/<namespace>/sa/<service account>`, without the cluster.
 
 ## Verification
 
 Nothing has been tested.
 
 1. An unlisted service in the same cluster is refused, by connection and by HTTP path.
-2. A capture between two nodes shows only encrypted traffic.
+2. NET-07 passes: a capture between two nodes shows only encrypted traffic.
 3. CTL-02 to CTL-05 pass, and CTL-01 passes for calls that cross a cluster border.
 4. Stop Cilium's Envoy on one node, and record what happens to services with HTTP rules. [ADR-0016](0016-fail-closed-fail-static-or-fail-loud.md) requires that requests are refused.
 

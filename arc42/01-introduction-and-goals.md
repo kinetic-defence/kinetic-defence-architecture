@@ -18,7 +18,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** which problem KINETIC addresses, its answer on one page, and what matters most when two wishes conflict.
 
-**Status:** first draft of a target design. ADRs 0001 to 0012 and 0014 to 0016 are accepted, 0013 is rejected, and 0017 is proposed. Nothing is built or tested.
+**Status:** first draft of a target design. The maintainer has decided on all 17 ADRs: 15 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
 
 ## 1.1 The problem
 
@@ -63,7 +63,7 @@ Are some words new? [The ideas, explained](08-concepts-explained.md) builds them
 
 ## 1.3 Requirements overview
 
-KINETIC has 45 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
+KINETIC has 46 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
 
 1. limit what is reachable, and verify every user and request that enters;
 2. give each workload (a running program) a provable, short-lived identity;

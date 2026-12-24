@@ -67,7 +67,7 @@ The continuity scenario for OPA looks odd: refusing *stops* work. It is there be
 | [Edge](../layers/edge.md) | 5 | EDG-01 to EDG-05 | | |
 | [Identity](../layers/identity.md) | 6 | IDN-01, 02, 04, 06 | IDN-03 | IDN-05 |
 | [Control](../layers/control.md) | 5 | CTL-01 to CTL-04 | CTL-05 | |
-| [Network](../layers/network.md) | 6 | NET-01, 03, 04, 06 | NET-02, 05 | |
+| [Network](../layers/network.md) | 7 | NET-01, 03, 04, 06, 07 | NET-02, 05 | |
 | [Kernel](../layers/kernel.md) | 9 | KRN-01 to KRN-04, 06, 07, 09 | | KRN-05, 08 |
 | [Telemetry](../layers/telemetry.md) | 5 | | TEL-01 to TEL-03 | TEL-04, 05 |
 | [Intent](../layers/intent.md) | 9 | INT-03, 04, 06, 07, 08 | INT-01, 02, 05 | INT-09 |

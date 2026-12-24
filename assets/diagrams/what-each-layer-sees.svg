@@ -26,7 +26,7 @@
   <text x="634" y="276.9" font-size="14" fill="#475569">which workload it is, not only its address</text>
   <rect x="616" y="322" width="356" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="634" y="350" font-size="15.5" fill="#162436" font-weight="700">"May this service and this user do this?"</text>
-  <text x="634" y="374" font-size="14" fill="#475569">Envoy and OPA. They stand where the</text>
-  <text x="634" y="392.9" font-size="14" fill="#475569">encryption ends, so they can read the</text>
-  <text x="634" y="411.8" font-size="14" fill="#475569">request</text>
+  <text x="634" y="374" font-size="14" fill="#475569">Envoy, OPA and Cilium's mesh. They stand</text>
+  <text x="634" y="392.9" font-size="14" fill="#475569">where the request is not encrypted, so</text>
+  <text x="634" y="411.8" font-size="14" fill="#475569">they can read it</text>
 </svg>
