@@ -21,7 +21,7 @@ This is a **reference environment**: an example that shows the rules. It is not 
 
 ## 7.1 Five zones
 
-A **zone** is an area with its own border. Things are in the same zone when they share a purpose, an exposure and an owner. [ADR-0015](../adr/0015-five-zones-with-default-deny-between-them.md) proposes five.
+A **zone** is an area with its own border. Things are in the same zone when they share a purpose, an exposure and an owner. [ADR-0015](../adr/0015-five-zones-with-default-deny-between-them.md) sets five.
 
 ![The five zones and the main flows between them](../assets/diagrams/zones.svg)
 

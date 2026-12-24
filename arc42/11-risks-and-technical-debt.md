@@ -37,10 +37,10 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R5 | Loss of SPIRE or OpenBao stops services | Low | Critical | Redundancy, tested restore, lifetimes longer than repair time | [Identity](../layers/identity.md) |
 | R6 | Enforcement blocks legitimate traffic | High | Medium | Observe a full business cycle, enforce one zone at a time | [Kernel](../layers/kernel.md), [Network](../layers/network.md) |
 | R7 | Alerts are too many, or reach nobody | High | High | Each alert has a recipient and an action | [Telemetry](../layers/telemetry.md) |
-| R8 | A firewall platform is not supported by Capirca or Batfish | Medium | Medium | Check platforms before ADR-0002 is accepted | [Intent](../layers/intent.md) |
+| R8 | A firewall platform is not supported by Capirca or Batfish | Medium | Medium | Check platforms before layer 7 is built | [Intent](../layers/intent.md) |
 | R9 | A component changes licence or stops being maintained | Medium | Medium | Principle P7, and a yearly review | All |
 | R10 | A reused project is compromised upstream, as Trivy was in March 2026 | Medium | High | Pin by digest or commit, verify signatures, and give scanners no secrets | [Kernel](../layers/kernel.md) |
-| R11 | A project cannot be connected from Rust | Medium | Medium | Test Batfish and Nautobot from Rust before ADR-0002 is accepted | [Intent](../layers/intent.md) |
+| R11 | A project cannot be connected from Rust | Medium | Medium | Test Batfish and Nautobot from Rust before layer 7 is built | [Intent](../layers/intent.md) |
 | R12 | The key that signs host images is stolen or lost, so every host is exposed or cannot be upgraded | Low | Critical | Separate key from container images, hardware-backed storage, tested replacement | [Kernel](../layers/kernel.md) |
 | R13 | A flaw in Envoy affects the edge, the services and the way out together | Medium | High | Cilium and firewalls as other products behind it, fast updates, separate deployments | [Edge](../layers/edge.md), [Control](../layers/control.md) |
 | R14 | Forgejo or its administrator account is taken over, and unapproved changes look approved | Low | Critical | Signing keys only in OpenBao, few administrators, audit trail in Telemetry, separate deploy runners | [Intent](../layers/intent.md) |
@@ -51,7 +51,8 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 
 Debt is something we know is not right yet, and must pay back.
 
-- The proposed projects for the outbound proxy, Git hosting and cluster deployment are chosen from documentation, not from a trial.
+- The projects for the outbound proxy, Git hosting and cluster deployment are chosen from documentation, not from a trial.
+- ADRs 0002 and 0012 were accepted before their tests were done.
 - Two connections are not verified: OpenBao with Forgejo's sign-in tokens, and Nautobot and Batfish from Rust.
 - SPIRE Controller Manager is labelled pre-production by its own project ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)).
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).

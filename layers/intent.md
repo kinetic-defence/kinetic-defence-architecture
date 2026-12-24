@@ -32,7 +32,7 @@ Hold what should exist, change it only through tests and approval, and report an
 | :-: | :-- | :-- | :-- | :-- |
 |  | [Nautobot](https://docs.nautobot.com/) | Source of truth for the network and L4 firewall intent. Reports drift | Apache-2.0, also for the apps Firewall Models, Golden Config and SSoT | Initial |
 | <a href="https://git-scm.com/"><img src="../assets/logos/git.svg" alt="Git logo" height="32"></a> | [Git](https://git-scm.com/) | Source of truth for all other policy | GPL-2.0 | Initial |
-| <a href="https://forgejo.org/"><img src="../assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> | [Forgejo](https://forgejo.org/) | Hosts Git, records approvals, runs the pipeline and stores signed artefacts ([ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md)) | GPL-3.0 | Proposed |
+| <a href="https://forgejo.org/"><img src="../assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> | [Forgejo](https://forgejo.org/) | Hosts Git, records approvals, runs the pipeline and stores signed artefacts ([ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md)) | GPL-3.0 | Added |
 | <a href="https://fluxcd.io/"><img src="../assets/logos/flux.svg" alt="Flux logo" height="32"></a> | [Flux](https://fluxcd.io/) | Pulls signed policy into each cluster and corrects drift ([ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md)) | Apache-2.0 | Proposed |
 |  | [Batfish](https://batfish.org/) | Checks reachability and shadowed rules before deployment, on supported platforms | Apache-2.0 | Initial |
 |  | [Ansible](https://docs.ansible.com/) | Configures devices, and hosts that do not run Kairos | GPL-3.0 | Initial |

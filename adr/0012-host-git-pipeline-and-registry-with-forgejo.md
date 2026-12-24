@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -42,7 +42,7 @@ These roles hold the power to change every layer. A small team must be able to r
 
 ## Verification
 
-INT-03, INT-04, INT-08 and KRN-02 pass. **Not verified:** that OpenBao's JWT sign-in accepts the tokens that Forgejo issues. Both sides document the standard (OpenID Connect), but we found no published test of the pair. Test this before acceptance.
+INT-03, INT-04, INT-08 and KRN-02 pass. **Not verified:** that OpenBao's JWT sign-in accepts the tokens that Forgejo issues. Both sides document the standard (OpenID Connect), but we found no published test of the pair. This was still open at acceptance. Test it before the pipeline is built.
 
 ## Sources
 

@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -35,7 +35,7 @@ Segmentation needs a reliable list of networks, devices and allowed flows. Sprea
 
 ## Verification
 
-INT-01 to INT-06 pass. **Needed before acceptance:** the list of firewall platforms, checked against Capirca and Batfish, and a test of Batfish from Rust ([ADR-0007](0007-write-our-own-code-only-in-rust.md)). Capirca's latest release is 2.0.8 of January 2023, so its maintenance needs a judgement too.
+INT-01 to INT-06 pass. **Still open at acceptance, and needed before anything is built on it:** the list of firewall platforms, checked against Capirca and Batfish, and a test of Batfish from Rust ([ADR-0007](0007-write-our-own-code-only-in-rust.md)). Capirca's latest release is 2.0.8 of January 2023, so its maintenance needs a judgement too.
 
 ## Sources
 
