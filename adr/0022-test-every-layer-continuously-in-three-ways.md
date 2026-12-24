@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -41,7 +41,7 @@ No single tool answers all three questions:
 
 The intervals are starting points.
 
-1. **One test for each row of the threat model.** Run it with every layer in place. Then switch off the first barrier and run it again. The next layer must stop it, and Telemetry must show it both times. This is the test of defence in depth.
+1. **One test for each row of the threat model.** Run it with every layer in place. Then switch off the first barrier and run it again. The next layer must stop it, and Telemetry must show it both times. Where Telemetry *is* the next layer, nothing stops the attack, so a person must be told in time. This is the test of defence in depth.
 2. **Telemetry is the judge, never the tool.** An attacker's success counts only when a planted marker was reached. A defence counts only when the refusal is found in the log store.
 3. **The range is an environment of its own**, built from the same Git repository, with invented data. It has its own trust domain ([ADR-0014](0014-one-spiffe-trust-domain-per-environment.md)) and the five zones ([ADR-0015](0015-five-zones-with-default-deny-between-them.md)). No route leads from it to another environment.
 4. **Production runs neither attack tools nor fault injection.** It runs only the harmless checks of the requirements, such as TEL-01.
@@ -54,7 +54,7 @@ The intervals are starting points.
    - Usage reporting is off, and the range's firewall refuses it anyway.
    - The stop switch is outside the tool: cut the range's network and stop its hosts. Test it before the first run.
 6. **Order.** Known techniques start when Telemetry can see them (phase 2). Failure tests start with enforcement (phase 4). The autonomous attacker comes last, when both pass.
-7. **Not a new layer.** Intent starts the tests, and Telemetry judges them.
+7. **Not a new layer.** The tools belong to Intent, which starts the tests. Telemetry judges them.
 
 If either attacker fails a condition, it is left out, and the other two kinds continue.
 
@@ -93,11 +93,11 @@ If either attacker fails a condition, it is left out, and the other two kinds co
 - Every new version of ARTEX needs a review before it is built, and the project changes daily.
 - An agent that finds nothing may just have been a weak model. Record model and version with each result.
 
-**If accepted, these change with it:** the threat model (one test per row), section 7 (the range, and the build order), section 10 (requirements for the tests), section 11 (a risk for the attack tool itself), Intent, Telemetry and the C4 model. Until then they describe the design without it.
+**Changed with it:** the threat model (how each row is tested), section 7 (where tests run, and the build order), section 10, risk R19, the requirements INT-10 to INT-12 and TEL-08, and the C4 model.
 
 ## Verification
 
-Nothing has been installed or tested. Before the first attack run, show that:
+INT-10 to INT-12 and TEL-08 pass. Nothing has been installed or tested. Before the first attack run, show that:
 
 1. a host in the range cannot reach another environment or an unlisted internet address;
 2. the stop switch ends a run while the tool's own console is unreachable;

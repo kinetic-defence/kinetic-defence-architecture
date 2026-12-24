@@ -52,6 +52,33 @@ A row with only one "First" and one "Next" is where the design is thin.
 
 The techniques come from the FBI alert, except password spraying (Cyllex) and the last two rows, which are our additions. The mapping to layers is our own assessment and has not been tested.
 
+## How each row is tested
+
+A table like this is a promise. [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) decides how it is checked, again and again:
+
+```mermaid
+flowchart LR
+    A["1. Attack with<br/>every layer in place"] --> B{"Stopped by the<br/>first barrier,<br/>and seen?"}
+    B -- yes --> C["2. Switch off the<br/>first barrier"]
+    C --> D["3. Same attack<br/>again"]
+    D --> E{"Stopped by the<br/>next layer, or<br/>a person told?"}
+    E -- yes --> F["The row holds"]
+    B -- no --> G["A gap to repair"]
+    E -- no --> G
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    class A,C,D k
+    class B,E d
+    class F h
+    class G n
+```
+
+"Seen" means that Telemetry has the event. What the attack tool reports does not count. In three rows Telemetry is itself the only next layer. It stops nothing, so those rows hold only when a person is told in time.
+
+An attacker with AI agents then looks for ways in that are *not* in the table, in a closed copy of the environment. What it finds becomes a new row. The idea is explained in [testing the layers](08-concepts-explained.md#testing-the-layers).
+
 ## Not covered yet
 
 - An insider with approval rights in the pipeline.

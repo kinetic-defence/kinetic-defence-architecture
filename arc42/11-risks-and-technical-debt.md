@@ -48,6 +48,7 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R16 | Certificates expire during a long outage of a SPIRE server, and healthy services stop calling each other | Medium | High | One server in each cluster with replicas, alert at once, measure the real time | [Identity](../layers/identity.md) |
 | R17 | A flaw in Cilium opens connections and requests inside a cluster together, and may hide it from Hubble | Medium | High | Envoy at the cluster borders, firewalls between zones, Kyverno, fast updates. Accepted in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | [Network](../layers/network.md), [Control](../layers/control.md) |
 | R18 | The Collector on a node is stopped or altered, and everything that node reports vanishes or is falsified together | Medium | High | Alert on silence, configuration only from Git, Zeek as a separate witness at the zone borders. Accepted with [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | [Telemetry](../layers/telemetry.md) |
+| R19 | An attack tool used for tests is itself harmful, or an autonomous attacker leaves its targets | Low | High | Closed range with invented data, no route out, build from a reviewed commit, stop switch outside the tool. Accepted in [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | [Intent](../layers/intent.md) |
 
 ## 11.3 Technical debt
 
@@ -64,4 +65,6 @@ Debt is something we know is not right yet, and must pay back.
 - Stored logs have no protected copy yet.
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
 - The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)).
-- The mapping of threats to layers has not been tested.
+- The mapping of threats to layers has not been tested. [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) says how it will be.
+- We found no independent review of the ARTEX fork, and have not reviewed its code ourselves.
+- The runner of Atomic Red Team last changed in September 2025.
