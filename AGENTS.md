@@ -21,6 +21,12 @@ Rules for every person and agent that writes in this repository.
 
 - **ADRs** are made with `adr new` and listed in [section 9](arc42/09-architecture-decisions.md). Only the maintainer accepts one. Once accepted, it is superseded, not rewritten.
 - **Diagrams of the system** come from `workspace.dsl`. Never edit the text between `c4:` markers by hand. Mermaid written by hand is for simple explanations only.
+- **Pictures** in `assets/diagrams/` are SVG with their own background, so that they work on light and dark pages. Give each a `<title>` and a `<desc>`, and never let colour alone carry meaning.
+- **Matching pictures.** `threats-by-layer.svg`, `risk-matrix.svg`, `what-keeps-working.svg` and `build-phases.svg` repeat tables in sections 6, 7, 8 and 11. Change both together.
+
+## Reader
+
+The `arc42/` notes are for a reader with little prior knowledge. Say what each section teaches, explain a term before you use it or link to [the ideas, explained](arc42/08-concepts-explained.md), and add new terms to the glossary.
 
 ## Form
 

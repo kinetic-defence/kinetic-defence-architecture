@@ -15,26 +15,70 @@ date: 2026-12-24
 
 Part of the [arc42 documentation](README.md).
 
+**You learn here:** every term in a sentence or two. Terms marked *Explained* have a longer text with a picture.
+
+## Terms that are easy to confuse
+
+| These two | The difference |
+| :-- | :-- |
+| KINETIC layer 3, and network L3 | The first is Control. The second is addresses. They are different lists |
+| Authentication, and authorisation | Who you are, and what you may do |
+| Container in Kubernetes, and container in C4 | A packaged program, and any program that runs on its own |
+| Kernel the layer, and the kernel | The layer is about what may run. The kernel is the core of the operating system, where much of that is enforced |
+| Identity the layer, and user sign-in | The layer is about programs. People sign in at the Edge layer |
+
+## All terms
+
 | Term | Meaning here |
 | :-- | :-- |
-| ADR | Architecture decision record: a short note about one decision and its reasons |
 | Admission control | The check a Kubernetes cluster makes before it accepts a new or changed object |
+| ADR | Architecture decision record: a short note about one decision and its reasons |
+| Artefact | Anything the pipeline produces and stores, such as an image or a policy bundle |
+| Authentication | Proving who someone or something is. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
+| Authorisation | Deciding what they may do. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | C4 | A way to draw a system at four levels of detail: context, containers, components, code |
+| Certificate | A document, signed by an authority, that ties a name to a key. [Explained](08-concepts-explained.md#tls-and-mutual-tls) |
+| Cluster, node, pod | In Kubernetes: a group of machines, one machine, and the smallest unit that is started on it |
+| Container | In Kubernetes, a packaged program. In C4 diagrams, any program that runs on its own |
+| Correlation | Joining several events into one story. [Explained](08-concepts-explained.md#telemetry-and-recovery) |
 | Default deny | Everything is refused unless it is listed |
-| Defence in depth | Several independent controls, so that the failure of one is not the failure of all |
+| Defence in depth | Several independent controls, so that the failure of one is not the failure of all. [Explained](08-concepts-explained.md#defence-in-depth) |
 | Drift | A difference between what should be configured and what is |
-| eBPF | A Linux kernel feature that runs small, checked programs inside the kernel |
+| eBPF | A Linux kernel feature that runs small, checked programs inside the kernel. [Explained](08-concepts-explained.md#ebpf-and-the-kernel) |
 | Egress | Traffic that leaves a workload or a zone |
 | Fail closed | When a control fails, requests are refused |
-| GitOps | A controller applies what is in Git, and corrects differences |
+| Fail loud | When a part fails, traffic continues and a person is told |
+| Fail static | When a control fails, the last approved rules stay in force and no new ones are accepted |
+| GitOps | A controller applies what is in Git, and corrects differences. [Explained](08-concepts-explained.md#policy-as-code-and-gitops) |
 | Glue code | Code that connects two projects without being a control itself |
+| Image | A complete, fixed copy of a program or an operating system, ready to start |
+| Immutable host image | An operating system that is read-only while it runs, and is replaced as a whole to change it |
 | Intent | What should exist and be allowed, as opposed to what is configured now |
-| L3/L4, L7 | Network layers. L3/L4 is about addresses and ports, L7 about the content of requests such as HTTP |
+| Kernel | The core of an operating system, which every program must ask for files, memory and network. [Explained](08-concepts-explained.md#ebpf-and-the-kernel) |
+| L3/L4, L7 | Network layers. L3/L4 is about addresses and ports, L7 about the content of requests such as HTTP. [Explained](08-concepts-explained.md#layers-3-4-and-7-of-the-network) |
+| Lateral movement | Moving from one stolen system to the next. [Explained](08-concepts-explained.md#segmentation-and-default-deny) |
+| Least privilege | Giving only the rights that a task needs |
 | LSM | Linux Security Modules: the kernel's hooks for refusing an action |
-| Mutual TLS (mTLS) | An encrypted connection in which both sides prove their identity |
+| Metadata address | An internal address in many clouds where a machine can ask for its own credentials |
+| Mutual TLS (mTLS) | An encrypted connection in which both sides prove their identity. [Explained](08-concepts-explained.md#tls-and-mutual-tls) |
 | OSI-approved licence | A licence that the Open Source Initiative recognises as open source |
+| Passkey | A sign-in method that works only for the real site and never sends a secret. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
+| Pipeline, runner | The automatic steps that test and build a change, and the machine that performs them |
 | Policy decision and enforcement | Deciding whether something is allowed, and carrying out that decision. KINETIC keeps them apart |
-| SPIFFE, SPIRE | SPIFFE is a standard for workload identity. SPIRE is a program that issues such identities |
+| Proxy | A program that stands between two others and passes, checks or refuses what they send |
+| Pull request | A proposed change that others can read, test and approve before it counts |
+| Registry | The store for images and policy bundles |
+| Root of trust | The part that all others believe, and that must therefore be protected most |
+| Service mesh | Proxies beside every service, plus a central system that manages them |
+| Shell | A program that takes typed commands. Attackers want one |
+| Source of truth | The one place that is right when two places disagree |
+| SPIFFE, SPIRE | SPIFFE is a standard for workload identity. SPIRE is a program that issues such identities. [Explained](08-concepts-explained.md#workload-identity) |
+| Supply chain | Every step from source code to running program. [Explained](08-concepts-explained.md#immutable-hosts-and-signed-software) |
 | SVID | The short-lived identity document that SPIRE issues to a workload |
+| Token | A signed note that says who a user is and until when it is valid |
+| TPM | A chip, real or virtual, that keeps keys and can prove the state of a machine |
+| Trust domain | The set of names that one SPIFFE root of trust can issue. [Explained](08-concepts-explained.md#workload-identity) |
 | WAF | Web application firewall: refuses requests that match known attack patterns |
 | Workload | A running program or service that KINETIC protects |
+| Zero trust | Giving no trust because of location or ownership. [Explained](08-concepts-explained.md#zero-trust) |
+| Zone | An area of the network with its own border and rules |

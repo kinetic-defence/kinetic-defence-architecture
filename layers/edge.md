@@ -19,17 +19,17 @@ date: 2026-12-24
 
 Expose as little as possible, and verify every user and request that enters.
 
+**New to this?** [The idea explained](../arc42/08-concepts-explained.md#layers-3-4-and-7-of-the-network). **In the design:** [the parts of this layer, drawn](../arc42/05-building-block-view.md#edge).
+
 ## Projects
 
 | | Project | Purpose here | Licence | Choice |
 | :-: | :-- | :-- | :-- | :-- |
-| <a href="https://www.envoyproxy.io/"><img src="../assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> | [Envoy](https://www.envoyproxy.io/) | Terminates TLS and limits request rates at the entrance | Apache-2.0 | Initial |
+| <a href="https://www.envoyproxy.io/"><img src="../assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> | [Envoy](https://www.envoyproxy.io/) | **Edge gateway:** terminates TLS and limits request rates. **Outbound proxy:** a separate deployment that lets each workload reach only its named destinations ([ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md)) | Apache-2.0 | Initial |
 |  | [Coraza](https://coraza.io/) | Web application firewall inside Envoy, with the OWASP Core Rule Set | Apache-2.0 | Initial |
 | <a href="https://www.keycloak.org/"><img src="../assets/logos/keycloak.svg" alt="Keycloak logo" height="32"></a> | [Keycloak](https://www.keycloak.org/) | Signs users in, with passkeys or other phishing-resistant methods | Apache-2.0 | Initial |
-|  | [NetBird](https://netbird.io/) | The only access path to management interfaces, over WireGuard | BSD-3-Clause; AGPL-3.0 for the management, signal and relay services | To confirm |
+|  | [NetBird](https://netbird.io/) | The only access path to management interfaces, over WireGuard | BSD-3-Clause; AGPL-3.0 for the management, signal and relay services | Added |
 |  | [FreeRADIUS](https://www.freeradius.org/) | Admits wired and wireless clients to the network | GPL-2.0 | Initial |
-
-An **outbound proxy** is also needed, to allow named destinations only. The project is not chosen.
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
@@ -51,13 +51,15 @@ None is implemented or tested yet.
 | :-- | :-- |
 | Edge gateway is down | Nothing gets in. Run at least two |
 | Keycloak is down | New sign-ins stop. Keep a tested emergency account |
+| Outbound proxy is down | Nothing gets out. Run at least two |
 | NetBird is down | Remote administration stops. Keep a local way in |
 
 ## Limits
 
 - A WAF reduces known attack patterns. It does not fix a vulnerable application.
+- The outbound proxy knows names, not intentions. Data can still leave through a destination that is allowed.
+- A proxy that resolves names must refuse private and metadata addresses after resolving. This is configuration that we must test.
 
 ## Open questions
 
-- Which product is the outbound proxy?
 - Is network access control needed in the first version?

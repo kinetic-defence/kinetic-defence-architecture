@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">What each build phase adds</title>
+  <desc id="d">A matrix of five build phases against the seven layers, showing in which phase each layer starts, grows and is complete.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="408" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">What each build phase adds</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">A layer that only observes does not refuse anything yet.</text>
+  <text x="281.143" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">1. Edge</text>
+  <text x="387.429" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">2. Identity</text>
+  <text x="493.714" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">3. Control</text>
+  <text x="600" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">4. Network</text>
+  <text x="706.286" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">5. Kernel</text>
+  <text x="812.571" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">6. Telemetry</text>
+  <text x="918.857" y="96" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">7. Intent</text>
+  <text x="28" y="147" font-size="14.5" fill="#162436" font-weight="600">1. Close and count</text>
+  <rect x="230" y="122" width="102.286" height="40" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="281.143" y="147" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Starts</text>
+  <rect x="336.286" y="122" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="387.429" y="147" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="442.571" y="122" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="493.714" y="147" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="548.857" y="122" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="600" y="147" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="655.143" y="122" width="102.286" height="40" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="706.286" y="147" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Starts</text>
+  <rect x="761.429" y="122" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="812.571" y="147" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="867.714" y="122" width="102.286" height="40" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="918.857" y="147" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Starts</text>
+  <text x="28" y="191" font-size="14.5" fill="#162436" font-weight="600">2. See</text>
+  <rect x="230" y="166" width="102.286" height="40" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="281.143" y="191" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Part</text>
+  <rect x="336.286" y="166" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="387.429" y="191" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="442.571" y="166" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="493.714" y="191" font-size="13.5" fill="#475569" text-anchor="middle">–</text>
+  <rect x="548.857" y="166" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="600" y="191" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Observes</text>
+  <rect x="655.143" y="166" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="706.286" y="191" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Observes</text>
+  <rect x="761.429" y="166" width="102.286" height="40" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="812.571" y="191" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Starts</text>
+  <rect x="867.714" y="166" width="102.286" height="40" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="918.857" y="191" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Part</text>
+  <text x="28" y="235" font-size="14.5" fill="#162436" font-weight="600">3. Prove identity</text>
+  <rect x="230" y="210" width="102.286" height="40" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="281.143" y="235" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Part</text>
+  <rect x="336.286" y="210" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="387.429" y="235" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="442.571" y="210" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="493.714" y="235" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="548.857" y="210" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="600" y="235" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Observes</text>
+  <rect x="655.143" y="210" width="102.286" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="706.286" y="235" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Observes</text>
+  <rect x="761.429" y="210" width="102.286" height="40" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="812.571" y="235" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Part</text>
+  <rect x="867.714" y="210" width="102.286" height="40" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="918.857" y="235" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Part</text>
+  <text x="28" y="279" font-size="14.5" fill="#162436" font-weight="600">4. Enforce</text>
+  <rect x="230" y="254" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="281.143" y="279" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="336.286" y="254" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="387.429" y="279" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="442.571" y="254" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="493.714" y="279" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="548.857" y="254" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="600" y="279" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="655.143" y="254" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="706.286" y="279" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="761.429" y="254" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="812.571" y="279" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="867.714" y="254" width="102.286" height="40" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="918.857" y="279" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Part</text>
+  <text x="28" y="323" font-size="14.5" fill="#162436" font-weight="600">5. Automate</text>
+  <rect x="230" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="281.143" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="336.286" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="387.429" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="442.571" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="493.714" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="548.857" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="600" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="655.143" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="706.286" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="761.429" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="812.571" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <rect x="867.714" y="298" width="102.286" height="40" rx="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="918.857" y="323" font-size="13.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">In force</text>
+  <text x="28" y="386" font-size="14" fill="#475569">Section 7.5 says what "done" means for each phase.</text>
+</svg>

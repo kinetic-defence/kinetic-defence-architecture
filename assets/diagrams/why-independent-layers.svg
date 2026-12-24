@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">One control compared with several independent controls</title>
+  <desc id="d">On the left, an attack passes the gap in a single control and reaches the data. On the right, the same attack passes the first control, but the second control has its gap elsewhere and stops it.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="468" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">Why several layers, and why independent ones</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">Every control has a gap somewhere. What matters is whether the gaps line up.</text>
+  <text x="28" y="108" font-size="17" fill="#162436" font-weight="700">One control</text>
+  <rect x="138" y="130" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="138" y="282" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="244" y="220" width="84" height="80" rx="8" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+  <text x="286" y="265" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">Data</text>
+  <path d="M28 260H240" fill="none" stroke="#162436" stroke-width="3" marker-end="url(#a)"/>
+  <text x="28" y="418" font-size="14.5" fill="#475569">The attack finds the gap and gets</text>
+  <text x="28" y="437.575" font-size="14.5" fill="#475569">through.</text>
+  <text x="350" y="108" font-size="17" fill="#162436" font-weight="700">Copies of one control</text>
+  <rect x="412" y="130" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="412" y="282" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="464" y="130" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="464" y="282" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="516" y="130" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="516" y="282" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="566" y="220" width="84" height="80" rx="8" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+  <text x="608" y="265" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">Data</text>
+  <path d="M350 260H562" fill="none" stroke="#162436" stroke-width="3" marker-end="url(#a)"/>
+  <text x="350" y="418" font-size="14.5" fill="#475569">Same gap in each copy, so more of the</text>
+  <text x="350" y="437.575" font-size="14.5" fill="#475569">same does not help.</text>
+  <text x="672" y="108" font-size="17" fill="#162436" font-weight="700">Independent controls</text>
+  <rect x="734" y="130" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="734" y="282" width="26" height="108" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="786" y="130" width="26" height="30" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="786" y="204" width="26" height="186" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="838" y="130" width="26" height="188" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="838" y="362" width="26" height="28" rx="3" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="888" y="220" width="84" height="80" rx="8" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+  <text x="930" y="265" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">Data</text>
+  <path d="M672 260H782" fill="none" stroke="#162436" stroke-width="3" marker-end="url(#a)"/>
+  <text x="672" y="418" font-size="14.5" fill="#475569">The next control has its gap elsewhere.</text>
+  <text x="672" y="437.575" font-size="14.5" fill="#475569">The attack stops, and is noticed.</text>
+</svg>

@@ -21,11 +21,13 @@ date: 2026-12-24
 
 Check every request between services, so that a valid identity can do only what it should.
 
+**New to this?** [The idea explained](../arc42/08-concepts-explained.md#authentication-and-authorisation). **In the design:** [the parts of this layer, drawn](../arc42/05-building-block-view.md#control).
+
 ## Projects
 
 | | Project | Purpose here | Licence | Choice |
 | :-: | :-- | :-- | :-- | :-- |
-| <a href="https://www.envoyproxy.io/"><img src="../assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> | [Envoy](https://www.envoyproxy.io/) | Mutual TLS and the service allowlist beside each workload. Asks OPA where needed | Apache-2.0 | Initial |
+| <a href="https://www.envoyproxy.io/"><img src="../assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> | [Envoy](https://www.envoyproxy.io/) | Mutual TLS and the service allowlist beside each workload. Asks OPA where needed. Configured from Git, without a mesh at first ([ADR-0013](../adr/0013-run-envoy-without-a-service-mesh-first.md)) | Apache-2.0 | Initial |
 | <a href="https://www.openpolicyagent.org/"><img src="../assets/logos/open-policy-agent.svg" alt="Open Policy Agent (OPA) logo" height="32"></a> | [Open Policy Agent (OPA)](https://www.openpolicyagent.org/) | Decides requests that depend on users or data | Apache-2.0 | Initial |
 
 The [project list](README.md) explains the columns and why some logos are missing.
@@ -56,5 +58,4 @@ None is implemented or tested yet.
 
 ## Open questions
 
-- Individual Envoy instances, or a mesh such as Istio?
 - Which services need decisions about users or data?

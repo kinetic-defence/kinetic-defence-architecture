@@ -12,11 +12,12 @@ The starting material uses AWX to run Ansible and OpenTofu. The latest AWX relea
 
 ## Decision
 
-**The CI pipeline renders, tests and deploys. AWX is not used.**
+**The CI pipeline renders and tests everything, and deploys to devices and clouds. AWX is not used.**
 
 1. Runners that deploy are separate from runners that test.
-2. Deploying needs approval from a second person where there is one.
-3. Runners get short-lived credentials from OpenBao.
+2. Deploying needs approval from a second person where there is one. The approval is recorded on the pull request ([ADR-0012](0012-host-git-pipeline-and-registry-with-forgejo.md)).
+3. Deploy runners get short-lived credentials from OpenBao. Test runners get none.
+4. Clusters are not deployed to. Flux pulls from inside them ([ADR-0011](0011-deploy-to-clusters-with-flux.md)).
 
 ## Options considered
 

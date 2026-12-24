@@ -20,6 +20,8 @@ date: 2026-12-24
 
 Allow only listed connections, so that one compromised system cannot reach the rest.
 
+**New to this?** [The idea explained](../arc42/08-concepts-explained.md#segmentation-and-default-deny). **In the design:** [the parts of this layer, drawn](../arc42/05-building-block-view.md#network).
+
 ## Projects
 
 | | Project | Purpose here | Licence | Choice |
@@ -27,7 +29,7 @@ Allow only listed connections, so that one compromised system cannot reach the r
 | <a href="https://cilium.io/"><img src="../assets/logos/cilium.svg" alt="Cilium logo" height="32"></a> | [Cilium](https://cilium.io/) | Default deny at L3/L4 by workload identity, and encryption between nodes | Apache-2.0 | Initial |
 |  | [Calico](https://www.tigera.io/project-calico/) | Option for hosts outside Kubernetes | Apache-2.0 | Initial |
 
-**Firewalls and routers** separate the zones, with rules from Nautobot. They are what an environment already has, not a project that KINETIC selects.
+**Firewalls and routers** separate the zones, with rules from Nautobot. They are what an environment already has, not a project that KINETIC selects. The [five zones](../adr/0015-five-zones-with-default-deny-between-them.md) and the [flow matrix](../arc42/07-deployment-view.md#73-who-may-talk-to-whom) are proposed.
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
@@ -42,6 +44,7 @@ None is implemented or tested yet.
 | NET-03 | Workloads cannot reach cloud metadata addresses unless listed | Request the metadata address from a test workload |
 | NET-04 | Management networks accept connections only from the access path | Try from a normal client |
 | NET-05 | Every rule has an owner and a reason | Report rules that lack either |
+| NET-06 | Only the outbound proxy can open connections to outside the environment | Connect directly from a test workload to an allowed destination |
 
 ## When it fails
 
@@ -57,5 +60,4 @@ None is implemented or tested yet.
 
 ## Open questions
 
-- Which zones exist, and what may cross between them?
 - Which firewall platforms are in scope?

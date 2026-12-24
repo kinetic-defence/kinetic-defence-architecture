@@ -9,7 +9,8 @@ use std::process::Command;
 /// Structurizr v2026.09.19, pinned by digest.
 const IMAGE: &str = "docker.io/structurizr/structurizr@sha256:4cadb3a52ba0dcca28e31ee0d68325d13bc27a90e067b6b793089eab0fa7dfac";
 
-/// Structurizr draws on white, so a dark page theme would make the labels unreadable.
+/// Structurizr draws graphs on white, so a dark page theme would make the labels unreadable.
+/// Sequence diagrams have no background of their own, and follow the theme of the page.
 const THEME: &str = r#"%%{init: {"theme": "default"}}%%"#;
 
 /// Validates and inspects the model, then updates or compares the diagrams.
@@ -149,10 +150,20 @@ fn embed(
             .find(&end_marker)
             .ok_or_else(|| format!("no end marker for {key}"))?;
         out.push_str(&rest[..start]);
+        let view = view.trim_end();
+        let theme = if view.starts_with("sequenceDiagram") {
+            String::new()
+        } else {
+            format!("{THEME}\n")
+        };
+        // The exporter fills the area under each curve white, which hides labels.
+        let view = view.replace(
+            "linkStyle default fill:#ffffff",
+            "linkStyle default fill:none,stroke:#475569",
+        );
         write!(
             out,
-            "<!-- c4:{key} -->\n\n```mermaid\n{THEME}\n{}\n```\n\n{end_marker}",
-            view.trim_end()
+            "<!-- c4:{key} -->\n\n```mermaid\n{theme}{view}\n```\n\n{end_marker}"
         )
         .map_err(|error| error.to_string())?;
         rest = &rest[end + end_marker.len()..];
@@ -179,6 +190,18 @@ mod tests {
             format!("x\n<!-- c4:A -->\n\n```mermaid\n{THEME}\ngraph TB\n```\n\n<!-- /c4:A -->\ny")
         );
         assert_eq!(embed_a(&filled).unwrap(), filled);
+    }
+
+    #[test]
+    fn sequence_diagrams_follow_the_page_theme() {
+        let views = BTreeMap::from([("A".to_owned(), "sequenceDiagram\n".to_owned())]);
+        let filled = embed(
+            "<!-- c4:A -->\n<!-- /c4:A -->",
+            &views,
+            &mut BTreeSet::new(),
+        )
+        .unwrap();
+        assert!(!filled.contains(THEME));
     }
 
     #[test]

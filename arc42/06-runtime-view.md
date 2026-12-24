@@ -15,318 +15,297 @@ date: 2026-12-24
 
 Part of the [arc42 documentation](README.md).
 
-This section follows two events through the components: a user's request, and a change of policy.
+**You learn here:** what really happens, step by step, when a user clicks, a service starts, a rule changes, an attack comes, or a part stops.
 
-## 6.1 A user request
+## 6.1 How to read these diagrams
 
-The first diagram shows the steps in order.
+Time runs from top to bottom. Each column is a person or a program. An arrow is one step, with the protocol in brackets. The diagrams show the normal course, and the text says what happens when a step is refused.
+
+## 6.2 A user request
+
+Anna opens an application in her browser.
 
 <!-- c4:Request -->
 
 ```mermaid
-%%{init: {"theme": "default"}}%%
-graph LR
-  linkStyle default fill:#ffffff
+sequenceDiagram
 
-  subgraph diagram ["Dynamic View: KINETIC"]
-    style diagram fill:#ffffff,stroke:#ffffff
+  actor 1 as User<br />[Person]
+  participant 10 as Edge gateway<br />[Container: Envoy, Coraza]
+  participant 11 as Identity provider<br />[Container: Keycloak]
+  participant 19 as Service proxy<br />[Container: Envoy]
+  participant 25 as Policy engine<br />[Container: Open Policy Agent]
+  participant 5 as Protected workloads<br />[Software System]
 
-    subgraph 9 ["KINETIC"]
-      style 9 fill:#ffffff,stroke:#204160,color:#204160
-
-      subgraph group1 ["1. Edge"]
-        style group1 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        10["<div style='font-weight: bold'>Edge gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy, Coraza]</div><div style='font-size: 80%; margin-top:10px'>Terminates TLS, filters<br />requests and limits rates.</div>"]
-        style 10 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        11["<div style='font-weight: bold'>Identity provider</div><div style='font-size: 70%; margin-top: 0px'>[Container: Keycloak]</div><div style='font-size: 80%; margin-top:10px'>Signs users in with<br />phishing-resistant methods.</div>"]
-        style 11 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group2 ["3. Control"]
-        style group2 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        18["<div style='font-weight: bold'>Service proxy</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy]</div><div style='font-size: 80%; margin-top:10px'>Mutual TLS and service<br />allowlist beside each<br />workload.</div>"]
-        style 18 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        19["<div style='font-weight: bold'>Policy engine</div><div style='font-size: 70%; margin-top: 0px'>[Container: Open Policy Agent]</div><div style='font-size: 80%; margin-top:10px'>Decides requests that depend<br />on users or data.</div>"]
-        style 19 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-    end
-
-    1["<div style='font-weight: bold'>User</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Uses the protected<br />applications.</div>"]
-    style 1 fill:#1f3a5f,stroke:#152842,color:#ffffff
-    5["<div style='font-weight: bold'>Protected workloads</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>The applications and data<br />that KINETIC protects.</div>"]
-    style 5 fill:#6b7280,stroke:#4a4f59,color:#ffffff
-
-    1-. "<div>1. Sends a request</div><div style='font-size: 70%'>[HTTPS]</div>" .->10
-    10-. "<div>2. Validates the sign-in</div><div style='font-size: 70%'>[OIDC]</div>" .->11
-    10-. "<div>3. Forwards it over mutual<br />TLS</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->18
-    18-. "<div>4. Asks whether the user may<br />do this</div><div style='font-size: 70%'>[gRPC, ext_authz]</div>" .->19
-    18-. "<div>5. Passes the allowed request</div><div style='font-size: 70%'>[HTTP, local]</div>" .->5
-
-  end
+  1->>10: Opens the application<br />[HTTPS]
+  10->>11: Passes the sign-in on<br />[OIDC]
+  10->>19: Forwards the request over mutual TLS<br />[HTTPS, mTLS]
+  19->>25: Asks whether this user may do this<br />[gRPC, ext_authz]
+  19->>5: Passes the allowed request<br />[HTTP, local]
 ```
 
 <!-- /c4:Request -->
 
-The second shows every component that can stop the request, including those that act without being called, such as Tetragon.
+| Step | What is checked | If the answer is no |
+| :-- | :-- | :-- |
+| 1. The browser reaches the edge gateway | Does the request look like a known attack? Are there too many? | Refused, and recorded |
+| 2. The sign-in goes to Keycloak | Does Anna's device hold her passkey? | No session |
+| 3. The gateway forwards the request over mutual TLS | Is the caller really the gateway? Is Anna's token valid? | Refused by the service proxy |
+| 4. The proxy asks OPA | May Anna do this, to this item? | Refused, with a reason in the log |
+| 5. The application answers | – | – |
 
-<!-- c4:RequestPath -->
+Three more controls act **without being asked**, so they are not in the diagram. Cilium lets only the gateway connect to this service. Tetragon watches what the application does. Kyverno checked its image before it started.
 
-```mermaid
-%%{init: {"theme": "default"}}%%
-graph LR
-  linkStyle default fill:#ffffff
+## 6.3 A service gets its identity
 
-  subgraph diagram ["Container View: KINETIC"]
-    style diagram fill:#ffffff,stroke:#ffffff
+A service starts. It has no password, and still must prove who it is. [Workload identity](08-concepts-explained.md#workload-identity) explains the idea.
 
-    1["<div style='font-weight: bold'>User</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Uses the protected<br />applications.</div>"]
-    style 1 fill:#1f3a5f,stroke:#152842,color:#ffffff
-    5["<div style='font-weight: bold'>Protected workloads</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>The applications and data<br />that KINETIC protects.</div>"]
-    style 5 fill:#6b7280,stroke:#4a4f59,color:#ffffff
-    8["<div style='font-weight: bold'>External services</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Named destinations that<br />workloads may reach.</div>"]
-    style 8 fill:#6b7280,stroke:#4a4f59,color:#ffffff
-
-    subgraph 9 ["KINETIC"]
-      style 9 fill:#ffffff,stroke:#204160,color:#204160
-
-      subgraph group1 ["1. Edge"]
-        style group1 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        10["<div style='font-weight: bold'>Edge gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy, Coraza]</div><div style='font-size: 80%; margin-top:10px'>Terminates TLS, filters<br />requests and limits rates.</div>"]
-        style 10 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        11["<div style='font-weight: bold'>Identity provider</div><div style='font-size: 70%; margin-top: 0px'>[Container: Keycloak]</div><div style='font-size: 80%; margin-top:10px'>Signs users in with<br />phishing-resistant methods.</div>"]
-        style 11 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        13["<div style='font-weight: bold'>Outbound proxy</div><div style='font-size: 70%; margin-top: 0px'>[Container: Product not chosen]</div><div style='font-size: 80%; margin-top:10px'>Allows named destinations<br />only.</div>"]
-        style 13 fill:#8a94a3,stroke:#606772,color:#ffffff
-      end
-
-      subgraph group2 ["2. Identity"]
-        style group2 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        15["<div style='font-weight: bold'>SPIRE server</div><div style='font-size: 70%; margin-top: 0px'>[Container: SPIRE]</div><div style='font-size: 80%; margin-top:10px'>Holds registrations and<br />issues workload identities.</div>"]
-        style 15 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        16["<div style='font-weight: bold'>SPIRE agent</div><div style='font-size: 70%; margin-top: 0px'>[Container: SPIRE]</div><div style='font-size: 80%; margin-top:10px'>Proves node and workload, and<br />delivers identities locally.</div>"]
-        style 16 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group3 ["3. Control"]
-        style group3 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        18["<div style='font-weight: bold'>Service proxy</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy]</div><div style='font-size: 80%; margin-top:10px'>Mutual TLS and service<br />allowlist beside each<br />workload.</div>"]
-        style 18 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        19["<div style='font-weight: bold'>Policy engine</div><div style='font-size: 70%; margin-top: 0px'>[Container: Open Policy Agent]</div><div style='font-size: 80%; margin-top:10px'>Decides requests that depend<br />on users or data.</div>"]
-        style 19 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group4 ["4. Network"]
-        style group4 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        20["<div style='font-weight: bold'>Cluster network</div><div style='font-size: 70%; margin-top: 0px'>[Container: Cilium, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Default deny at L3/L4, and<br />encryption between nodes.</div>"]
-        style 20 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group5 ["5. Kernel"]
-        style group5 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        22["<div style='font-weight: bold'>Admission control</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kyverno]</div><div style='font-size: 80%; margin-top:10px'>Refuses unsigned images and<br />unsafe settings.</div>"]
-        style 22 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        23["<div style='font-weight: bold'>Runtime enforcement</div><div style='font-size: 70%; margin-top: 0px'>[Container: Tetragon, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Watches and blocks processes,<br />files and connections.</div>"]
-        style 23 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-    end
-
-    10-. "<div>Validates sign-ins with</div><div style='font-size: 70%'>[OIDC]</div>" .->11
-    10-. "<div>Forwards accepted requests to</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->18
-    18-. "<div>Gets certificates from</div><div style='font-size: 70%'>[SDS, Unix socket]</div>" .->16
-    16-. "<div>Attests to and gets<br />identities from</div><div style='font-size: 70%'>[gRPC]</div>" .->15
-    18-. "<div>Asks for a decision from</div><div style='font-size: 70%'>[gRPC, ext_authz]</div>" .->19
-    23-. "<div>Watches and blocks processes<br />in</div><div style='font-size: 70%'>[eBPF]</div>" .->5
-    20-. "<div>Limits connections of</div><div style='font-size: 70%'>[eBPF]</div>" .->5
-    22-. "<div>Admits or refuses</div><div style='font-size: 70%'>[Admission webhook]</div>" .->5
-    18-. "<div>Passes allowed requests to</div><div style='font-size: 70%'>[HTTP, local]</div>" .->5
-    13-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
-    1-. "<div>Uses applications through</div><div style='font-size: 70%'>[HTTPS]</div>" .->10
-    5-. "<div>Reach named destinations<br />through</div><div style='font-size: 70%'>[HTTPS]</div>" .->13
-
-  end
-```
-
-<!-- /c4:RequestPath -->
-
-## 6.2 A firewall change
-
-An engineer changes intent in Nautobot. The pipeline deploys only a fixed version that a second person has approved.
-
-<!-- c4:PolicyChange -->
+<!-- c4:IdentityIssue -->
 
 ```mermaid
-%%{init: {"theme": "default"}}%%
-graph LR
-  linkStyle default fill:#ffffff
+sequenceDiagram
 
-  subgraph diagram ["Dynamic View: KINETIC"]
-    style diagram fill:#ffffff,stroke:#ffffff
+  participant 16 as SPIRE cluster server<br />[Container: SPIRE, Controller Manager]
+  participant 15 as SPIRE root server<br />[Container: SPIRE]
+  participant 50 as Cluster deployment<br />[Container: Flux]
+  participant 19 as Service proxy<br />[Container: Envoy]
+  participant 17 as SPIRE agent<br />[Container: SPIRE]
 
-    subgraph 9 ["KINETIC"]
-      style 9 fill:#ffffff,stroke:#204160,color:#204160
-
-      subgraph group1 ["7. Intent"]
-        style group1 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        30[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 30 fill:#1f3a5f,stroke:#152842,color:#ffffff
-        32["<div style='font-weight: bold'>CI pipeline</div><div style='font-size: 70%; margin-top: 0px'>[Container: CI runners]</div><div style='font-size: 80%; margin-top:10px'>Renders, tests and deploys<br />approved changes.</div>"]
-        style 32 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        33["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
-        style 33 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        34["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices and hosts.</div>"]
-        style 34 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-    end
-
-    2["<div style='font-weight: bold'>Engineer</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Proposes changes to policy<br />and network intent.</div>"]
-    style 2 fill:#1f3a5f,stroke:#152842,color:#ffffff
-    3["<div style='font-weight: bold'>Approver</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Reviews and approves changes.<br />Not the person who proposed<br />them.</div>"]
-    style 3 fill:#1f3a5f,stroke:#152842,color:#ffffff
-    6["<div style='font-weight: bold'>Firewalls and network devices</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Enforce the zone rules that<br />KINETIC deploys.</div>"]
-    style 6 fill:#6b7280,stroke:#4a4f59,color:#ffffff
-
-    2-. "<div>1. Changes a firewall rule</div><div style='font-size: 70%'>[HTTPS]</div>" .->30
-    30-. "<div>2. Starts the pipeline</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->32
-    32-. "<div>3. Exports a fixed version of<br />the intent</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->30
-    32-. "<div>4. Tests the rendered<br />configuration</div><div style='font-size: 70%'>[API]</div>" .->33
-    3-. "<div>5. Approves that version</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
-    32-. "<div>6. Deploys that version</div><div style='font-size: 70%'>[CLI]</div>" .->34
-    34-. "<div>7. Configures the firewall</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    30-. "<div>8. Checks for drift</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-
-  end
+  16->>15: Gets a signing certificate for this cluster<br />[gRPC]
+  50->>16: Registers which workload gets which name<br />[Kubernetes API]
+  19->>17: Asks who am I<br />[SDS, Unix socket]
+  17->>16: Proves the node, and requests the identity<br />[gRPC]
+  19->>17: Receives a certificate that expires in hours<br />[SDS, Unix socket]
 ```
 
-<!-- /c4:PolicyChange -->
+<!-- /c4:IdentityIssue -->
 
-Nautobot's webhook fires when the change is saved, which is before approval. The pipeline must therefore export and pin a version, not read the live data when it deploys (INT-04).
+The proof has two halves. The machine proves itself to the server first. Then the agent on that machine asks the kernel and Kubernetes which program is asking. A program that lies about its name gets nothing, because nobody listens to what it says.
 
-## 6.3 How all policy reaches enforcement
+The certificate lives for four hours and is renewed long before. The values are in [ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md).
 
-<!-- c4:PolicyPath -->
+## 6.4 A call to the outside
+
+The shop needs a payment provider on the internet.
+
+<!-- c4:OutboundCall -->
 
 ```mermaid
-%%{init: {"theme": "default"}}%%
-graph LR
-  linkStyle default fill:#ffffff
+sequenceDiagram
 
-  subgraph diagram ["Container View: KINETIC"]
-    style diagram fill:#ffffff,stroke:#ffffff
+  participant 5 as Protected workloads<br />[Software System]
+  participant 19 as Service proxy<br />[Container: Envoy]
+  participant 13 as Outbound proxy<br />[Container: Envoy]
+  participant 8 as External services<br />[Software System]
+  participant 35 as Event correlation<br />[Container: Wazuh]
 
-    2["<div style='font-weight: bold'>Engineer</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Proposes changes to policy<br />and network intent.</div>"]
-    style 2 fill:#1f3a5f,stroke:#152842,color:#ffffff
-    3["<div style='font-weight: bold'>Approver</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Reviews and approves changes.<br />Not the person who proposed<br />them.</div>"]
-    style 3 fill:#1f3a5f,stroke:#152842,color:#ffffff
-    6["<div style='font-weight: bold'>Firewalls and network devices</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Enforce the zone rules that<br />KINETIC deploys.</div>"]
-    style 6 fill:#6b7280,stroke:#4a4f59,color:#ffffff
-    7["<div style='font-weight: bold'>Cloud platforms</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Networks, security groups and<br />accounts that KINETIC<br />provisions.</div>"]
-    style 7 fill:#6b7280,stroke:#4a4f59,color:#ffffff
-
-    subgraph 9 ["KINETIC"]
-      style 9 fill:#ffffff,stroke:#204160,color:#204160
-
-      subgraph group1 ["1. Edge"]
-        style group1 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        10["<div style='font-weight: bold'>Edge gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy, Coraza]</div><div style='font-size: 80%; margin-top:10px'>Terminates TLS, filters<br />requests and limits rates.</div>"]
-        style 10 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        12["<div style='font-weight: bold'>Private access</div><div style='font-size: 70%; margin-top: 0px'>[Container: NetBird]</div><div style='font-size: 80%; margin-top:10px'>The only path to management<br />interfaces.</div>"]
-        style 12 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group2 ["2. Identity"]
-        style group2 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        17["<div style='font-weight: bold'>Secrets store</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Holds secrets that a workload<br />identity cannot replace.</div>"]
-        style 17 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group3 ["3. Control"]
-        style group3 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        19["<div style='font-weight: bold'>Policy engine</div><div style='font-size: 70%; margin-top: 0px'>[Container: Open Policy Agent]</div><div style='font-size: 80%; margin-top:10px'>Decides requests that depend<br />on users or data.</div>"]
-        style 19 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group4 ["4. Network"]
-        style group4 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        20["<div style='font-weight: bold'>Cluster network</div><div style='font-size: 70%; margin-top: 0px'>[Container: Cilium, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Default deny at L3/L4, and<br />encryption between nodes.</div>"]
-        style 20 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group5 ["5. Kernel"]
-        style group5 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        21["<div style='font-weight: bold'>Build checks</div><div style='font-size: 70%; margin-top: 0px'>[Container: Gitleaks, Trivy, cosign]</div><div style='font-size: 80%; margin-top:10px'>Find secrets and<br />vulnerabilities, and sign<br />images.</div>"]
-        style 21 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        22["<div style='font-weight: bold'>Admission control</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kyverno]</div><div style='font-size: 80%; margin-top:10px'>Refuses unsigned images and<br />unsafe settings.</div>"]
-        style 22 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        23["<div style='font-weight: bold'>Runtime enforcement</div><div style='font-size: 70%; margin-top: 0px'>[Container: Tetragon, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Watches and blocks processes,<br />files and connections.</div>"]
-        style 23 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-      end
-
-      subgraph group6 ["7. Intent"]
-        style group6 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
-
-        30[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 30 fill:#1f3a5f,stroke:#152842,color:#ffffff
-        31[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Git]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not.</div>")]
-        style 31 fill:#1f3a5f,stroke:#152842,color:#ffffff
-        32["<div style='font-weight: bold'>CI pipeline</div><div style='font-size: 70%; margin-top: 0px'>[Container: CI runners]</div><div style='font-size: 80%; margin-top:10px'>Renders, tests and deploys<br />approved changes.</div>"]
-        style 32 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        33["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
-        style 33 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        34["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices and hosts.</div>"]
-        style 34 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        35["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks and<br />security groups.</div>"]
-        style 35 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        36["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: GitOps controller, product not chosen]</div><div style='font-size: 80%; margin-top:10px'>Applies cluster policy from<br />Git.</div>"]
-        style 36 fill:#8a94a3,stroke:#606772,color:#ffffff
-      end
-
-    end
-
-    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->30
-    30-. "<div>Starts, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->32
-    31-. "<div>Starts, on a merge request</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->32
-    32-. "<div>Reads approved intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->30
-    32-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->21
-    32-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->33
-    32-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
-    30-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
-    32-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->34
-    32-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->35
-    34-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    30-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    35-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
-    36-. "<div>Reads policy from</div><div style='font-size: 70%'>[HTTPS]</div>" .->31
-    36-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->20
-    36-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->23
-    36-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->22
-    36-. "<div>Applies WAF rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
-    36-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
-    2-. "<div>Connects through</div><div style='font-size: 70%'>[WireGuard]</div>" .->12
-    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->30
-    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->31
-    3-. "<div>Approves deployments in</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
-
-  end
+  5->>19: Calls an outside service<br />[HTTP, local]
+  19->>13: Forwards the call over mutual TLS<br />[HTTPS, mTLS]
+  13->>8: Connects, if this service may use this destination<br />[HTTPS]
+  13->>35: Reports a refused destination<br />[JSON]
 ```
 
-<!-- /c4:PolicyPath -->
+<!-- /c4:OutboundCall -->
 
-## 6.4 Failure scenarios
+What if the shop is taken over, and tries to skip the proxy? The two controls complement each other:
 
-Each layer document has a table named "When it fails". The common rule is that enforcement continues when the management plane is down (principle P1).
+```mermaid
+flowchart LR
+    S["Shop service"] -- "listed name,<br/>through the proxy" --> P["Outbound proxy"] --> OK["Payment provider"]
+    S -- "unlisted name,<br/>through the proxy" --> P2["Outbound proxy"] --> X1["Refused:<br/>not on its list"]
+    S -- "directly,<br/>around the proxy" --> C["Cilium and<br/>the firewall"] --> X2["Refused: only the<br/>proxy may leave"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class S n
+    class P,P2,C k
+    class OK h
+    class X1,X2 d
+```
+
+## 6.5 A firewall change
+
+An engineer needs a new rule between two zones. No person ever types it into a firewall.
+
+**First half: propose and approve.** Nothing has touched a device yet.
+
+<!-- c4:FirewallPropose -->
+
+```mermaid
+sequenceDiagram
+
+  actor 2 as Engineer<br />[Person]
+  participant 38 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
+  participant 39 as Intent exporter<br />[Container: Rust, not written yet]
+  participant 43 as Policy source of truth<br />[Container: Forgejo]
+  participant 45 as Build and test runners<br />[Container: Forgejo Runner]
+  participant 47 as Network validation<br />[Container: Batfish]
+  actor 3 as Approver<br />[Person]
+
+  2->>38: Saves a new rule<br />[HTTPS]
+  38->>39: Notifies<br />[Webhook, HTTPS]
+  39->>38: Reads the intent<br />[REST or GraphQL]
+  39->>43: Opens a pull request with a fixed version<br />[HTTPS]
+  43->>45: Starts the checks<br />[HTTPS, polled by the runner]
+  45->>47: Tests the rendered rules<br />[API]
+  3->>43: Approves that version<br />[HTTPS]
+```
+
+<!-- /c4:FirewallPropose -->
+
+**Second half: deploy and check.**
+
+<!-- c4:FirewallDeploy -->
+
+```mermaid
+sequenceDiagram
+
+  participant 43 as Policy source of truth<br />[Container: Forgejo]
+  participant 46 as Deploy runners<br />[Container: Forgejo Runner]
+  participant 18 as Secrets store<br />[Container: OpenBao]
+  participant 48 as Host and device deployment<br />[Container: Ansible]
+  participant 6 as Firewalls and network devices<br />[Software System]
+  participant 38 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
+
+  43->>46: Starts the deployment of that version<br />[HTTPS, polled by the runner]
+  46->>18: Gets a credential for this job<br />[HTTPS]
+  46->>48: Deploys that version<br />[CLI]
+  48->>6: Configures the firewall<br />[SSH, NETCONF]
+  38->>6: Compares later, and reports drift<br />[SSH, NETCONF]
+```
+
+<!-- /c4:FirewallDeploy -->
+
+Three details carry the safety:
+
+1. **The version is frozen.** What the approver reads is exactly what is deployed, even if someone edits Nautobot in the meantime (INT-04).
+2. **Batfish tests before anyone reads.** It calculates what the new rules would allow, without touching a device, on platforms that it supports.
+3. **Nautobot looks again later.** A rule that somebody changed by hand shows up as drift within a day (INT-05).
+
+## 6.6 New software, or a new policy
+
+The road is the same for an application, a policy for Cilium and a rule in OPA. Only the cluster's own controller has the right to change the cluster.
+
+**First half: build, approve and sign.**
+
+<!-- c4:SoftwareBuild -->
+
+```mermaid
+sequenceDiagram
+
+  actor 2 as Engineer<br />[Person]
+  participant 43 as Policy source of truth<br />[Container: Forgejo]
+  participant 45 as Build and test runners<br />[Container: Forgejo Runner]
+  participant 27 as Build checks<br />[Container: Gitleaks, Trivy, cosign]
+  actor 3 as Approver<br />[Person]
+  participant 18 as Secrets store<br />[Container: OpenBao]
+  participant 44 as Artefact registry<br />[Container: Forgejo packages]
+
+  2->>43: Proposes a change<br />[Git, HTTPS]
+  43->>45: Starts the checks<br />[HTTPS, polled by the runner]
+  45->>27: Looks for secrets and vulnerabilities<br />[CLI]
+  3->>43: Approves the change<br />[HTTPS]
+  27->>18: Requests a signature<br />[HTTPS]
+  45->>44: Stores the signed artefact<br />[OCI, HTTPS]
+```
+
+<!-- /c4:SoftwareBuild -->
+
+**Second half: the cluster fetches it.**
+
+<!-- c4:SoftwareDeploy -->
+
+```mermaid
+sequenceDiagram
+
+  participant 50 as Cluster deployment<br />[Container: Flux]
+  participant 44 as Artefact registry<br />[Container: Forgejo packages]
+  participant 28 as Admission control<br />[Container: Kyverno]
+  participant 5 as Protected workloads<br />[Software System]
+
+  50->>44: Pulls it and verifies the signature<br />[OCI, HTTPS]
+  50->>28: Applies policy in the cluster<br />[Kubernetes API]
+  28->>5: Admits the signed image<br />[Admission webhook]
+```
+
+<!-- /c4:SoftwareDeploy -->
+
+The signature is checked at the end of the road, not only at the beginning. So a changed image in the registry is refused by the cluster itself.
+
+A **host** follows the same road, with one more step, because the machine must restart. The cluster moves its programs to other machines, installs the new image, and restarts. If the image does not boot, the machine returns to the previous one ([ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md)).
+
+## 6.7 An attack that is stopped and seen
+
+An attacker finds a flaw in a web application and tries to start a shell. The WAF did not recognise the request, so layer 1 has already failed.
+
+<!-- c4:AlertFlow -->
+
+```mermaid
+sequenceDiagram
+
+  participant 29 as Runtime enforcement<br />[Container: Tetragon, eBPF]
+  participant 5 as Protected workloads<br />[Software System]
+  participant 35 as Event correlation<br />[Container: Wazuh]
+  participant 32 as Flow observer<br />[Container: Hubble]
+  participant 36 as Alert delivery<br />[Container: Mattermost]
+  actor 4 as Security analyst<br />[Person]
+
+  29->>5: Blocks a shell in a web service<br />[eBPF]
+  29->>35: Sends the event<br />[JSON]
+  32->>35: Sends the related flows<br />[JSON]
+  35->>36: Raises one correlated alert<br />[Webhook, HTTPS]
+  36->>4: Notifies a named person<br />[HTTPS]
+```
+
+<!-- /c4:AlertFlow -->
+
+The refusal is automatic and takes no person. The alert is for what a program cannot do: understand how the attacker came in, and close that way.
+
+What would the attacker have met next?
+
+```mermaid
+flowchart TB
+    A["Passes the WAF"] --> B{"5. Kernel:<br/>start a shell?"}
+    B -- "refused" --> S1["Stopped, and an alert"]
+    B -- "gets past" --> C{"4. Network:<br/>reach other systems?"}
+    C -- "refused" --> S2["Stuck in one service"]
+    C -- "one listed path" --> D{"3. Control:<br/>is this call allowed?"}
+    D -- "refused" --> S3["Can only do what the<br/>stolen service could"]
+    D -- "allowed call" --> E{"1. Edge, outbound:<br/>send the data out?"}
+    E -- "refused" --> S4["Data stays inside"]
+    E -- "a listed destination" --> F["Loss is possible.<br/>Telemetry and recovery remain"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class A,F d
+    class B,C,D,E k
+    class S1,S2,S3,S4 h
+```
+
+The bottom box is there on purpose. No design prevents everything.
+
+## 6.8 When a part stops
+
+[ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) proposes three behaviours: controls fail **closed**, management fails **static**, and telemetry fails **loud**. The effect:
+
+![What keeps working when one part stops](../assets/diagrams/what-keeps-working.svg)
+
+Read the lower half first. The systems that *manage* can stop without stopping a user.
+
+| Part that stops | What "limited" or "stops" means here |
+| :-- | :-- |
+| Edge gateway | No user gets in, and its events are missing. Run at least two |
+| Outbound proxy | Whatever needs the outside fails. The rest works |
+| Keycloak | People who are signed in continue until their session ends. Nobody new can sign in, administrators included. Keep a tested emergency account |
+| SPIRE server of one cluster | Works until the certificates end, within 4 hours. New programs get no identity |
+| OpenBao | What runs keeps what it holds. Programs that need a secret do not start, and nothing can be signed or deployed |
+| OPA beside one service | Requests to that service that need a decision are refused |
+| Kyverno in one cluster | Nothing new starts in production namespaces, and a policy change that needs a new start waits |
+| Nautobot | Network changes wait. Other changes continue |
+| Forgejo | All changes wait. A machine that does not have an image yet cannot fetch it |
+| Flux in one cluster | That cluster stays as it is, and drift is not corrected |
+| The whole Telemetry zone | Protection continues, but nobody sees it. A watcher outside must notice |
+
+This is what the design should do. Nothing has been tested.

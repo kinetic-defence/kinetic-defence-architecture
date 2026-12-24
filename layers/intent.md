@@ -24,17 +24,21 @@ date: 2026-12-24
 
 Hold what should exist, change it only through tests and approval, and report any difference.
 
+**New to this?** [The idea explained](../arc42/08-concepts-explained.md#policy-as-code-and-gitops). **In the design:** [the parts of this layer, drawn](../arc42/05-building-block-view.md#intent).
+
 ## Projects
 
 | | Project | Purpose here | Licence | Choice |
 | :-: | :-- | :-- | :-- | :-- |
 |  | [Nautobot](https://docs.nautobot.com/) | Source of truth for the network and L4 firewall intent. Reports drift | Apache-2.0, also for the apps Firewall Models, Golden Config and SSoT | Initial |
 | <a href="https://git-scm.com/"><img src="../assets/logos/git.svg" alt="Git logo" height="32"></a> | [Git](https://git-scm.com/) | Source of truth for all other policy | GPL-2.0 | Initial |
+| <a href="https://forgejo.org/"><img src="../assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> | [Forgejo](https://forgejo.org/) | Hosts Git, records approvals, runs the pipeline and stores signed artefacts ([ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md)) | GPL-3.0 | Proposed |
+| <a href="https://fluxcd.io/"><img src="../assets/logos/flux.svg" alt="Flux logo" height="32"></a> | [Flux](https://fluxcd.io/) | Pulls signed policy into each cluster and corrects drift ([ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md)) | Apache-2.0 | Proposed |
 |  | [Batfish](https://batfish.org/) | Checks reachability and shadowed rules before deployment, on supported platforms | Apache-2.0 | Initial |
-|  | [Ansible](https://docs.ansible.com/) | Configures devices and hosts | GPL-3.0 | Initial |
-| <a href="https://opentofu.org/"><img src="../assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | [OpenTofu](https://opentofu.org/) | Provisions cloud networks and security groups | MPL-2.0 | Initial |
+|  | [Ansible](https://docs.ansible.com/) | Configures devices, and hosts that do not run Kairos | GPL-3.0 | Initial |
+| <a href="https://opentofu.org/"><img src="../assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | [OpenTofu](https://opentofu.org/) | Provisions cloud networks, security groups and virtual machines | MPL-2.0 | Initial |
 
-Two parts have no project yet: the **CI pipeline** that renders, tests and deploys, and the **GitOps controller** that deploys to clusters.
+One part is our own: the **intent exporter**, a small Rust program that turns saved network intent into a pull request. It is designed in [section 5](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) and not written.
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
@@ -46,9 +50,10 @@ The [project list](README.md) explains the columns and why some logos are missin
 | L4 firewall rules, NAT, zones, address and service objects | Nautobot, Firewall Models | Ansible |
 | Intended device configuration and compliance | Nautobot, Golden Config, with templates in Git | Ansible |
 | Cloud security groups | OpenTofu code in Git, with prefixes from Nautobot | OpenTofu |
-| Cilium, Tetragon and Kyverno policy | Git | GitOps controller |
-| WAF rules and OPA policy | Git | GitOps controller or Ansible |
-| Workload identities | SPIRE registrations in Git | CI pipeline |
+| Cilium, Tetragon and Kyverno policy | Git | Flux |
+| WAF rules, service allowlists, allowed destinations and OPA policy | Git | Flux |
+| Host operating system images | Image definitions in Git | The pipeline builds, OpenTofu creates VMs, Flux upgrades cluster nodes |
+| Workload identities | SPIRE registrations in Git | Flux |
 
 ## Requirements
 
@@ -62,13 +67,17 @@ None is implemented or tested yet.
 | INT-04 | The pipeline deploys only an approved, exported version of the intent | Save an unapproved change in Nautobot and confirm that nothing deploys |
 | INT-05 | Drift is reported within a day | Change a test device by hand |
 | INT-06 | Nautobot is reached only through the access path, and stores no device credentials | Search Nautobot for stored secrets |
+| INT-07 | A cluster applies only policy signed by the pipeline | Publish an unsigned bundle and confirm that nothing changes |
+| INT-08 | A job that tests a proposed change has no secrets and no path to production | Print the environment and try to connect, from a test job |
+| INT-09 | Enforcement continues when Nautobot, Forgejo and Flux are down | Stop all three, and repeat one allowed and one refused request |
 
 ## When it fails
 
 | Failure | Effect and response |
 | :-- | :-- |
 | Nautobot is down | Changes stop. **Enforcement continues** |
-| The pipeline is down | Changes stop. Keep a reviewed emergency procedure |
+| Forgejo or its runners are down | Changes stop. Clusters keep the policy they have. Keep a reviewed emergency procedure |
+| Flux is down in a cluster | Policy stays as it is, but drift is not corrected. Alert on it |
 | Batfish does not support a platform | Test in a lab instead, and record the gap |
 
 ## Limits
@@ -76,12 +85,12 @@ None is implemented or tested yet.
 - Firewall Models covers L4, NAT and zones. It does not push configuration to devices.
 - Capirca does not support FQDN or IP-range objects, and supports zones only for Palo Alto and Juniper SRX.
 - Importing existing rules from devices is listed as future development.
-- Nautobot's webhook fires when a change is saved, before approval.
+- Nautobot's webhook fires when a change is saved, before approval. The intent exporter therefore proposes a fixed version, and never deploys.
+- Forgejo holds three roles, so its administrators need close control.
 - Nautobot's apps and Jobs are Python, and Batfish's documented client is too. [ADR-0007](../adr/0007-write-our-own-code-only-in-rust.md) says how the Rust rule treats them.
 - Capirca's latest release is from January 2023.
 
 ## Open questions
 
 - Which firewall platforms must Capirca and Batfish support?
-- How is approval recorded: in the pipeline, or in Nautobot?
-- Which GitOps controller?
+- Does OpenBao accept the sign-in tokens that Forgejo issues? See [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md#verification).

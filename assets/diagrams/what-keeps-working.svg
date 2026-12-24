@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 608" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">What keeps working when one part stops</title>
+  <desc id="d">A matrix of eleven components against five abilities. Management components can stop without stopping users. The edge gateway stops users, and the Telemetry zone stops alerts.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="606" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">What keeps working when one part stops</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">Expected from the design. Nothing has been tested.</text>
+  <text x="356.4" y="90" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">Users reach</text>
+  <text x="356.4" y="106.2" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">applications</text>
+  <text x="493.2" y="90" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">Services call each</text>
+  <text x="493.2" y="106.2" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">other</text>
+  <text x="630" y="90" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">New software</text>
+  <text x="630" y="106.2" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">starts</text>
+  <text x="766.8" y="90" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">Policy can be</text>
+  <text x="766.8" y="106.2" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">changed</text>
+  <text x="903.6" y="90" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">People see and get</text>
+  <text x="903.6" y="106.2" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">alerts</text>
+  <text x="28" y="144" font-size="14.5" fill="#162436" font-weight="600">Edge gateway</text>
+  <rect x="290" y="122" width="132.8" height="34" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
+  <text x="356.4" y="144" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Stops</text>
+  <rect x="426.8" y="122" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="144" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="122" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="630" y="144" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="700.4" y="122" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="766.8" y="144" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="837.2" y="122" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="903.6" y="144" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <text x="28" y="182" font-size="14.5" fill="#162436" font-weight="600">Outbound proxy</text>
+  <rect x="290" y="160" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="356.4" y="182" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="426.8" y="160" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="493.2" y="182" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="563.6" y="160" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="630" y="182" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="700.4" y="160" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="766.8" y="182" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="837.2" y="160" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="182" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="220" font-size="14.5" fill="#162436" font-weight="600">Keycloak</text>
+  <rect x="290" y="198" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="356.4" y="220" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="426.8" y="198" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="220" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="198" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="630" y="220" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="700.4" y="198" width="132.8" height="34" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
+  <text x="766.8" y="220" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Stops</text>
+  <rect x="837.2" y="198" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="220" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="258" font-size="14.5" fill="#162436" font-weight="600">SPIRE server of one cluster</text>
+  <rect x="290" y="236" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="356.4" y="258" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="426.8" y="236" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="493.2" y="258" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="563.6" y="236" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="630" y="258" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="700.4" y="236" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="766.8" y="258" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="837.2" y="236" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="258" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="296" font-size="14.5" fill="#162436" font-weight="600">OpenBao</text>
+  <rect x="290" y="274" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="356.4" y="296" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="426.8" y="274" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="296" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="274" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="630" y="296" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="700.4" y="274" width="132.8" height="34" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
+  <text x="766.8" y="296" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Stops</text>
+  <rect x="837.2" y="274" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="296" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="334" font-size="14.5" fill="#162436" font-weight="600">OPA beside one service</text>
+  <rect x="290" y="312" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="356.4" y="334" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="426.8" y="312" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="493.2" y="334" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="563.6" y="312" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="630" y="334" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="700.4" y="312" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="766.8" y="334" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="837.2" y="312" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="334" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="372" font-size="14.5" fill="#162436" font-weight="600">Kyverno in one cluster</text>
+  <rect x="290" y="350" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="356.4" y="372" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="426.8" y="350" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="372" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="350" width="132.8" height="34" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
+  <text x="630" y="372" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Stops</text>
+  <rect x="700.4" y="350" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="766.8" y="372" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="837.2" y="350" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="372" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="410" font-size="14.5" fill="#162436" font-weight="600">Nautobot</text>
+  <rect x="290" y="388" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="356.4" y="410" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="426.8" y="388" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="410" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="388" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="630" y="410" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="700.4" y="388" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="766.8" y="410" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="837.2" y="388" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="410" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="448" font-size="14.5" fill="#162436" font-weight="600">Forgejo</text>
+  <rect x="290" y="426" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="356.4" y="448" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="426.8" y="426" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="448" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="426" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="630" y="448" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="700.4" y="426" width="132.8" height="34" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
+  <text x="766.8" y="448" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Stops</text>
+  <rect x="837.2" y="426" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="448" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="486" font-size="14.5" fill="#162436" font-weight="600">Flux in one cluster</text>
+  <rect x="290" y="464" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="356.4" y="486" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="426.8" y="464" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="486" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="464" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="630" y="486" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="700.4" y="464" width="132.8" height="34" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="766.8" y="486" font-size="13.5" fill="#162436" font-weight="600" text-anchor="middle">Limited</text>
+  <rect x="837.2" y="464" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="903.6" y="486" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <text x="28" y="524" font-size="14.5" fill="#162436" font-weight="600">The whole Telemetry zone</text>
+  <rect x="290" y="502" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="356.4" y="524" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="426.8" y="502" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="493.2" y="524" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="563.6" y="502" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="630" y="524" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="700.4" y="502" width="132.8" height="34" rx="5" fill="#D5EFEC" stroke="#D5EFEC" stroke-width="1"/>
+  <text x="766.8" y="524" font-size="13.5" fill="#0F766E" font-weight="600" text-anchor="middle">Works</text>
+  <rect x="837.2" y="502" width="132.8" height="34" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
+  <text x="903.6" y="524" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Stops</text>
+  <text x="28" y="584" font-size="14" fill="#475569">Limited: works for some, or for a time. Section 6.8 explains each case.</text>
+</svg>

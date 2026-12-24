@@ -11,6 +11,11 @@ sources:
   - "[Trivy: GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)"
   - "[Tetragon: enforcement](https://tetragon.io/docs/concepts/enforcement/)"
   - "[Tetragon: hook points](https://tetragon.io/docs/concepts/tracing-policy/hooks/)"
+  - "[Tetragon: required kernel options](https://tetragon.io/docs/installation/faq/)"
+  - "[Kairos: immutable layout](https://kairos.io/docs/architecture/immutable/)"
+  - "[Kairos: Trusted Boot](https://kairos.io/docs/installation/trustedboot/)"
+  - "[Kairos: boot assessment](https://kairos.io/docs/upgrade/boot_assessment/)"
+  - "[Hadron: kernel configurations](https://github.com/kairos-io/hadron/tree/93e1721ffebae782649b4ce6fd9ea78adc62aedf/files/kernel)"
 date: 2026-12-24
 ---
 
@@ -20,7 +25,9 @@ date: 2026-12-24
 
 ## Purpose
 
-Refuse unsafe software before it starts, and stop harmful behaviour while it runs.
+Refuse unsafe software before it starts, and stop harmful behaviour while it runs. This includes the host: its operating system is a signed image that is replaced, not changed.
+
+**New to this?** [The idea explained](../arc42/08-concepts-explained.md#ebpf-and-the-kernel). **In the design:** [the parts of this layer, drawn](../arc42/05-building-block-view.md#kernel).
 
 ## Projects
 
@@ -28,9 +35,10 @@ Refuse unsafe software before it starts, and stop harmful behaviour while it run
 | :-: | :-- | :-- | :-- | :-- |
 |  | [Gitleaks](https://github.com/gitleaks/gitleaks) | Finds secrets before merge | MIT | Initial |
 | <a href="https://trivy.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logos/trivy-dark.svg"><img src="../assets/logos/trivy.svg" alt="Trivy logo" height="32"></picture></a> | [Trivy](https://trivy.dev/) | Finds known vulnerabilities in images and dependencies | Apache-2.0 | Initial |
-| <a href="https://www.sigstore.dev/"><img src="../assets/logos/cosign.svg" alt="cosign logo" height="32"></a> | [cosign](https://www.sigstore.dev/) | Signs images and verifies signatures | Apache-2.0 | To confirm |
-| <a href="https://kyverno.io/"><img src="../assets/logos/kyverno.svg" alt="Kyverno logo" height="32"></a> | [Kyverno](https://kyverno.io/) | Refuses unsigned images and unsafe settings at admission | Apache-2.0 | To confirm |
+| <a href="https://www.sigstore.dev/"><img src="../assets/logos/cosign.svg" alt="cosign logo" height="32"></a> | [cosign](https://www.sigstore.dev/) | Signs images with a key that stays in OpenBao, and verifies signatures | Apache-2.0 | Added |
+| <a href="https://kyverno.io/"><img src="../assets/logos/kyverno.svg" alt="Kyverno logo" height="32"></a> | [Kyverno](https://kyverno.io/) | Refuses unsigned images and unsafe settings at admission | Apache-2.0 | Added |
 | <a href="https://tetragon.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logos/tetragon-dark.svg"><img src="../assets/logos/tetragon.svg" alt="Tetragon logo" height="32"></picture></a> | [Tetragon](https://tetragon.io/) | Ties processes, files and connections to a binary, and blocks through eBPF | Apache-2.0; its eBPF code is dual-licensed BSD-2-Clause or GPL-2.0 | Initial |
+| <a href="https://kairos.io/"><img src="../assets/logos/kairos.svg" alt="Kairos logo" height="32"></a> | [Kairos](https://kairos.io/) | Builds the immutable operating system image for virtual machines and cluster nodes ([ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md)) | Apache-2.0 | Added |
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
@@ -45,13 +53,19 @@ None is implemented or tested yet.
 | KRN-03 | A network-facing service cannot start a shell | Start a shell from a test service |
 | KRN-04 | Prevention uses `Override` or a denying LSM hook, not `Sigkill` alone | Confirm that the blocked file write leaves no data |
 | KRN-05 | Every policy runs in observe mode before it blocks | Change history shows both steps |
+| KRN-06 | A host installs only an operating system image signed by the pipeline | Offer an unsigned image as an upgrade |
+| KRN-07 | A change to the operating system of a running host is gone after a reboot, except in listed paths | Change files inside and outside those paths, and reboot |
+| KRN-08 | A host that cannot boot a new image returns to the previous one by itself | Deploy an image that fails to boot |
+| KRN-09 | If admission control does not answer, nothing new starts in production namespaces | Stop Kyverno in a test cluster and deploy |
 
 ## When it fails
 
 | Failure | Effect and response |
 | :-- | :-- |
 | Tetragon agent stops | Confirm by test whether policy stays in force. Alert when the agent is absent |
-| Kyverno is unavailable | Its webhook failure policy decides. Choose fail closed for production namespaces, with a tested way back |
+| Kyverno is unavailable | Fail closed in production namespaces: nothing new starts, and what runs continues. The namespaces that a cluster needs to recover are exempt ([ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md)) |
+| A new host image fails to boot | The host returns to the previous image. A failing application does not trigger this, so check health after each upgrade |
+| The host image signing key is lost or stolen | With Trusted Boot, lost keys stop upgrades of installed hosts. Keep a tested offline copy, and a procedure to replace the key |
 
 ## Limits
 
@@ -59,8 +73,14 @@ None is implemented or tested yet.
 - LSM hooks need `bpf` in `/sys/kernel/security/lsm`.
 - A signature proves who built an image, not that it is harmless.
 - A scanner is itself a supply-chain risk. Trivy's releases and GitHub Actions were compromised for some hours in March 2026. Pin it by digest or commit, and give its job no secrets.
+- **An immutable host is not a clean host.** By default Kairos keeps paths such as `/etc/systemd`, `/etc/ssh`, `/root`, `/home` and `/opt` across reboots. Watch them with Tetragon.
+- **Kairos can come with a kernel that does not fit Tetragon.** Its default base, Hadron, offers two. Read on 2026-12-24, the `cloud` kernel for VMs lacks options that Tetragon lists as required, among them `CONFIG_BPF_EVENTS` and `CONFIG_FTRACE_SYSCALLS`. The `default` kernel has those, and the BPF LSM, but not function error injection, so expect LSM hooks to work there and `Override` on kprobes not to. Test before choosing.
+- Kairos verifies image signatures only when configured, and only for images from a registry.
+- Kairos is a CNCF Sandbox project, the earliest maturity level.
 
 ## Open questions
 
 - Which kernel versions are in scope?
+- Which distribution is the base of the Kairos images: Hadron, or one the team already knows?
+- Which target platforms offer a virtual TPM, and does Trusted Boot work there with a cloud image? The Kairos guide describes an installation from ISO.
 - What do the agents cost in memory and CPU on the target hardware?
