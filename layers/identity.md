@@ -24,7 +24,7 @@ Give each workload a short-lived, provable identity, so that no static key or ad
 | | Project | Purpose here | Licence | Choice |
 | :-: | :-- | :-- | :-- | :-- |
 | <a href="https://spiffe.io/"><img src="../assets/logos/spire.svg" alt="SPIRE logo" height="32"></a> | [SPIRE](https://spiffe.io/) | Proves which workload is running and issues it a short-lived SPIFFE identity | Apache-2.0 | Initial |
-| <a href="https://openbao.org/"><img src="../assets/logos/openbao.svg" alt="OpenBao logo" height="32"></a> | [OpenBao](https://openbao.org/) | Holds the secrets that a workload identity cannot replace | MPL-2.0 | To confirm |
+| <a href="https://openbao.org/"><img src="../assets/logos/openbao.svg" alt="OpenBao logo" height="32"></a> | [OpenBao](https://openbao.org/) | Holds the secrets that a workload identity cannot replace | MPL-2.0 | Added |
 
 The [project list](README.md) explains the columns and why some logos are missing.
 

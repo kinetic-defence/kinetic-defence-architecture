@@ -31,8 +31,8 @@ Hold what should exist, change it only through tests and approval, and report an
 |  | [Nautobot](https://docs.nautobot.com/) | Source of truth for the network and L4 firewall intent. Reports drift | Apache-2.0, also for the apps Firewall Models, Golden Config and SSoT | Initial |
 | <a href="https://git-scm.com/"><img src="../assets/logos/git.svg" alt="Git logo" height="32"></a> | [Git](https://git-scm.com/) | Source of truth for all other policy | GPL-2.0 | Initial |
 |  | [Batfish](https://batfish.org/) | Checks reachability and shadowed rules before deployment, on supported platforms | Apache-2.0 | Initial |
-|  | [Ansible](https://docs.ansible.com/) | Configures devices and hosts | GPL-3.0 | Initial |
-| <a href="https://opentofu.org/"><img src="../assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | [OpenTofu](https://opentofu.org/) | Provisions cloud networks and security groups | MPL-2.0 | Initial |
+|  | [Ansible](https://docs.ansible.com/) | Configures devices, and hosts that do not run Kairos | GPL-3.0 | Initial |
+| <a href="https://opentofu.org/"><img src="../assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | [OpenTofu](https://opentofu.org/) | Provisions cloud networks, security groups and virtual machines | MPL-2.0 | Initial |
 
 Two parts have no project yet: the **CI pipeline** that renders, tests and deploys, and the **GitOps controller** that deploys to clusters.
 
@@ -48,6 +48,7 @@ The [project list](README.md) explains the columns and why some logos are missin
 | Cloud security groups | OpenTofu code in Git, with prefixes from Nautobot | OpenTofu |
 | Cilium, Tetragon and Kyverno policy | Git | GitOps controller |
 | WAF rules and OPA policy | Git | GitOps controller or Ansible |
+| Host operating system images | Image definitions in Git | CI pipeline builds, OpenTofu creates VMs, GitOps controller upgrades cluster nodes |
 | Workload identities | SPIRE registrations in Git | CI pipeline |
 
 ## Requirements

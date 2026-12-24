@@ -50,6 +50,8 @@ graph TB
     9["<div style='font-weight: bold'>KINETIC</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Verifies, limits, watches and<br />governs access to the<br />protected workloads.</div>"]
     style 9 fill:#2f5d8a,stroke:#204160,color:#ffffff
 
+    9-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
+    5-. "<div>Reach named destinations<br />through</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
     9-. "<div>Watches and blocks processes<br />in</div><div style='font-size: 70%'>[eBPF]</div>" .->5
     9-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
     9-. "<div>Admits clients on</div><div style='font-size: 70%'>[RADIUS]</div>" .->6
@@ -57,8 +59,6 @@ graph TB
     1-. "<div>Uses applications through</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
     2-. "<div>Connects through</div><div style='font-size: 70%'>[WireGuard]</div>" .->9
     3-. "<div>Approves deployments in</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
-    9-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
-    5-. "<div>Reach named destinations<br />through</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
 
   end
 ```

@@ -139,6 +139,7 @@ graph LR
 
     end
 
+    5-. "<div>Reach named destinations<br />through</div><div style='font-size: 70%'>[HTTPS]</div>" .->13
     10-. "<div>Validates sign-ins with</div><div style='font-size: 70%'>[OIDC]</div>" .->11
     10-. "<div>Forwards accepted requests to</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->18
     18-. "<div>Gets certificates from</div><div style='font-size: 70%'>[SDS, Unix socket]</div>" .->16
@@ -150,7 +151,6 @@ graph LR
     18-. "<div>Passes allowed requests to</div><div style='font-size: 70%'>[HTTP, local]</div>" .->5
     13-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
     1-. "<div>Uses applications through</div><div style='font-size: 70%'>[HTTPS]</div>" .->10
-    5-. "<div>Reach named destinations<br />through</div><div style='font-size: 70%'>[HTTPS]</div>" .->13
 
   end
 ```
@@ -177,14 +177,14 @@ graph LR
       subgraph group1 ["7. Intent"]
         style group1 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
 
-        30[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 30 fill:#1f3a5f,stroke:#152842,color:#ffffff
-        32["<div style='font-weight: bold'>CI pipeline</div><div style='font-size: 70%; margin-top: 0px'>[Container: CI runners]</div><div style='font-size: 80%; margin-top:10px'>Renders, tests and deploys<br />approved changes.</div>"]
-        style 32 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        33["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
+        31[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+        style 31 fill:#1f3a5f,stroke:#152842,color:#ffffff
+        33["<div style='font-weight: bold'>CI pipeline</div><div style='font-size: 70%; margin-top: 0px'>[Container: CI runners]</div><div style='font-size: 80%; margin-top:10px'>Renders, tests and deploys<br />approved changes.</div>"]
         style 33 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        34["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices and hosts.</div>"]
+        34["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
         style 34 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
+        35["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
+        style 35 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
       end
 
     end
@@ -196,14 +196,14 @@ graph LR
     6["<div style='font-weight: bold'>Firewalls and network devices</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Enforce the zone rules that<br />KINETIC deploys.</div>"]
     style 6 fill:#6b7280,stroke:#4a4f59,color:#ffffff
 
-    2-. "<div>1. Changes a firewall rule</div><div style='font-size: 70%'>[HTTPS]</div>" .->30
-    30-. "<div>2. Starts the pipeline</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->32
-    32-. "<div>3. Exports a fixed version of<br />the intent</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->30
-    32-. "<div>4. Tests the rendered<br />configuration</div><div style='font-size: 70%'>[API]</div>" .->33
-    3-. "<div>5. Approves that version</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
-    32-. "<div>6. Deploys that version</div><div style='font-size: 70%'>[CLI]</div>" .->34
-    34-. "<div>7. Configures the firewall</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    30-. "<div>8. Checks for drift</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    2-. "<div>1. Changes a firewall rule</div><div style='font-size: 70%'>[HTTPS]</div>" .->31
+    31-. "<div>2. Starts the pipeline</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->33
+    33-. "<div>3. Exports a fixed version of<br />the intent</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->31
+    33-. "<div>4. Tests the rendered<br />configuration</div><div style='font-size: 70%'>[API]</div>" .->34
+    3-. "<div>5. Approves that version</div><div style='font-size: 70%'>[HTTPS]</div>" .->33
+    33-. "<div>6. Deploys that version</div><div style='font-size: 70%'>[CLI]</div>" .->35
+    35-. "<div>7. Configures the firewall</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    31-. "<div>8. Checks for drift</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
 
   end
 ```
@@ -275,52 +275,57 @@ graph LR
         style 22 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
         23["<div style='font-weight: bold'>Runtime enforcement</div><div style='font-size: 70%; margin-top: 0px'>[Container: Tetragon, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Watches and blocks processes,<br />files and connections.</div>"]
         style 23 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
+        24["<div style='font-weight: bold'>Host image</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kairos]</div><div style='font-size: 80%; margin-top:10px'>Immutable operating system of<br />virtual machines and cluster<br />nodes. Replaced, not changed.</div>"]
+        style 24 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
       end
 
       subgraph group6 ["7. Intent"]
         style group6 fill:#ffffff,stroke:#cccccc,color:#cccccc,stroke-dasharray:5
 
-        30[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 30 fill:#1f3a5f,stroke:#152842,color:#ffffff
-        31[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Git]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not.</div>")]
+        31[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
         style 31 fill:#1f3a5f,stroke:#152842,color:#ffffff
-        32["<div style='font-weight: bold'>CI pipeline</div><div style='font-size: 70%; margin-top: 0px'>[Container: CI runners]</div><div style='font-size: 80%; margin-top:10px'>Renders, tests and deploys<br />approved changes.</div>"]
-        style 32 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        33["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
+        32[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Git]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not.</div>")]
+        style 32 fill:#1f3a5f,stroke:#152842,color:#ffffff
+        33["<div style='font-weight: bold'>CI pipeline</div><div style='font-size: 70%; margin-top: 0px'>[Container: CI runners]</div><div style='font-size: 80%; margin-top:10px'>Renders, tests and deploys<br />approved changes.</div>"]
         style 33 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        34["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices and hosts.</div>"]
+        34["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
         style 34 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        35["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks and<br />security groups.</div>"]
+        35["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
         style 35 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
-        36["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: GitOps controller, product not chosen]</div><div style='font-size: 80%; margin-top:10px'>Applies cluster policy from<br />Git.</div>"]
-        style 36 fill:#8a94a3,stroke:#606772,color:#ffffff
+        36["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
+        style 36 fill:#3d7ab5,stroke:#2a557e,color:#ffffff
+        37["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: GitOps controller, product not chosen]</div><div style='font-size: 80%; margin-top:10px'>Applies cluster policy from<br />Git.</div>"]
+        style 37 fill:#8a94a3,stroke:#606772,color:#ffffff
       end
 
     end
 
-    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->30
-    30-. "<div>Starts, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->32
-    31-. "<div>Starts, on a merge request</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->32
-    32-. "<div>Reads approved intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->30
-    32-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->21
-    32-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->33
-    32-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
-    30-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
-    32-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->34
-    32-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->35
-    34-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    30-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    35-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
-    36-. "<div>Reads policy from</div><div style='font-size: 70%'>[HTTPS]</div>" .->31
-    36-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->20
-    36-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->23
-    36-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->22
-    36-. "<div>Applies WAF rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
-    36-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
+    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->31
+    31-. "<div>Starts, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->33
+    32-. "<div>Starts, on a merge request</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->33
+    33-. "<div>Reads approved intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->31
+    33-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->21
+    33-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->34
+    33-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
+    31-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->17
+    33-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->35
+    33-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->36
+    33-. "<div>Builds and signs</div><div style='font-size: 70%'>[OCI image]</div>" .->24
+    36-. "<div>Creates virtual machines from</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->24
+    37-. "<div>Upgrades cluster nodes to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->24
+    35-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    31-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    36-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
+    37-. "<div>Reads policy from</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
+    37-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->20
+    37-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->23
+    37-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->22
+    37-. "<div>Applies WAF rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
+    37-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
     2-. "<div>Connects through</div><div style='font-size: 70%'>[WireGuard]</div>" .->12
-    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->30
-    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->31
-    3-. "<div>Approves deployments in</div><div style='font-size: 70%'>[HTTPS]</div>" .->32
+    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->31
+    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->32
+    3-. "<div>Approves deployments in</div><div style='font-size: 70%'>[HTTPS]</div>" .->33
 
   end
 ```

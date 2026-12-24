@@ -33,9 +33,11 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R9 | A component changes licence or stops being maintained | Medium | Medium | Principle P7, and a yearly review | All |
 | R10 | A reused project is compromised upstream, as Trivy was in March 2026 | Medium | High | Pin by digest or commit, verify signatures, and give scanners no secrets | [Kernel](../layers/kernel.md) |
 | R11 | A project cannot be connected from Rust | Medium | Medium | Test Batfish and Nautobot from Rust before ADR-0002 is accepted | [Intent](../layers/intent.md) |
+| R12 | The key that signs host images is stolen or lost, so every host is exposed or cannot be upgraded | Low | Critical | Separate key from container images, hardware-backed storage, tested replacement | [Kernel](../layers/kernel.md) |
 
 ## 11.2 Technical debt
 
 - Three roles have no project: the outbound proxy, the CI pipeline and the GitOps controller.
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
+- Kairos hosts depend on a kernel choice that is not made or tested ([Kernel](../layers/kernel.md#limits)).
 - The mapping of threats to layers has not been tested.
