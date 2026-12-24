@@ -50,7 +50,7 @@ None is implemented or tested yet.
 | SPIRE root server is down | Each cluster server continues until its own certificate expires, at most 24 hours |
 | SPIRE cluster server is down | Issued identities work until they expire, at most 4 hours. Repair must be faster |
 | SPIRE agent is down | Envoy keeps its current certificates until they expire |
-| OpenBao is sealed or down | Running services keep what they hold. New starts may fail |
+| OpenBao is sealed or down | Running services keep what they hold. New starts may fail. Each restart seals it, and by default people must unseal it |
 
 ## Limits
 
@@ -61,4 +61,5 @@ None is implemented or tested yet.
 ## Open questions
 
 - Are 4 and 24 hours the right lifetimes? They are starting points, and need a measurement.
+- Where does the key live that lets OpenBao start without people? See [how the parts connect](../arc42/08-integration.md#5-a-restart-locks-openbao).
 - Which virtual machine platforms offer a TPM for `tpm_devid`?

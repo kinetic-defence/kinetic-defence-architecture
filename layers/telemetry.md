@@ -48,7 +48,7 @@ The [project list](README.md) explains the columns and why some logos are missin
 ```mermaid
 flowchart LR
     S["What the other<br/>layers report"] --> C["Collect and clean<br/>OpenTelemetry Collector"]
-    C --> G["Receive<br/>Telemetry gateway"]
+    C --> E["Prove and check<br/>the sender<br/>two Envoys"] --> G["Receive<br/>Telemetry gateway"]
     G --> M["Numbers<br/>VictoriaMetrics"] --> A["Show and warn<br/>Grafana"]
     G --> L["Events<br/>VictoriaLogs"] --> A
     G -. "when needed" .-> W["Correlate<br/>Wazuh"]
@@ -58,9 +58,11 @@ flowchart LR
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
     class S n
-    class C,G,M,L,A,W k
+    class C,E,G,M,L,A,W k
     class P h
 ```
+
+An **Envoy** stands at each end of the road into the zone. The one on the node proves which node is calling. The one at the entrance accepts listed names only, with a certificate that was placed when its machine was created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)). Envoy belongs to the [Edge](edge.md) and [Control](control.md) layers, and is used here once more.
 
 ## Requirements
 
@@ -76,6 +78,7 @@ None is implemented or tested yet.
 | TEL-06 | Neither a source nor a reader can change or delete stored events | Try to delete one with the account of the gateway, and with the account of Grafana |
 | TEL-07 | Events recorded while the connection to the Telemetry zone is broken arrive afterwards | Break the connection, cause a denial, restore it, and find the denial |
 | TEL-08 | The result of a resilience test comes from the log store, never from the tool that attacked | Report a false success on purpose, and confirm that it is rejected |
+| TEL-09 | Where Telemetry is the only second barrier, an alert reaches a person within a set time. The limit is not set yet | Run the attack in the test environment, and measure until a person confirms the alert |
 
 ## When it fails
 
@@ -83,6 +86,7 @@ None is implemented or tested yet.
 | :-- | :-- |
 | Telemetry is down | The blocking layers continue, but unseen. A watcher outside the environment notices that alerts have stopped |
 | The Collector on a node stops | That node goes silent, and enforcement continues. Alert on the silence (TEL-03). It reads the log files from where it stopped, if they still exist |
+| An Envoy on the road stops, or its certificate expires | Events wait in the queue on each node. An alert warns 10 days before the certificate at the entrance expires |
 | The connection to the Telemetry zone breaks | Collectors keep a queue on disk. When the disk is full, new events are lost |
 | VictoriaLogs or VictoriaMetrics is down | The gateway keeps a queue. Grafana shows nothing and raises no alert from that store |
 | A backup fails | Alert the same day |
@@ -99,5 +103,6 @@ None is implemented or tested yet.
 ## Open questions
 
 - How long are logs kept, and what personal data do they hold?
+- How long may it take from an attack to a person who knows? See EN6 in the [runway](../arc42/07-runway.md#en6-build-the-road-to-a-person).
 - Is Wazuh needed from the start, or are Grafana alerts enough? With VictoriaLogs as the store, the design works without it.
 - How does the gateway hand events to Wazuh 5? See [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md#verification).

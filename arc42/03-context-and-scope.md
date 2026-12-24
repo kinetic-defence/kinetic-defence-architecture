@@ -64,8 +64,8 @@ graph TB
     2-. "<div>Connects through</div><div style='font-size: 70%'>[WireGuard]</div>" .->9
     3-. "<div>Approves changes in</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
     9-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
-    5-. "<div>Call the outside through</div><div style='font-size: 70%'>[HTTP, local]</div>" .->9
     9-. "<div>Passes allowed requests to</div><div style='font-size: 70%'>[HTTP, local]</div>" .->5
+    5-. "<div>Read their own secrets from</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
     9-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
     9-. "<div>Admits clients on</div><div style='font-size: 70%'>[RADIUS]</div>" .->6
 

@@ -18,7 +18,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** which problem KINETIC addresses, its answer on one page, and what matters most when two wishes conflict.
 
-**Status:** first draft of a target design. The maintainer has decided on all 22 ADRs: 20 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
+**Status:** first draft of a target design. The maintainer has decided on all 24 ADRs: 22 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
 
 ## 1.1 The problem
 
@@ -63,7 +63,7 @@ Are some words new? [The ideas, explained](08-concepts-explained.md) builds them
 
 ## 1.3 Requirements overview
 
-KINETIC has 52 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
+KINETIC has 54 numbered requirements, each with a way to verify it. They live in the [layer documents](../layers/README.md). In short, the architecture must:
 
 1. limit what is reachable, and verify every user and request that enters;
 2. give each workload (a running program) a provable, short-lived identity;
@@ -90,7 +90,7 @@ When two goals conflict, the higher one wins. [Section 10](10-quality-requiremen
 | :-- | :-- | :-- |
 | Newcomer | The ideas, without prior knowledge | [The ideas, explained](08-concepts-explained.md) |
 | Architect | Decisions with their reasons, and visible gaps | [Section 4](04-solution-strategy.md), [section 9](09-architecture-decisions.md) |
-| Engineer | One owner for each policy, and a tested way to change it | [Section 5](05-building-block-view.md), [Intent](../layers/intent.md) |
+| Engineer | One owner for each policy, a tested way to change it, and an order to build in | [Section 5](05-building-block-view.md), [Intent](../layers/intent.md), [the runway](07-runway.md) |
 | Approver | A clear view of what a change does before it is deployed | [Section 6.5](06-runtime-view.md#65-a-firewall-change) |
 | Security analyst | Alerts that name a recipient and an action | [Section 6.7](06-runtime-view.md#67-an-attack-that-is-stopped-and-seen) |
 | Contributor | Rules for code, projects and documents | [AGENTS.md](../AGENTS.md) |
