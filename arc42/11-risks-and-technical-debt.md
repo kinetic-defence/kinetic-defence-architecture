@@ -47,7 +47,7 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R15 | The outbound proxy resolves a name to an internal address, and becomes a way in | Low | High | Refuse private and metadata addresses after resolving, and test it | [Edge](../layers/edge.md) |
 | R16 | Certificates expire during a long outage of a SPIRE server, and healthy services stop calling each other | Medium | High | One server in each cluster with replicas, alert at once, measure the real time | [Identity](../layers/identity.md) |
 | R17 | A flaw in Cilium opens connections and requests inside a cluster together, and may hide it from Hubble | Medium | High | Envoy at the cluster borders, firewalls between zones, Kyverno, fast updates. Accepted in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | [Network](../layers/network.md), [Control](../layers/control.md) |
-| R18 | The Collector on a node is stopped or altered, and everything that node reports vanishes or is falsified together | Medium | High | Alert on silence, configuration only from Git, Zeek as a separate witness at the zone borders. Proposed with [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | [Telemetry](../layers/telemetry.md) |
+| R18 | The Collector on a node is stopped or altered, and everything that node reports vanishes or is falsified together | Medium | High | Alert on silence, configuration only from Git, Zeek as a separate witness at the zone borders. Accepted with [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | [Telemetry](../layers/telemetry.md) |
 
 ## 11.3 Technical debt
 

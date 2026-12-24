@@ -299,5 +299,5 @@ Why does "see" come before "enforce"? A rule that is written without knowing the
 | Zeek | Someone will act on what it finds |
 | Wazuh | Grafana alerts do not cover the correlation needed |
 | VictoriaTraces | Applications send traces, and someone uses them |
-| Kogito, or another workflow engine | At least three response procedures are practised, and one failed on a missed step or deadline ([ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md), proposed) |
+| Kogito, or another workflow engine | At least three response procedures are practised, and one failed on a missed step or deadline ([ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md)) |
 | FreeRADIUS | Offices with wired or wireless clients are in scope |

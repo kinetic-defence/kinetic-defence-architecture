@@ -561,7 +561,7 @@ graph LR
 
 <!-- /c4:TelemetryLayer -->
 
-Follow one event from left to right. It is written on a machine, read by the **Telemetry collector** beside it, and sent to the **Telemetry gateway**. The gateway knows the stores, and the sources do not. So a store can be replaced without touching a single source ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) and [ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md), both proposed).
+Follow one event from left to right. It is written on a machine, read by the **Telemetry collector** beside it, and sent to the **Telemetry gateway**. The gateway knows the stores, and the sources do not. So a store can be replaced without touching a single source ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) and [ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)).
 
 Sources only send. They cannot read or delete what is stored, so an intruder cannot tidy up. More: [Telemetry](../layers/telemetry.md).
 
