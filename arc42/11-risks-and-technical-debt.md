@@ -47,6 +47,7 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R15 | The outbound proxy resolves a name to an internal address, and becomes a way in | Low | High | Refuse private and metadata addresses after resolving, and test it | [Edge](../layers/edge.md) |
 | R16 | Certificates expire during a long outage of a SPIRE server, and healthy services stop calling each other | Medium | High | One server in each cluster with replicas, alert at once, measure the real time | [Identity](../layers/identity.md) |
 | R17 | A flaw in Cilium opens connections and requests inside a cluster together, and may hide it from Hubble | Medium | High | Envoy at the cluster borders, firewalls between zones, Kyverno, fast updates. Accepted in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | [Network](../layers/network.md), [Control](../layers/control.md) |
+| R18 | The Collector on a node is stopped or altered, and everything that node reports vanishes or is falsified together | Medium | High | Alert on silence, configuration only from Git, Zeek as a separate witness at the zone borders. Proposed with [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | [Telemetry](../layers/telemetry.md) |
 
 ## 11.3 Technical debt
 
@@ -58,6 +59,9 @@ Debt is something we know is not right yet, and must pay back.
 - Calls inside a cluster carry no certificate until Cilium's ztunnel passes the conditions in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md). Review them with each Cilium release.
 - When ztunnel is switched on, its names differ from the ones in ADR-0014, and one of the two must change.
 - SPIRE Controller Manager is labelled pre-production by its own project ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)).
+- The handover of events from the Collector to Wazuh 5 is not verified ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md#verification)).
+- VictoriaMetrics and VictoriaLogs keep long-term support releases and mutual TLS for their paid edition ([ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)).
+- Stored logs have no protected copy yet.
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
 - The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)).
 - The mapping of threats to layers has not been tested.

@@ -40,10 +40,14 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0015](../adr/0015-five-zones-with-default-deny-between-them.md) | Divide the environment into five zones, with default deny between them | Accepted |
 | [0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) | Decide for each kind of component how it fails | Accepted |
 | [0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Use Cilium Service Mesh between services | Accepted |
+| [0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | Collect telemetry with the OpenTelemetry Collector | Proposed |
+| [0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md) | Store metrics and logs with VictoriaMetrics and VictoriaLogs | Proposed |
+| [0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Allow GitLab in place of Forgejo | Proposed |
+| [0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Leave Kogito out until a response needs a workflow engine | Proposed |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". All of these are accepted. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
+An arrow means "makes sense only with". Green is accepted, and grey with a dashed border is proposed. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
@@ -64,14 +68,21 @@ flowchart BT
     A9["0009<br/>Kairos hosts"] --> A11
     A14 --> A11
     A8["0008<br/>arc42, C4, ADRs"]
+    A18["0018 proposed<br/>OpenTelemetry Collector"] --> A16
+    A18 --> A15
+    A19["0019 proposed<br/>VictoriaMetrics, VictoriaLogs"] --> A18
+    A20["0020 proposed<br/>GitLab as alternative"] --> A12
+    A21["0021 proposed<br/>Kogito not yet"] --> A6
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
     class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17 h
+    classDef p fill:#475569,stroke:#A5C0FF,color:#FFFFFF,stroke-dasharray:5 4
+    class A18,A19,A20,A21 p
 ```
 
-None is left to decide. 0017 takes the place of both 0003 and 0013.
+**Four are left to decide:** 0018 to 0021. They can be decided one by one, except that 0019 needs 0018. 0017 takes the place of both 0003 and 0013.
 
 0002, 0009, 0012 and 0017 were accepted with tests still open. Each record names them under Verification.
 
