@@ -9,6 +9,9 @@ use std::process::Command;
 /// Structurizr v2026.09.19, pinned by digest.
 const IMAGE: &str = "docker.io/structurizr/structurizr@sha256:4cadb3a52ba0dcca28e31ee0d68325d13bc27a90e067b6b793089eab0fa7dfac";
 
+/// Structurizr draws on white, so a dark page theme would make the labels unreadable.
+const THEME: &str = r#"%%{init: {"theme": "default"}}%%"#;
+
 /// Validates and inspects the model, then updates or compares the diagrams.
 pub fn run(root: &Path, check: bool) -> Result<String, Error> {
     let out = root.join("target/model");
@@ -148,7 +151,7 @@ fn embed(
         out.push_str(&rest[..start]);
         write!(
             out,
-            "<!-- c4:{key} -->\n\n```mermaid\n{}\n```\n\n{end_marker}",
+            "<!-- c4:{key} -->\n\n```mermaid\n{THEME}\n{}\n```\n\n{end_marker}",
             view.trim_end()
         )
         .map_err(|error| error.to_string())?;
@@ -160,7 +163,7 @@ fn embed(
 
 #[cfg(test)]
 mod tests {
-    use super::embed;
+    use super::{THEME, embed};
     use std::collections::{BTreeMap, BTreeSet};
 
     fn embed_a(note: &str) -> Result<String, String> {
@@ -173,7 +176,7 @@ mod tests {
         let filled = embed_a("x\n<!-- c4:A -->\n<!-- /c4:A -->\ny").unwrap();
         assert_eq!(
             filled,
-            "x\n<!-- c4:A -->\n\n```mermaid\ngraph TB\n```\n\n<!-- /c4:A -->\ny"
+            format!("x\n<!-- c4:A -->\n\n```mermaid\n{THEME}\ngraph TB\n```\n\n<!-- /c4:A -->\ny")
         );
         assert_eq!(embed_a(&filled).unwrap(), filled);
     }
