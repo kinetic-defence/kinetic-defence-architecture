@@ -16,6 +16,8 @@ date: 2026-12-24
 
 The documentation follows the twelve sections of [arc42](https://arc42.org/overview), a common outline for describing a system ([ADR-0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md)). It describes one target design. [Section 9](09-architecture-decisions.md) shows which decisions are accepted, which are rejected, and which are only **proposed**. **Gap** marks content that does not exist yet.
 
+**Status:** first draft of a target design. Nothing is built or tested.
+
 ## Choose your way in
 
 You need no knowledge of security to begin.
@@ -59,4 +61,4 @@ Diagrams with the title "Container View", "Dynamic View" and similar are generat
 cargo xtask model
 ```
 
-Pictures in [`assets/diagrams/`](../assets/diagrams/) and small flowcharts explain an idea. They are drawn by hand. On GitHub, use the controls on a diagram to zoom.
+Pictures in [`assets/diagrams/`](../assets/diagrams/) and small flowcharts explain an idea. They are drawn by hand. On GitHub, use the controls on a diagram to zoom. On the [website](https://kinetic-defence.github.io/kinetic-defence-architecture/), select the caption under a system diagram.

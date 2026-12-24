@@ -44,7 +44,8 @@ This is the initial selection. All are confirmed by the maintainer. No project h
 | [`workspace.dsl`](workspace.dsl) | The C4 model in Structurizr DSL, the source of every system diagram |
 | [`assets/diagrams/`](assets/diagrams/) | Pictures that explain an idea, drawn by hand |
 | [`assets/logos/`](assets/logos/README.md) | Project logos, with source and terms |
-| [`xtask/`](xtask/) | The checks for this repository, in Rust |
+| [`site/`](site/) | Style, logo and fonts of the website |
+| [`xtask/`](xtask/) | The checks and the website build for this repository, in Rust |
 
 ## Checks
 
@@ -58,10 +59,20 @@ cargo xtask model
 
 The first checks notes, links, requirement IDs, ADRs, images, logos and workflows. The second validates the model and updates the diagrams in `arc42/`. It needs Docker or Podman.
 
+## Website
+
+<https://kinetic-defence.github.io/kinetic-defence-architecture/> shows the notes, decisions and model of `main`. [structurizr-site-generatr](https://github.com/avisi-cloud/structurizr-site-generatr) (Apache-2.0) makes the pages, as it does for [Linux Hello](https://linuxhello.github.io/linux-hello-architecture/main/). Nothing is written for the website alone.
+
+```bash
+cargo xtask site
+```
+
+This builds the website in `target/site` and checks its links. It needs Docker or Podman. To read the result, serve `target/site` with any web server and open `/kinetic-defence-architecture/`. The website hosts its own fonts and scripts, so a visitor makes no third-party requests.
+
 ## Contributing
 
 Read the [contribution guide](https://github.com/kinetic-defence/.github/blob/main/CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Report a security problem as the [security policy](https://github.com/kinetic-defence/.github/blob/main/SECURITY.md) describes.
 
 ## Licence
 
-[MIT](LICENSE), for documents and code. The project logos are not covered: they belong to their owners, under [these terms](assets/logos/README.md). KINETIC Defence is not affiliated with or endorsed by any of the projects.
+[MIT](LICENSE), for documents and code. The project logos are not covered: they belong to their owners, under [these terms](assets/logos/README.md). The fonts in `site/fonts/` are under the SIL Open Font License 1.1. KINETIC Defence is not affiliated with or endorsed by any of the projects.
