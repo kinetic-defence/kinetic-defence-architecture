@@ -73,7 +73,9 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 zeek = container "Network sensor" "Records metadata at zone boundaries." "Zeek"
                 hubble = container "Flow observer" "Records flows between workloads." "Hubble"
                 collector = container "Telemetry collector" "Reads logs and metrics on every node, removes secrets and sends the rest on." "OpenTelemetry Collector"
-                intake = container "Telemetry gateway" "Receives from listed senders only, and passes on to the stores." "OpenTelemetry Collector"
+                sender = container "Telemetry sender" "Proves to the Telemetry zone which node is calling." "Envoy"
+                entrance = container "Telemetry entrance" "Accepts listed senders only, and records refusals." "Envoy"
+                intake = container "Telemetry gateway" "Receives accepted events, and passes them on to the stores." "OpenTelemetry Collector"
                 metrics = container "Metrics store" "Keeps numbers over time." "VictoriaMetrics"
                 logs = container "Log store" "Keeps every event, and lets no sender or reader delete one." "VictoriaLogs"
                 dashboards = container "Dashboards and alerts" "Reads both stores, draws dashboards and raises alerts." "Grafana"
@@ -107,6 +109,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 ansible = container "Host and device deployment" "Applies configuration to devices, and to hosts without Kairos." "Ansible"
                 tofu = container "Cloud deployment" "Applies cloud networks, security groups and virtual machines." "OpenTofu"
                 gitops = container "Cluster deployment" "Pulls signed policy into its own cluster and corrects drift." "Flux"
+                seed = container "Temporary seed" "Builds and signs the first images outside the zones, and is then destroyed." "Forgejo, Forgejo Runner, OpenBao"
                 tester = container "Resilience tests" "Try known techniques and remove parts. Test environment only." "Atomic Red Team, Chaos Mesh"
                 attacker = container "Autonomous attacker" "Looks for ways in that nobody listed. Closed range only." "ARTEX, Strix"
             }
@@ -123,6 +126,9 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             proxy -> spireAgent "Gets certificates from" "SDS, Unix socket"
             gateway -> spireAgent "Gets certificates from" "SDS, Unix socket"
             egress -> spireAgent "Gets certificates from" "SDS, Unix socket"
+            proxy.jwt -> idp "Gets the keys that check user tokens from" "HTTPS"
+            sender -> spireAgent "Gets certificates from" "SDS, Unix socket"
+            workloads -> secrets "Read their own secrets from" "HTTPS"
             spireAgent -> spireServer "Attests to and gets identities from" "gRPC"
             spireServer -> spireRoot "Gets its signing certificate from" "gRPC"
             tetragon -> workloads "Watches and blocks processes in" "eBPF"
@@ -171,6 +177,10 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             gitops -> spireServer "Applies workload registrations to" "Kubernetes API"
             gitops -> hosts "Upgrades cluster nodes to" "Kubernetes API"
 
+            // Start and rebuild. The seed is temporary, so it is not in the reference environment.
+            seed -> hosts "Builds and signs the first version of" "OCI image"
+            seed -> git "Hands over all definitions, with their history, to" "Git, HTTPS"
+
             // Tests of the design. Never in production, so not in the reference environment.
             gitops -> tester "Schedules" "Kubernetes API"
             tofu -> attacker "Creates and destroys the host of" "Cloud or hypervisor API"
@@ -190,7 +200,10 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             zeek -> intake "Writes metadata for" "JSON, local file"
             collector -> tetragon "Collects metrics from" "HTTP"
             collector -> cilium "Collects metrics from" "HTTP"
-            collector -> intake "Sends logs and metrics to" "OTLP, mTLS"
+            collector -> sender "Passes logs and metrics to" "OTLP, local"
+            sender -> entrance "Sends logs and metrics to" "OTLP, mTLS"
+            entrance -> intake "Passes accepted events to" "OTLP, local"
+            tofu -> entrance "Creates the machine and places the certificate of" "Cloud or hypervisor API"
             intake -> metrics "Writes metrics to" "OTLP, HTTPS"
             intake -> logs "Writes logs and events to" "OTLP, HTTPS"
             intake -> siem "Hands security events to" "JSON, local file"
@@ -198,6 +211,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             dashboards -> logs "Queries" "HTTPS"
             dashboards -> chat "Sends alerts to" "Webhook, HTTPS"
             gitops -> collector "Applies configuration to" "Kubernetes API"
+            gitops -> sender "Applies configuration to" "Kubernetes API"
             siem -> chat "Sends alerts to" "Webhook, HTTPS"
             nautobot -> backup "Sends copies to" "HTTPS"
             secrets -> backup "Sends copies to" "HTTPS"
@@ -228,6 +242,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                     containerInstance kinetic.spireAgent
                     containerInstance kinetic.hubble
                     containerInstance kinetic.collector
+                    containerInstance kinetic.sender
                 }
                 deploymentNode "Cluster services" "The same base, with these agents, also runs in the edge and platform clusters." "Kubernetes Deployments" {
                     containerInstance kinetic.admission
@@ -264,6 +279,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             }
             telemetryZone = deploymentNode "Telemetry zone" "Receives. Opens connections only to deliver alerts." "Kairos virtual machines" {
                 containerInstance kinetic.zeek
+                containerInstance kinetic.entrance
                 containerInstance kinetic.intake
                 containerInstance kinetic.metrics
                 containerInstance kinetic.logs
@@ -286,10 +302,14 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
         }
         container kinetic "EdgeLayer" "The parts of the Edge layer and what they touch." {
             include user engineer kinetic.gateway kinetic.idp kinetic.access kinetic.egress kinetic.nac kinetic.proxy destinations devices kinetic.nautobot kinetic.git
+            exclude "kinetic.proxy -> kinetic.idp"
             autoLayout lr
         }
         container kinetic "IdentityLayer" "How identities and secrets are issued." {
-            include kinetic.gateway kinetic.proxy kinetic.egress kinetic.spireAgent kinetic.spireServer kinetic.spireRoot kinetic.secrets kinetic.deployer kinetic.scanners kinetic.nautobot kinetic.gitops
+            include kinetic.gateway kinetic.proxy kinetic.egress kinetic.spireAgent kinetic.spireServer kinetic.spireRoot kinetic.secrets kinetic.deployer kinetic.scanners kinetic.nautobot kinetic.gitops kinetic.sender workloads
+            exclude "kinetic.proxy -> workloads"
+            exclude "workloads -> kinetic.proxy"
+            exclude "kinetic.gitops -> kinetic.sender"
             exclude "kinetic.gateway -> kinetic.proxy"
             exclude "kinetic.proxy -> kinetic.egress"
             exclude "kinetic.gitops -> kinetic.gateway"
@@ -298,7 +318,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "ControlLayer" "How one service decides about a request." {
-            include kinetic.gateway kinetic.proxy kinetic.mesh kinetic.opa kinetic.spireAgent workloads kinetic.gitops kinetic.egress
+            include kinetic.gateway kinetic.proxy kinetic.mesh kinetic.opa kinetic.spireAgent workloads kinetic.gitops kinetic.egress kinetic.idp
             autoLayout lr
         }
         container kinetic "NetworkLayer" "What limits connections inside and between zones." {
@@ -306,22 +326,25 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "KernelLayer" "What is checked before software runs, and while it runs." {
-            include kinetic.pipeline kinetic.scanners kinetic.secrets kinetic.registry kinetic.admission kinetic.tetragon kinetic.hosts workloads kinetic.gitops kinetic.tofu
+            include kinetic.pipeline kinetic.scanners kinetic.secrets kinetic.registry kinetic.admission kinetic.tetragon kinetic.hosts workloads kinetic.gitops kinetic.tofu kinetic.seed
+            exclude "workloads -> kinetic.secrets"
             autoLayout lr
         }
         container kinetic "TelemetryLayer" "How signals reach a person, and copies reach the backup store." {
-            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.intake kinetic.metrics kinetic.logs kinetic.dashboards kinetic.siem kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
+            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.sender kinetic.entrance kinetic.intake kinetic.metrics kinetic.logs kinetic.dashboards kinetic.siem kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
             exclude "kinetic.gateway -> kinetic.idp"
             exclude "kinetic.gateway -> kinetic.proxy"
+            exclude "kinetic.proxy -> kinetic.idp"
             exclude "kinetic.nautobot -> kinetic.secrets"
             autoLayout lr
         }
         container kinetic "IntentLayer" "How a change is proposed, approved and applied." {
-            include engineer approver kinetic.nautobot kinetic.exporter kinetic.git kinetic.registry kinetic.pipeline kinetic.deployer kinetic.batfish kinetic.ansible kinetic.tofu kinetic.gitops kinetic.tester kinetic.attacker workloads devices cloud
+            include engineer approver kinetic.nautobot kinetic.exporter kinetic.git kinetic.registry kinetic.pipeline kinetic.deployer kinetic.batfish kinetic.ansible kinetic.tofu kinetic.gitops kinetic.seed kinetic.tester kinetic.attacker workloads devices cloud
             autoLayout lr
         }
         component kinetic.proxy "ProxyComponents" "The checks inside the service proxy, in order." {
-            include kinetic.gateway kinetic.proxy.listener kinetic.proxy.jwt kinetic.proxy.rbac kinetic.proxy.authz kinetic.proxy.router kinetic.opa workloads
+            include kinetic.gateway kinetic.proxy.listener kinetic.proxy.jwt kinetic.proxy.rbac kinetic.proxy.authz kinetic.proxy.router kinetic.opa kinetic.idp workloads
+            exclude "kinetic.gateway -> kinetic.idp"
             autoLayout lr
         }
         component kinetic.exporter "ExporterComponents" "The one program that this project would write for the controls." {
@@ -421,7 +444,9 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             kinetic.tetragon -> workloads "Blocks a shell in a web service"
             kinetic.tetragon -> kinetic.collector "Writes the event"
             kinetic.hubble -> kinetic.collector "Writes the related flows"
-            kinetic.collector -> kinetic.intake "Sends both on, without secrets"
+            kinetic.collector -> kinetic.sender "Passes both on, without secrets"
+            kinetic.sender -> kinetic.entrance "Sends them over mutual TLS"
+            kinetic.entrance -> kinetic.intake "Passes them on, because the sender is listed"
             kinetic.intake -> kinetic.logs "Keeps them as evidence"
             kinetic.intake -> kinetic.siem "Hands them over for correlation"
             kinetic.siem -> kinetic.chat "Raises one correlated alert"

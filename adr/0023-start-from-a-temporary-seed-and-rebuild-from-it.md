@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -56,6 +56,8 @@ flowchart LR
 **Not solved:** harmful software that is already in a project we download. Signatures and scans at the seed lower that risk, and do not remove it.
 
 **Adds to:** ADR-0009, ADR-0012 and ADR-0014. It reverses none of them. New: INT-13, and risk R20 in [section 11](../arc42/11-risks-and-technical-debt.md).
+
+**Changed with it:** the Intent layer, sections 5 and 7, and the C4 model. The seed is temporary, so it is not in the reference environment.
 
 ## Verification
 

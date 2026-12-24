@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -65,7 +65,9 @@ flowchart LR
 
 **Not solved:** firewalls and other devices send plain syslog, and prove only their address. How analysts sign in to Grafana is open: [section 8](../arc42/08-integration.md#3-the-telemetry-zone-cannot-fetch-an-identity) names a way to test.
 
-**Adds to:** ADR-0015 and ADR-0018. It reverses neither. The C4 model follows when this is accepted.
+**Adds to:** ADR-0015 and ADR-0018. It reverses neither.
+
+**Changed with it:** the Telemetry layer, sections 5 to 7, and the C4 model.
 
 ## Verification
 

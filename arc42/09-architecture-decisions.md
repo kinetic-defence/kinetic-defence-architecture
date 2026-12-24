@@ -45,12 +45,12 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Allow GitLab in place of Forgejo | Accepted |
 | [0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Leave Kogito out until a response needs a workflow engine | Accepted |
 | [0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | Test every layer continuously, in three ways | Accepted |
-| [0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md) | Start from a temporary seed, and rebuild from it | Proposed |
-| [0024](../adr/0024-put-envoy-on-the-telemetry-road.md) | Put Envoy on the telemetry road, and give the gateway its certificate at creation | Proposed |
+| [0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md) | Start from a temporary seed, and rebuild from it | Accepted |
+| [0024](../adr/0024-put-envoy-on-the-telemetry-road.md) | Put Envoy on the telemetry road, and give the gateway its certificate at creation | Accepted |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". Green is accepted, and grey is proposed. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
+An arrow means "makes sense only with". All of these are accepted. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
@@ -80,23 +80,22 @@ flowchart BT
     A22 --> A14
     A22 --> A16
     A22 --> A18
-    A23["0023<br/>Temporary seed<br/>(proposed)"] --> A9
+    A23["0023<br/>Temporary seed"] --> A9
     A23 --> A12
     A23 --> A14
-    A24["0024<br/>Envoy for telemetry<br/>(proposed)"] --> A18
+    A24["0024<br/>Envoy for telemetry"] --> A18
     A24 --> A15
     A24 --> A23
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22 h
-    class A23,A24 n
+    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22,A23,A24 h
 ```
 
-0023 and 0024 are left to decide. The [runway](07-runway.md#decisions-that-the-runway-waits-for) says before which step. 0017 takes the place of both 0003 and 0013.
+None is left to decide. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
 
-0002, 0009, 0012, 0017 to 0020 and 0022 were accepted with tests still open. Each record names them under Verification.
+0002, 0009, 0012, 0017 to 0020 and 0022 to 0024 were accepted with tests still open. Each record names them under Verification.
 
 ## 9.2 What a status means
 

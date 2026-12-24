@@ -90,7 +90,7 @@ Each has a benefit we expect, and four questions. The gate is open when all four
 
 **Benefit we expect:** if the first machines come from a small seed that is described in Git, the platform has a known beginning, and can be started again after a disaster.
 
-**Needs:** EN1, and a decision on [ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md).
+**Needs:** EN1. The decision is [ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md).
 
 | | Gate | Checks |
 | :-: | :-- | :-- |
@@ -144,7 +144,7 @@ New zones refuse everything that is not listed from their first day. They have n
 
 **Benefit we expect:** if every refusal reaches a named person quickly, an attack is met while it is still small. The FBI reports intrusions with [privileged access in under three hours](https://www.ic3.gov/csa/2026/261113.pdf).
 
-**Needs:** EN5, and a decision on [ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md).
+**Needs:** EN5. The decision is [ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md).
 
 | | Gate | Checks |
 | :-: | :-- | :-- |
@@ -251,8 +251,6 @@ A runway that is longer than the planes need is waste. These are sensible places
 
 | Decision | Before | Who |
 | :-- | :-- | :-- |
-| [ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md): start from a temporary seed | EN2 | Maintainer |
-| [ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md): Envoy on the telemetry road | EN6 | Maintainer |
 | Base distribution and kernel for Kairos | EN1 | Whoever builds the environment |
 | Where OpenBao's automatic key lives | EN3 | Maintainer, for the reference |
 | Longest time from attack to alert | EN6 | Whoever answers the alerts |

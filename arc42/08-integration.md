@@ -30,8 +30,8 @@ A **joint** is a place where one product must understand another. Most products 
 **The chosen products fit together, and no accepted decision has to be reversed.** Four need an addition. We looked at 47 joints in documentation; none has been tried here.
 
 1. **Test ten joints before building on them.** The [runway](07-runway.md) says when each is tested. Four of the ten depend on one question: can every reader check the same signature ([finding 1](#1-one-signature-has-four-readers))?
-2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md), proposed).
-3. **The Telemetry zone cannot get a certificate** under its own rules ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md), proposed).
+2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
+3. **The Telemetry zone cannot fetch a certificate** under its own rules, so it gets one when its machines are created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)).
 4. **Little code of our own is needed:** the intent exporter, and a client for Batfish. A third program is possible, to judge test results.
 
 ## How to read a joint
@@ -112,7 +112,7 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | J27 | Hubble → Collector | Flows | Same machine | [JSON file](https://docs.cilium.io/en/stable/observability/hubble/configuration/export/) | Configure |
 | J28 | Envoy, OPA → Collector | Refusals and decisions | Same machine | JSON file | Configure |
 | J29 | Keycloak, gateway, proxies → Collector | Sign-ins, blocked requests | Same machine | JSON file | Configure |
-| J30 | Collector on a node → Telemetry gateway | All events and metrics | SPIRE certificates | See [findings 3](#3-the-telemetry-zone-cannot-fetch-an-identity) and [4](#4-the-telemetry-gateway-cannot-tell-senders-apart) | **Test first** |
+| J30 | Collector on a node → Telemetry gateway | All events and metrics | On the node a SPIRE certificate, at the gateway one placed at creation | Through an Envoy at each end. See [findings 3](#3-the-telemetry-zone-cannot-fetch-an-identity) and [4](#4-the-telemetry-gateway-cannot-tell-senders-apart) | **Test first** |
 | J31 | Firewalls → Telemetry gateway | Refused connections | Address only | Syslog. The format differs for each platform | Configure |
 | J32 | Telemetry gateway → VictoriaMetrics, VictoriaLogs | Metrics, logs | Write-only account | [Both accept OTLP](https://docs.victoriametrics.com/victorialogs/data-ingestion/opentelemetry/) | Built in |
 | J33 | Grafana → VictoriaMetrics, VictoriaLogs | Queries, alert rules | Read-only account | Plug-ins from the supplier of the stores | Configure |
@@ -244,7 +244,7 @@ We compared the joints with the [flow matrix](07-deployment-view.md#73-who-may-t
 | Deployment → Platform: certificates | J30, for the runners' own events | Added |
 | Telemetry → Platform: certificates | J30 | **Refused.** Finding 3 |
 
-The C4 model does not show J17, J22 or the Collector's certificate yet. It follows when ADR-0024 is decided.
+The C4 model shows J17, J22 and the road of J30 with its two Envoys.
 
 ## What must start first
 
