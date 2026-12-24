@@ -24,6 +24,7 @@ Each group is one layer, and each box is one component with the project that fil
 <!-- c4:Containers -->
 
 ```mermaid
+%%{init: {"theme": "default"}}%%
 graph LR
   linkStyle default fill:#ffffff
 
