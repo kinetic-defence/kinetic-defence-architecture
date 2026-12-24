@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">KINETIC on one page</title>
+  <desc id="d">Intent, on top, sends approved policy to five blocking layers: Edge, Identity, Control, Network and Kernel. A request passes them from left to right and reaches the application. Telemetry, below, receives events from all of them and alerts a person.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="638" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">KINETIC on one page</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">Five layers can refuse a request. One watches them all, and one decides what they enforce.</text>
+  <rect x="28" y="88" width="944" height="92" rx="8" fill="#162436" stroke="#162436" stroke-width="1.5"/>
+  <text x="48" y="118" font-size="18" fill="#FFFFFF" font-weight="700">7. Intent</text>
+  <text x="48" y="143" font-size="15" fill="#FFFFFF">Is the policy right, and still in place?</text>
+  <text x="48" y="165" font-size="13.5" fill="#A5C0FF">Nautobot, Git with Forgejo, Batfish, Ansible, OpenTofu, Flux</text>
+  <path d="M103 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="28" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <rect x="28" y="218" width="150" height="36" rx="8" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="103" y="242" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1. Edge</text>
+  <text x="40" y="276" font-size="14" fill="#162436" font-weight="600">Should this user</text>
+  <text x="40" y="294.9" font-size="14" fill="#162436" font-weight="600">or request get</text>
+  <text x="40" y="313.8" font-size="14" fill="#162436" font-weight="600">in?</text>
+  <text x="40" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
+  <text x="40" y="359" font-size="13" fill="#475569">Exposed service,</text>
+  <text x="40" y="376.55" font-size="13" fill="#475569">weak sign-in</text>
+  <text x="40" y="400" font-size="12.5" fill="#162436">Envoy, Coraza,</text>
+  <text x="40" y="416.875" font-size="12.5" fill="#162436">Keycloak, NetBird</text>
+  <path d="M103 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M265 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="190" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <rect x="190" y="218" width="150" height="36" rx="8" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="265" y="242" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2. Identity</text>
+  <text x="202" y="276" font-size="14" fill="#162436" font-weight="600">Which service is</text>
+  <text x="202" y="294.9" font-size="14" fill="#162436" font-weight="600">this, provably?</text>
+  <text x="202" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
+  <text x="202" y="359" font-size="13" fill="#475569">Stolen password or</text>
+  <text x="202" y="376.55" font-size="13" fill="#475569">key</text>
+  <text x="202" y="400" font-size="12.5" fill="#162436">SPIRE, OpenBao</text>
+  <path d="M265 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M427 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="352" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <rect x="352" y="218" width="150" height="36" rx="8" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="427" y="242" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3. Control</text>
+  <text x="364" y="276" font-size="14" fill="#162436" font-weight="600">May this service</text>
+  <text x="364" y="294.9" font-size="14" fill="#162436" font-weight="600">or user do this?</text>
+  <text x="364" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
+  <text x="364" y="359" font-size="13" fill="#475569">Misuse of a valid</text>
+  <text x="364" y="376.55" font-size="13" fill="#475569">identity</text>
+  <text x="364" y="400" font-size="12.5" fill="#162436">Envoy, OPA</text>
+  <path d="M427 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M589 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="514" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <rect x="514" y="218" width="150" height="36" rx="8" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="589" y="242" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4. Network</text>
+  <text x="526" y="276" font-size="14" fill="#162436" font-weight="600">May these two</text>
+  <text x="526" y="294.9" font-size="14" fill="#162436" font-weight="600">talk at all?</text>
+  <text x="526" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
+  <text x="526" y="359" font-size="13" fill="#475569">Moving to the next</text>
+  <text x="526" y="376.55" font-size="13" fill="#475569">system</text>
+  <text x="526" y="400" font-size="12.5" fill="#162436">Cilium, firewalls</text>
+  <path d="M589 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M751 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="676" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <rect x="676" y="218" width="150" height="36" rx="8" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="751" y="242" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">5. Kernel</text>
+  <text x="688" y="276" font-size="14" fill="#162436" font-weight="600">Should this run,</text>
+  <text x="688" y="294.9" font-size="14" fill="#162436" font-weight="600">and behave like</text>
+  <text x="688" y="313.8" font-size="14" fill="#162436" font-weight="600">this?</text>
+  <text x="688" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
+  <text x="688" y="359" font-size="13" fill="#475569">Harmful program on</text>
+  <text x="688" y="376.55" font-size="13" fill="#475569">the inside</text>
+  <text x="688" y="400" font-size="12.5" fill="#162436">Trivy, cosign,</text>
+  <text x="688" y="416.875" font-size="12.5" fill="#162436">Kyverno, Tetragon,</text>
+  <text x="688" y="433.75" font-size="12.5" fill="#162436">Kairos</text>
+  <path d="M751 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M836 331H862" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="866" y="268" width="106" height="126" rx="8" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+  <text x="919" y="316" font-size="14.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">The</text>
+  <text x="919" y="335.575" font-size="14.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">application</text>
+  <text x="919" y="355.15" font-size="14.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">and its</text>
+  <text x="919" y="374.725" font-size="14.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">data</text>
+  <rect x="28" y="496" width="944" height="92" rx="8" fill="#162436" stroke="#162436" stroke-width="1.5"/>
+  <text x="48" y="526" font-size="18" fill="#FFFFFF" font-weight="700">6. Telemetry</text>
+  <text x="48" y="551" font-size="15" fill="#FFFFFF">What got through, and can we recover?</text>
+  <text x="48" y="573" font-size="13.5" fill="#A5C0FF">Zeek, Hubble, Prometheus, Grafana, Wazuh, Mattermost, restic</text>
+  <text x="780" y="206" font-size="13" fill="#475569">approved policy</text>
+  <text x="780" y="472" font-size="13" fill="#475569">events and logs</text>
+  <text x="28" y="616" font-size="14" fill="#475569">The order shows a typical request. It is not a chain of trust: each layer decides for itself.</text>
+</svg>

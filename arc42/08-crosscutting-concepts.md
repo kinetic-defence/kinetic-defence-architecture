@@ -16,18 +16,38 @@ date: 2026-12-24
 
 Part of the [arc42 documentation](README.md).
 
-These concepts apply to more than one layer.
+**You learn here:** the ideas that belong to no single layer, and where each is explained.
+
+```mermaid
+flowchart TB
+    subgraph S8["Section 8"]
+        A["The ideas,<br/>explained"]
+        B["Threat model"]
+        C["Checks for<br/>our own code"]
+    end
+    A -- "what the words mean" --> L["The seven<br/>layer documents"]
+    B -- "what they must resist" --> L
+    C -- "how we keep our part clean" --> X["The intent exporter,<br/>and xtask"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class A,B,C k
+    class L,X n
+```
 
 | Concept | Where |
 | :-- | :-- |
+| Zero trust, workload identity, mutual TLS, eBPF and the other ideas, from the beginning | [The ideas, explained](08-concepts-explained.md) |
 | Threats, and which layer answers each | [Threat model](08-threat-model.md) |
 | One source of truth for each item | [Ownership table](../layers/intent.md#ownership) |
-| Policy as reviewed code | [ADR-0005](../adr/0005-ci-pipeline-not-awx.md) |
+| Policy as reviewed code | [Explanation](08-concepts-explained.md#policy-as-code-and-gitops), [ADR-0005](../adr/0005-ci-pipeline-not-awx.md), [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) |
+| How each part fails | [Section 6.8](06-runtime-view.md#68-when-a-part-stops), [ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) |
 | Rust for our own code | [ADR-0007](../adr/0007-write-our-own-code-only-in-rust.md) |
 
 ## Checks for Rust code
 
-Every repository with Rust code runs these checks on each pull request. The set is modelled on [Linux Hello's workflows](https://github.com/LinuxHello/linux-hello/tree/main/.github/workflows).
+Our own code can have flaws too, and it connects important systems. Every repository with Rust code therefore runs these checks on each pull request. The set is modelled on [Linux Hello's workflows](https://github.com/LinuxHello/linux-hello/tree/main/.github/workflows).
 
 | Check | What it refuses |
 | :-- | :-- |

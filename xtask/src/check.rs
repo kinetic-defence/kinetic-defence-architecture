@@ -38,6 +38,7 @@ pub fn run(root: &Path) -> Result<String, Error> {
     requirements(&files, &mut problems);
     decisions(&files, &mut problems);
     logos(&files, &mut problems);
+    images(&files, &mut problems);
     languages(&files, &mut problems);
     pins(&files, &mut problems);
     if problems.is_empty() {
@@ -243,12 +244,12 @@ fn decisions(files: &Files, problems: &mut Vec<String>) {
     }
 }
 
-/// Each logo has its source and terms in the list, and is a passive image.
+/// Each logo has its source and terms in the list.
 fn logos(files: &Files, problems: &mut Vec<String>) {
     let empty = String::new();
     let list = files.get(LOGO_LIST).unwrap_or(&empty);
     let mut present = BTreeSet::new();
-    for (name, text) in files {
+    for name in files.keys() {
         let Some(file) = name.strip_prefix("assets/logos/") else {
             continue;
         };
@@ -256,13 +257,6 @@ fn logos(files: &Files, problems: &mut Vec<String>) {
             continue;
         }
         present.insert(file);
-        let lower = text.to_lowercase();
-        if ["<script", "href=\"http", " onload="]
-            .iter()
-            .any(|active| lower.contains(active))
-        {
-            problems.push(format!("{name}: active or external content"));
-        }
     }
     let listed: BTreeSet<&str> = list
         .lines()
@@ -270,6 +264,27 @@ fn logos(files: &Files, problems: &mut Vec<String>) {
         .collect();
     for file in present.symmetric_difference(&listed) {
         problems.push(format!("{LOGO_LIST}: list and files differ: {file}"));
+    }
+}
+
+/// Every image is passive, and every drawing of ours describes itself to screen readers.
+fn images(files: &Files, problems: &mut Vec<String>) {
+    for (name, text) in files {
+        if Path::new(name).extension().is_none_or(|ext| ext != "svg") {
+            continue;
+        }
+        let lower = text.to_lowercase();
+        if ["<script", "href=\"http", " onload="]
+            .iter()
+            .any(|active| lower.contains(active))
+        {
+            problems.push(format!("{name}: active or external content"));
+        }
+        if name.starts_with("assets/diagrams/")
+            && !(text.contains("<title") && text.contains("<desc"))
+        {
+            problems.push(format!("{name}: needs a title and a description"));
+        }
     }
 }
 
@@ -318,7 +333,8 @@ fn pinned(uses: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::{
-        Files, decisions, ids, languages, link_targets, logos, notes, pinned, requirements, resolve,
+        Files, decisions, ids, images, languages, link_targets, logos, notes, pinned, requirements,
+        resolve,
     };
 
     fn files(list: &[(&str, &str)]) -> Files {
@@ -400,12 +416,25 @@ mod tests {
     }
 
     #[test]
-    fn logos_are_listed_and_passive() {
+    fn logos_are_listed() {
         let list = [
-            ("assets/logos/a.svg", "<svg><script/></svg>"),
+            ("assets/logos/a.svg", "<svg/>"),
             (super::LOGO_LIST, "| `b.svg` | x |"),
         ];
-        assert_eq!(problems(logos, &list).len(), 3);
+        assert_eq!(problems(logos, &list).len(), 2);
+    }
+
+    #[test]
+    fn images_are_passive_and_described() {
+        let list = [
+            ("assets/logos/a.svg", "<svg><script/></svg>"),
+            ("assets/diagrams/b.svg", "<svg><title>B</title></svg>"),
+            (
+                "assets/diagrams/c.svg",
+                "<svg><title>C</title><desc>c</desc></svg>",
+            ),
+        ];
+        assert_eq!(problems(images, &list).len(), 2);
     }
 
     #[test]

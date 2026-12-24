@@ -22,17 +22,19 @@ date: 2026-12-24
 
 Tell a person quickly when a layer fails, and make recovery possible.
 
+**New to this?** [The idea explained](../arc42/08-concepts-explained.md#telemetry-and-recovery). **In the design:** [the parts of this layer, drawn](../arc42/05-building-block-view.md#telemetry).
+
 ## Projects
 
 | | Project | Purpose here | Licence | Choice |
 | :-: | :-- | :-- | :-- | :-- |
 |  | [Zeek](https://zeek.org/) | Records network metadata at zone boundaries | BSD-3-Clause | Initial |
 | <a href="https://github.com/cilium/hubble"><img src="../assets/logos/cilium.svg" alt="Hubble logo" height="32"></a> | [Hubble](https://github.com/cilium/hubble) | Records flows between workloads. Part of Cilium, so shown with its logo | Apache-2.0 | Initial |
-| <a href="https://prometheus.io/"><img src="../assets/logos/prometheus.svg" alt="Prometheus logo" height="32"></a> | [Prometheus](https://prometheus.io/) | Collects metrics and raises alerts | Apache-2.0 | Initial |
+| <a href="https://prometheus.io/"><img src="../assets/logos/prometheus.svg" alt="Prometheus logo" height="32"></a> | [Prometheus](https://prometheus.io/) | Collects metrics and raises alerts. In each cluster it runs in agent mode, which sends metrics on instead of storing them | Apache-2.0 | Initial |
 |  | [Grafana](https://grafana.com/oss/grafana/) | Dashboards and alerts for people | AGPL-3.0 | Initial |
 | <a href="https://wazuh.com/"><img src="../assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | [Wazuh](https://wazuh.com/) | Correlates logs and events | GPL-2.0; AGPL-3.0-or-later for the engine | Added |
 |  | [Mattermost](https://mattermost.com/) | Delivers alerts and approvals to people | **Mixed, see limits.** Source AGPL-3.0, enterprise parts not open source | Initial |
-|  | [restic](https://restic.net/) | Backups, with one copy that production credentials cannot delete | BSD-2-Clause | Added |
+|  | [restic](https://restic.net/) | Backups, with one copy that production credentials cannot delete, in a store that only accepts additions | BSD-2-Clause | Added |
 
 The [project list](README.md) explains the columns and why some logos are missing.
 
@@ -52,7 +54,7 @@ None is implemented or tested yet.
 
 | Failure | Effect and response |
 | :-- | :-- |
-| Telemetry is down | The blocking layers continue, but unseen. Alert from outside the platform |
+| Telemetry is down | The blocking layers continue, but unseen. A watcher outside the environment notices that alerts have stopped |
 | A backup fails | Alert the same day |
 
 ## Limits

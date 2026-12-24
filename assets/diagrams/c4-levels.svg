@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The four levels of a C4 model</title>
+  <desc id="d">Four boxes, each a closer look at the one before: context, containers, components and code. This documentation uses the first three.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="328" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">C4: four levels of zoom</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">Like a map: country, city, street, house. Each level opens one box of the level before.</text>
+  <rect x="28" y="94" width="216" height="180" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="46" y="126" font-size="17" fill="#162436" font-weight="700">1. Context</text>
+  <text x="46" y="152" font-size="14.5" fill="#475569">KINETIC as one box,</text>
+  <text x="46" y="171.575" font-size="14.5" fill="#475569">with people and other</text>
+  <text x="46" y="191.15" font-size="14.5" fill="#475569">systems</text>
+  <text x="46" y="254" font-size="14" fill="#0F766E" font-weight="600">Section 3</text>
+  <path d="M246 184H264" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="268" y="94" width="216" height="180" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="286" y="126" font-size="17" fill="#162436" font-weight="700">2. Containers</text>
+  <text x="286" y="152" font-size="14.5" fill="#475569">The programs inside</text>
+  <text x="286" y="171.575" font-size="14.5" fill="#475569">KINETIC, such as Envoy</text>
+  <text x="286" y="254" font-size="14" fill="#0F766E" font-weight="600">Section 5</text>
+  <path d="M486 184H504" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="508" y="94" width="216" height="180" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="526" y="126" font-size="17" fill="#162436" font-weight="700">3. Components</text>
+  <text x="526" y="152" font-size="14.5" fill="#475569">The parts inside one</text>
+  <text x="526" y="171.575" font-size="14.5" fill="#475569">program</text>
+  <text x="526" y="254" font-size="14" fill="#0F766E" font-weight="600">Sections 5.3 and 5.4</text>
+  <path d="M726 184H744" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="748" y="94" width="216" height="180" rx="10" fill="#F6F8FA" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="766" y="126" font-size="17" fill="#162436" font-weight="700">4. Code</text>
+  <text x="766" y="152" font-size="14.5" fill="#475569">Classes and functions</text>
+  <text x="766" y="254" font-size="14" fill="#0F766E" font-weight="600">Not used here</text>
+  <text x="28" y="306" font-size="14.5" fill="#475569">"Container" here means a program that runs on its own. It is not the same as a Docker container.</text>
+</svg>

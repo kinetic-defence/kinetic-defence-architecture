@@ -15,7 +15,9 @@ date: 2026-12-24
 
 Part of the [arc42 documentation](README.md).
 
-Each important decision has an architecture decision record (ADR): a short note with the problem, the options, the choice and its consequences.
+**You learn here:** which decisions exist, which are only proposed, and which depend on each other.
+
+Each important decision has an **architecture decision record** (ADR): a short note with the problem, the options, the choice and its consequences. It lets a newcomer ask "why?" years later and get an answer.
 
 ## 9.1 Records
 
@@ -30,6 +32,46 @@ Each important decision has an architecture decision record (ADR): a short note 
 | [0007](../adr/0007-write-our-own-code-only-in-rust.md) | Write our own code only in Rust | Accepted |
 | [0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md) | Document the architecture with arc42, C4 and adr-tools | Accepted |
 | [0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) | Build virtual machine hosts from immutable Kairos images | Proposed |
+| [0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Send outbound traffic through Envoy as a separate outbound proxy | Proposed |
+| [0011](../adr/0011-deploy-to-clusters-with-flux.md) | Deploy to clusters with Flux | Proposed |
+| [0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Host Git, the pipeline and the registry with Forgejo | Proposed |
+| [0013](../adr/0013-run-envoy-without-a-service-mesh-first.md) | Run Envoy without a service mesh first | Proposed |
+| [0014](../adr/0014-one-spiffe-trust-domain-per-environment.md) | Use one SPIFFE trust domain per environment, with short lifetimes | Proposed |
+| [0015](../adr/0015-five-zones-with-default-deny-between-them.md) | Divide the environment into five zones, with default deny between them | Proposed |
+| [0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) | Decide for each kind of component how it fails | Proposed |
+
+### How they depend on each other
+
+An arrow means "makes sense only with". Green is accepted, and blue is proposed. If a decision is rejected, look at what points to it.
+
+```mermaid
+flowchart BT
+    A3["0003<br/>Cilium L4, Envoy L7"] --> A1["0001<br/>Seven layers"]
+    A2["0002<br/>Nautobot and Git"] --> A1
+    A15["0015<br/>Five zones"] --> A1
+    A16["0016<br/>How parts fail"] --> A1
+    A7["0007<br/>Rust"] --> A6["0006<br/>Reuse first"]
+    A4["0004<br/>OpenTofu"] --> A6
+    A10["0010<br/>Outbound proxy"] --> A3
+    A10 --> A15
+    A10 --> A14
+    A13["0013<br/>No mesh first"] --> A3
+    A13 --> A14["0014<br/>Trust domains"]
+    A5["0005<br/>Pipeline, not AWX"] --> A2
+    A12["0012<br/>Forgejo"] --> A5
+    A11["0011<br/>Flux"] --> A12
+    A9["0009<br/>Kairos hosts"] --> A11
+    A14 --> A11
+    A8["0008<br/>arc42, C4, ADRs"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
+    class A6,A7,A8 h
+    class A1,A2,A3,A4,A5,A9,A10,A11,A12,A13,A14,A15,A16 k
+```
+
+A sensible order to decide in: 0001 to 0005 first, then 0015 and 0012, then 0011 and 0014, and the rest after them.
 
 ## 9.2 What a status means
 

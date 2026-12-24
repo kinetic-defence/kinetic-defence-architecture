@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The five zones and the main flows between them</title>
+  <desc id="d">The internet reaches only the Edge zone. Edge passes requests to the Application zone. The Application, Edge and Deployment zones fetch what they need from the Platform zone. Only the Deployment zone changes devices and clouds. All zones send logs to the Telemetry zone.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="1" y="1" width="998" height="718" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="28" y="40" font-size="22" fill="#162436" font-weight="700">Five zones, and the main flows between them</text>
+  <text x="28" y="64" font-size="14.5" fill="#475569">An arrow shows who starts the connection. What is not listed is refused.</text>
+  <rect x="28" y="150" width="130" height="120" rx="10" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+  <text x="93" y="195" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">Outside</text>
+  <text x="93" y="216" font-size="13" fill="#FFFFFF" text-anchor="middle">Users,</text>
+  <text x="93" y="233.55" font-size="13" fill="#FFFFFF" text-anchor="middle">administrators,</text>
+  <text x="93" y="251.1" font-size="13" fill="#FFFFFF" text-anchor="middle">attackers</text>
+  <rect x="842" y="370" width="130" height="130" rx="10" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+  <text x="907" y="412" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">Devices and</text>
+  <text x="907" y="433.6" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">clouds</text>
+  <text x="907" y="456" font-size="13" fill="#FFFFFF" text-anchor="middle">Firewalls,</text>
+  <text x="907" y="473.55" font-size="13" fill="#FFFFFF" text-anchor="middle">networks</text>
+  <rect x="260" y="110" width="230" height="190" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="276" y="138" font-size="17" fill="#162436" font-weight="700">Edge</text>
+  <text x="276" y="158" font-size="13" fill="#0F766E" font-weight="600">The only reachable zone</text>
+  <text x="276" y="182" font-size="13.5" fill="#475569">Edge gateway</text>
+  <text x="276" y="202" font-size="13.5" fill="#475569">Private access</text>
+  <text x="276" y="222" font-size="13.5" fill="#475569">Outbound proxy</text>
+  <rect x="620" y="110" width="230" height="190" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="636" y="138" font-size="17" fill="#162436" font-weight="700">Application</text>
+  <text x="636" y="158" font-size="13" fill="#0F766E" font-weight="600">Most software</text>
+  <text x="636" y="182" font-size="13.5" fill="#475569">Applications</text>
+  <text x="636" y="202" font-size="13.5" fill="#475569">A proxy beside each</text>
+  <text x="636" y="222" font-size="13.5" fill="#475569">SPIRE, Flux, Kyverno, Cilium</text>
+  <text x="636" y="242" font-size="13.5" fill="#475569">and Tetragon in the cluster</text>
+  <rect x="260" y="370" width="230" height="190" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="276" y="398" font-size="17" fill="#162436" font-weight="700">Platform</text>
+  <text x="276" y="418" font-size="13" fill="#0F766E" font-weight="600">Controls the others</text>
+  <text x="276" y="442" font-size="13.5" fill="#475569">Keycloak, SPIRE root, OpenBao</text>
+  <text x="276" y="462" font-size="13.5" fill="#475569">Nautobot, Forgejo, registry</text>
+  <text x="276" y="482" font-size="13.5" fill="#475569">Network access control</text>
+  <text x="276" y="502" font-size="13.5" fill="#475569">Intent exporter</text>
+  <rect x="570" y="370" width="200" height="190" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="586" y="398" font-size="17" fill="#162436" font-weight="700">Deployment</text>
+  <text x="586" y="418" font-size="13" fill="#0F766E" font-weight="600">May change devices</text>
+  <text x="586" y="442" font-size="13.5" fill="#475569">Test runners</text>
+  <text x="586" y="462" font-size="13.5" fill="#475569">Deploy runners</text>
+  <text x="586" y="482" font-size="13.5" fill="#475569">(on separate hosts)</text>
+  <rect x="28" y="620" width="944" height="72" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="44" y="648" font-size="17" fill="#162436" font-weight="700">Telemetry</text>
+  <text x="44" y="668" font-size="13" fill="#0F766E" font-weight="600">Receives from every zone</text>
+  <text x="330" y="662" font-size="14" fill="#475569">Zeek, Wazuh, Prometheus, Grafana, Mattermost, backups</text>
+  <path d="M158 195H256" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="207" y="186" font-size="12.5" fill="#475569" text-anchor="middle">HTTPS</text>
+  <path d="M158 235H256" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="207" y="254" font-size="12.5" fill="#475569" text-anchor="middle">WireGuard</text>
+  <path d="M490 170H616" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="553" y="160" font-size="12.5" fill="#475569" text-anchor="middle">accepted</text>
+  <text x="553" y="190" font-size="12.5" fill="#475569" text-anchor="middle">requests</text>
+  <path d="M620 240H494" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="556" y="232" font-size="12.5" fill="#475569" text-anchor="middle">outbound</text>
+  <text x="556" y="260" font-size="12.5" fill="#475569" text-anchor="middle">calls</text>
+  <path d="M320 300V366" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="312" y="326" font-size="12.5" fill="#475569" text-anchor="end">sign-in, administrators,</text>
+  <text x="312" y="343" font-size="12.5" fill="#475569" text-anchor="end">signed policy</text>
+  <path d="M660 300V336H440V366" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="552" y="328" font-size="12.5" fill="#475569" text-anchor="middle">pulls signed policy and images</text>
+  <path d="M570 450H494" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="532" y="440" font-size="12.5" fill="#475569" text-anchor="middle">jobs</text>
+  <text x="532" y="472" font-size="12.5" fill="#475569" text-anchor="middle">keys</text>
+  <path d="M770 440H838" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="804" y="430" font-size="12.5" fill="#475569" text-anchor="middle">configures</text>
+  <path d="M375 560V616" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M670 560V616" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="384" y="594" font-size="12.5" fill="#475569">logs, copies</text>
+  <text x="679" y="594" font-size="12.5" fill="#475569">logs</text>
+  <path d="M260 285H170V616" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="162" y="594" font-size="12.5" fill="#475569" text-anchor="end">logs</text>
+  <path d="M850 250H986V654H976" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="978" y="594" font-size="12.5" fill="#475569" text-anchor="end">logs, metrics</text>
+</svg>
