@@ -69,6 +69,7 @@ None is implemented or tested yet.
 
 ## Limits
 
+- Kyverno checks signatures with `ImageValidatingPolicy`. The older `ClusterPolicy` [no longer runs since version 1.20](https://kyverno.io/blog/2026/11/12/announcing-kyverno-release-1.20/).
 - `Sigkill` ends the process, but the call that triggered it may have completed.
 - LSM hooks need `bpf` in `/sys/kernel/security/lsm`.
 - A signature proves who built an image, not that it is harmless.

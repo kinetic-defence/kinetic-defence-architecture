@@ -58,6 +58,8 @@ flowchart LR
 | Verifiability | The connection to the Telemetry zone breaks for an hour. Events from that hour are found afterwards | TEL-07 |
 | Continuity | Nautobot, Forgejo and Flux are stopped. Existing policy stays in force | INT-09 |
 | Continuity | The SPIRE server of a cluster is stopped for one hour. No call fails | **Gap:** measure with IDN-02 |
+| Continuity | The platform is lost. It is rebuilt from the seed and the backups | INT-13 |
+| Verifiability | A stolen service identity is misused in a test. A person knows within the set time | TEL-09 |
 | Continuity | OPA is stopped. Requests that need it are refused, not allowed | CTL-04 |
 | Operability | A device is changed by hand. The drift is reported within a day | INT-05 |
 
@@ -72,8 +74,8 @@ The continuity scenario for OPA looks odd: refusing *stops* work. It is there be
 | [Control](../layers/control.md) | 5 | CTL-01 to CTL-04 | CTL-05 | |
 | [Network](../layers/network.md) | 7 | NET-01, 03, 04, 06, 07 | NET-02, 05 | |
 | [Kernel](../layers/kernel.md) | 9 | KRN-01 to KRN-04, 06, 07, 09 | | KRN-05, 08 |
-| [Telemetry](../layers/telemetry.md) | 8 | | TEL-01 to TEL-03, 06, 08 | TEL-04, 05, 07 |
-| [Intent](../layers/intent.md) | 12 | INT-03, 04, 06, 07, 08, 11, 12 | INT-01, 02, 05, 10 | INT-09 |
+| [Telemetry](../layers/telemetry.md) | 9 | | TEL-01 to TEL-03, 06, 08, 09 | TEL-04, 05, 07 |
+| [Intent](../layers/intent.md) | 13 | INT-03, 04, 06, 07, 08, 11, 12 | INT-01, 02, 05, 10 | INT-09, 13 |
 
 The empty cells are worth a discussion. Edge and Control have no requirement for staying available.
 

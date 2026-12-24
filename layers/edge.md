@@ -56,6 +56,7 @@ None is implemented or tested yet.
 
 ## Limits
 
+- Coraza's plug-in for Envoy has had no release that we found since July 2025, and its notes advise extensive testing ([finding 7](../arc42/08-integration.md#7-the-web-firewall-needs-a-trial)).
 - A WAF reduces known attack patterns. It does not fix a vulnerable application.
 - The outbound proxy knows names, not intentions. Data can still leave through a destination that is allowed.
 - A proxy that resolves names must refuse private and metadata addresses after resolving. This is configuration that we must test.

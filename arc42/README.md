@@ -27,7 +27,7 @@ flowchart LR
     Q{"What do you<br/>want?"}
     Q -- "Understand<br/>the subject" --> A1["1. Goals"] --> A2["8. Ideas,<br/>explained"] --> A3["6. Runtime:<br/>follow a request"]
     Q -- "Judge<br/>the design" --> B1["4. Strategy"] --> B2["9. Decisions"] --> B3["11. Risks"]
-    Q -- "Build<br/>something" --> C1["5. Parts"] --> C2["7. Zones and<br/>build order"] --> C3["Layer<br/>documents"]
+    Q -- "Build<br/>something" --> C1["5. Parts"] --> C2["7. Zones and<br/>runway"] --> C3["Layer<br/>documents"]
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
@@ -46,8 +46,8 @@ flowchart LR
 | [4. Solution strategy](04-solution-strategy.md) | The seven layers, nine principles, and the choices behind them |
 | [5. Building block view](05-building-block-view.md) | The parts of each layer, drawn |
 | [6. Runtime view](06-runtime-view.md) | Requests, identities, changes and alerts, step by step, and what happens when a part stops |
-| [7. Deployment view](07-deployment-view.md) | Five zones, who may talk to whom, and the build order |
-| [8. Crosscutting concepts](08-crosscutting-concepts.md) | [The ideas, explained](08-concepts-explained.md), the [threat model](08-threat-model.md), and checks for our code |
+| [7. Deployment view](07-deployment-view.md) | Five zones, who may talk to whom, the build order, and the [architectural runway](07-runway.md) under it |
+| [8. Crosscutting concepts](08-crosscutting-concepts.md) | [The ideas, explained](08-concepts-explained.md), the [threat model](08-threat-model.md), [how the parts connect](08-integration.md), and checks for our code |
 | [9. Architecture decisions](09-architecture-decisions.md) | Every decision, its status, and how they depend on each other |
 | [10. Quality requirements](10-quality-requirements.md) | How each goal is checked. **Gap:** performance |
 | [11. Risks and technical debt](11-risks-and-technical-debt.md) | What can go wrong with the design itself |

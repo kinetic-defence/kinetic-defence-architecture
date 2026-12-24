@@ -23,16 +23,18 @@ flowchart TB
     subgraph S8["Section 8"]
         A["The ideas,<br/>explained"]
         B["Threat model"]
+        D["How the<br/>parts connect"]
         C["Checks for<br/>our own code"]
     end
     A -- "what the words mean" --> L["The seven<br/>layer documents"]
     B -- "what they must resist" --> L
+    D -- "what joins them" --> L
     C -- "how we keep our part clean" --> X["The intent exporter,<br/>and xtask"]
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A,B,C k
+    class A,B,C,D k
     class L,X n
 ```
 
@@ -40,6 +42,7 @@ flowchart TB
 | :-- | :-- |
 | Zero trust, workload identity, mutual TLS, eBPF and the other ideas, from the beginning | [The ideas, explained](08-concepts-explained.md) |
 | Threats, and which layer answers each | [Threat model](08-threat-model.md) |
+| Which product talks to which, and how sure we are | [How the parts connect](08-integration.md) |
 | One source of truth for each item | [Ownership table](../layers/intent.md#ownership) |
 | Policy as reviewed code | [Explanation](08-concepts-explained.md#policy-as-code-and-gitops), [ADR-0005](../adr/0005-ci-pipeline-not-awx.md), [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) |
 | How each part fails | [Section 6.8](06-runtime-view.md#68-when-a-part-stops), [ADR-0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) |

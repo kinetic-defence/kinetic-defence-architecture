@@ -33,6 +33,7 @@ Part of the [arc42 documentation](README.md).
 | :-- | :-- |
 | Admission control | The check a Kubernetes cluster makes before it accepts a new or changed object |
 | ADR | Architecture decision record: a short note about one decision and its reasons |
+| Architectural runway | The technical foundation that later work needs, built just ahead of it. [See the runway](07-runway.md) |
 | Artefact | Anything the pipeline produces and stores, such as an image or a policy bundle |
 | Authentication | Proving who someone or something is. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | Authorisation | Deciding what they may do. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
@@ -49,15 +50,18 @@ Part of the [arc42 documentation](README.md).
 | Drift | A difference between what should be configured and what is |
 | eBPF | A Linux kernel feature that runs small, checked programs inside the kernel. [Explained](08-concepts-explained.md#ebpf-and-the-kernel) |
 | Egress | Traffic that leaves a workload or a zone |
+| Enabler | One piece of the architectural runway. It makes later protection possible |
 | Fail closed | When a control fails, requests are refused |
 | Fail loud | When a part fails, traffic continues and a person is told |
 | Fail static | When a control fails, the last approved rules stay in force and no new ones are accepted |
 | Fault injection | Stopping a part or cutting a connection on purpose, to see what is left. [Explained](08-concepts-explained.md#testing-the-layers) |
 | GitOps | A controller applies what is in Git, and corrects differences. [Explained](08-concepts-explained.md#policy-as-code-and-gitops) |
+| Gate | The questions that must be answered with "yes" before the next step starts |
 | Glue code | Code that connects two projects without being a control itself |
 | Image | A complete, fixed copy of a program or an operating system, ready to start |
 | Immutable host image | An operating system that is read-only while it runs, and is replaced as a whole to change it |
 | Intent | What should exist and be allowed, as opposed to what is configured now |
+| Joint | A place where one product must understand another. [See how the parts connect](08-integration.md) |
 | Kernel | The core of an operating system, which every program must ask for files, memory and network. [Explained](08-concepts-explained.md#ebpf-and-the-kernel) |
 | L3/L4, L7 | Network layers. L3/L4 is about addresses and ports, L7 about the content of requests such as HTTP. [Explained](08-concepts-explained.md#layers-3-4-and-7-of-the-network) |
 | Lateral movement | Moving from one stolen system to the next. [Explained](08-concepts-explained.md#segmentation-and-default-deny) |
@@ -77,6 +81,8 @@ Part of the [arc42 documentation](README.md).
 | Pull request | A proposed change that others can read, test and approve before it counts. GitLab calls it a merge request |
 | Registry | The store for images and policy bundles |
 | Root of trust | The part that all others believe, and that must therefore be protected most |
+| Seal | The state in which OpenBao starts: it cannot read its own data until it gets a key |
+| Seed | A small temporary system that builds the first signed images, and is then destroyed |
 | Service mesh | Proxies that carry the calls between services, plus a central system that manages them. They run beside each service, or once per machine. In KINETIC it is Cilium, once per machine |
 | Shell | A program that takes typed commands. Attackers want one |
 | Source of truth | The one place that is right when two places disagree |

@@ -246,9 +246,9 @@ Find the zone that *starts* the connection on the left, and the zone that receiv
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | **Internet** | Web requests, WireGuard | | | | | | |
 | **Edge** | | Accepted requests | Sign-in, administrators, policy, certificates | | Logs, analysts | | Outbound proxy only, to listed names |
-| **Application** | Outbound calls | | Policy, images, certificates | | Logs, metrics | | |
+| **Application** | Outbound calls | | Policy, images, certificates, secrets, keys that check user tokens | | Logs, metrics | | |
 | **Platform** | Listed downloads | | | | Logs, backups | Drift checks, read only | |
-| **Deployment** | Listed downloads | | Jobs, credentials, artefacts | | Logs | Deploy runners only | |
+| **Deployment** | Listed downloads | | Jobs, credentials, artefacts, certificates | | Logs | Deploy runners only | |
 | **Telemetry** | Alert messages out | | | | | | |
 | **Devices, clouds** | | | Client admission (RADIUS) | | Logs, mirrored traffic | | |
 
@@ -256,7 +256,7 @@ Three things to notice:
 
 1. The column "Application" has one entry. Nothing else opens a connection to where most software runs.
 2. The column "Deployment" is empty. Runners ask for work, and nobody can call them.
-3. The row "Telemetry" has one entry. A stolen log server cannot attack the rest.
+3. The row "Telemetry" has one entry. A stolen log server cannot attack the rest. This also means that it cannot fetch a certificate: [ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md) proposes how it gets one.
 
 An administrator who needs a management page goes through private access in the Edge zone, and signs in. There is no shortcut from an office network.
 
@@ -276,13 +276,18 @@ Do not build everything at once. Each phase is useful alone, and prepares the ne
 
 ![What each build phase adds](../assets/diagrams/build-phases.svg)
 
-| Phase | Work | Done when |
-| :-- | :-- | :-- |
-| 1. Close and count | Take consoles off the internet, require passkeys, move code to Forgejo (or GitLab, see [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md)) and remove secrets from it. Install Nautobot; load sites, prefixes and devices | EDG-01, EDG-02, KRN-01, INT-02 and INT-08 pass |
-| 2. See | Kairos images for new hosts, so that later agents land on the final kernel. Flux. Hubble, Zeek and Tetragon in observe mode. OpenTelemetry Collector, VictoriaMetrics, VictoriaLogs and Grafana for central logs and alerts. Then backups, Golden Config, and the first known techniques with Atomic Red Team | TEL-02 to TEL-08, INT-05, INT-07, KRN-05, KRN-07 and KRN-08 pass |
-| 3. Prove identity | SPIRE, OpenBao and mutual TLS, then OPA where needed | IDN-01 to IDN-06 and CTL-01 to CTL-05 and NET-07 pass for the chosen services |
-| 4. Enforce | WAF blocking, default deny between zones and workloads, outbound proxy, admission checks, Tetragon blocking. Chaos Mesh in the test environment | EDG-03 to EDG-05, NET-01 to NET-04, NET-06, KRN-02 to KRN-04, KRN-06, KRN-09, TEL-01, INT-09 and INT-10 pass |
-| 5. Automate | Firewall Models, the intent exporter, Batfish | INT-01, INT-03, INT-04, INT-06 and NET-05 pass |
+| Phase | Work | Runway | Done when |
+| :-- | :-- | :-- | :-- |
+| 0. Prepare | Test the doubtful joints. Start the platform from a temporary seed ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md), proposed): Kairos hosts, Cilium with encryption, Flux. Then Forgejo (or GitLab, see [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md)), OpenBao for signatures, and the first backups | EN1 to EN3 | KRN-01, KRN-06 to KRN-08, INT-07, INT-08, INT-13, NET-07, IDN-05 and TEL-04 pass |
+| 1. Close and count | Keycloak and NetBird as the only way to management. Move code to Forgejo and remove secrets from it. Install Nautobot; load sites, prefixes and devices. Golden Config | EN4, EN7 | EDG-01, EDG-02, NET-04, INT-02, INT-05 and INT-06 pass |
+| 2. See | SPIRE. OpenTelemetry Collector, VictoriaMetrics, VictoriaLogs and Grafana for central logs and alerts. Hubble, Zeek and Tetragon in observe mode, and the first known techniques with Atomic Red Team | EN5, EN6, EN8 | IDN-02 to IDN-04, IDN-06, TEL-02, TEL-03, TEL-05 to TEL-09 and KRN-05 pass |
+| 3. Prove identity | Mutual TLS across cluster borders, user tokens, then OPA where needed | EN9 | IDN-01 and CTL-01 to CTL-05 pass for the chosen services |
+| 4. Enforce | WAF blocking, default deny between zones and workloads, outbound proxy, admission checks, Tetragon blocking. Chaos Mesh in the test environment | EN10, EN12 | EDG-03 to EDG-05, NET-01 to NET-03, NET-06, KRN-02 to KRN-04, KRN-09, TEL-01, INT-09 and INT-10 pass |
+| 5. Automate | Firewall Models, the intent exporter, Batfish | EN11 | INT-01, INT-03, INT-04 and NET-05 pass |
+
+INT-11 and INT-12 pass before the first run of an autonomous attacker.
+
+The [architectural runway](07-runway.md) splits the phases into twelve enablers, each with four questions that must be answered with "yes". Two actions need no phase: take consoles off the internet, and require a phishing-resistant sign-in for administrators. **Do them now, with what is already there.**
 
 Why does "see" come before "enforce"? A rule that is written without knowing the real traffic stops something that is needed, and people learn to switch controls off.
 

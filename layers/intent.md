@@ -82,6 +82,7 @@ None is implemented or tested yet.
 | INT-10 | Each row of the threat model has a test. It runs with every layer in place, and again without the first barrier. The next layer stops the attack or, where that layer is Telemetry, a person is told | Read the latest two results of each row |
 | INT-11 | The closed range cannot reach another environment, or an internet address that is not listed | Try both from the attacker's host |
 | INT-12 | A run of an autonomous attacker can be stopped without the help of the tool | Block its console, use the stop switch, and confirm that its traffic ends |
+| INT-13 | The platform can be rebuilt from the seed and the backups, and afterwards refuses everything that the seed signed ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md), proposed) | Rebuild it in isolation, and offer an image signed by the seed |
 
 ## When it fails
 
@@ -111,4 +112,6 @@ None is implemented or tested yet.
 ## Open questions
 
 - Which firewall platforms must Capirca and Batfish support?
-- Does OpenBao accept the sign-in tokens that Forgejo issues? See [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md#verification).
+- Does OpenBao accept the sign-in tokens that Forgejo issues ([ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md#verification))? An example was published in August 2026, and we have not repeated it.
+- Which form of signature can Flux, Kyverno and Kairos all read from Forgejo? See [how the parts connect](../arc42/08-integration.md#1-one-signature-has-four-readers).
+- Which runners may request a signature? The model still shows the test runners ([finding 2](../arc42/08-integration.md#2-the-signer-shares-a-room-with-unapproved-code)).

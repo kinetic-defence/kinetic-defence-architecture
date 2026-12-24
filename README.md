@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on all 22 ADRs: 20 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
+**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on 22 of the 24 ADRs: 20 are accepted, 0003 is superseded and 0013 is rejected. 0023 and 0024 are proposed. Nothing is built or tested.
 
 ## Principles
 
@@ -17,6 +17,8 @@ This repository holds the architecture: principles, requirements, decisions, C4 
 - **Independent layers.** One failed layer or stolen credential must not open a second layer.
 
 [Section 4](arc42/04-solution-strategy.md) has all nine.
+
+**Want to build it?** [How the parts connect](arc42/08-integration.md) says which joints are proven, and the [architectural runway](arc42/07-runway.md) says what to build first.
 
 ## The layers and their projects
 
