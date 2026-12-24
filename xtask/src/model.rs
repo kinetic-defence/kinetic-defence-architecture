@@ -76,23 +76,29 @@ pub fn run(root: &Path, check: bool) -> Result<String, Error> {
 }
 
 /// Finds a container engine.
-fn engine() -> Result<&'static str, Error> {
+pub fn engine() -> Result<&'static str, Error> {
     ["podman", "docker"]
         .into_iter()
         .find(|engine| run_command(Command::new(engine).arg("--version")).is_ok())
         .ok_or_else(|| "model: needs Docker or Podman".to_owned())
 }
 
-/// Runs Structurizr without network access and with the repository read-only.
-fn structurizr(engine: &str, root: &Path, out: &Path, args: &[&str]) -> Result<String, Error> {
+/// Starts a command that runs a container as the caller, without network access.
+pub fn container(engine: &str) -> Result<Command, Error> {
     let id = |flag| run_command(Command::new("id").arg(flag)).map(|id| id.trim().to_owned());
     let mut command = Command::new(engine);
     command.args(["run", "--rm", "--network", "none"]);
     if engine == "podman" {
         command.arg("--userns=keep-id");
     }
+    command.args(["--user", &format!("{}:{}", id("-u")?, id("-g")?)]);
+    Ok(command)
+}
+
+/// Runs Structurizr with the repository read-only.
+fn structurizr(engine: &str, root: &Path, out: &Path, args: &[&str]) -> Result<String, Error> {
+    let mut command = container(engine)?;
     command
-        .args(["--user", &format!("{}:{}", id("-u")?, id("-g")?)])
         .args(["-v", &format!("{}:/w:ro,z", root.display())])
         .args(["-v", &format!("{}:/out:z", out.display())])
         .args(["-w", "/w", IMAGE])

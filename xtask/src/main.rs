@@ -6,6 +6,7 @@ mod check;
 mod dco;
 mod markdown;
 mod model;
+mod site;
 
 use std::path::PathBuf;
 use std::process::{Command, ExitCode};
@@ -19,9 +20,10 @@ Usage: cargo xtask <command>
   check              Check notes, links, requirements, ADRs, logos and workflows
   model              Validate workspace.dsl and update the diagrams in arc42/
   model --check      The same, but fail when a diagram is out of date
+  site               Build the website in target/site, and check its links
   dco <base> <head>  Check that every commit in the range is signed off
 
-`model` needs Docker or Podman.";
+`model` and `site` need Docker or Podman. `site` also needs curl, tar and sha512sum.";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -30,6 +32,7 @@ fn main() -> ExitCode {
         ["check"] => root().and_then(|root| check::run(&root)),
         ["model"] => root().and_then(|root| model::run(&root, false)),
         ["model", "--check"] => root().and_then(|root| model::run(&root, true)),
+        ["site"] => root().and_then(|root| site::run(&root)),
         ["dco", base, head] => dco::run(base, head),
         _ => Err(USAGE.to_owned()),
     };
