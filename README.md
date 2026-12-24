@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 24 December 2026. ADRs 0001 to 0012 and 0014 to 0016 are accepted, 0013 is rejected, and 0017 is proposed. Nothing is built or tested.
+**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on all 17 ADRs: 15 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built or tested.
 
 ## Principles
 
@@ -30,7 +30,7 @@ This is the initial selection. All are confirmed by the maintainer. No project h
 | **E** | [Edge](layers/edge.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.keycloak.org/"><img src="assets/logos/keycloak.svg" alt="Keycloak logo" height="32"></a> | Envoy, Coraza, Keycloak, NetBird, FreeRADIUS |
 | **T** | [Telemetry](layers/telemetry.md) | <a href="https://prometheus.io/"><img src="assets/logos/prometheus.svg" alt="Prometheus logo" height="32"></a> <a href="https://wazuh.com/"><img src="assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | Zeek, Hubble, Prometheus, Grafana, Wazuh, Mattermost, restic |
 | **I** | [Intent](layers/intent.md) | <a href="https://git-scm.com/"><img src="assets/logos/git.svg" alt="Git logo" height="32"></a> <a href="https://forgejo.org/"><img src="assets/logos/forgejo.svg" alt="Forgejo logo" height="32"></a> <a href="https://fluxcd.io/"><img src="assets/logos/flux.svg" alt="Flux logo" height="32"></a> <a href="https://opentofu.org/"><img src="assets/logos/opentofu.svg" alt="OpenTofu logo" height="32"></a> | Nautobot, Git, Forgejo, Flux, Batfish, Ansible, OpenTofu |
-| **C** | [Control](layers/control.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.openpolicyagent.org/"><img src="assets/logos/open-policy-agent.svg" alt="Open Policy Agent (OPA) logo" height="32"></a> | Envoy, Open Policy Agent (OPA) |
+| **C** | [Control](layers/control.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.openpolicyagent.org/"><img src="assets/logos/open-policy-agent.svg" alt="Open Policy Agent (OPA) logo" height="32"></a> | Envoy, Cilium, Open Policy Agent (OPA) |
 
 [Layers and projects](layers/README.md) gives the purpose and licence of each. A logo is shown only where its owner's published terms allow it, so a missing logo says nothing about the project.
 
@@ -44,7 +44,8 @@ This is the initial selection. All are confirmed by the maintainer. No project h
 | [`workspace.dsl`](workspace.dsl) | The C4 model in Structurizr DSL, the source of every system diagram |
 | [`assets/diagrams/`](assets/diagrams/) | Pictures that explain an idea, drawn by hand |
 | [`assets/logos/`](assets/logos/README.md) | Project logos, with source and terms |
-| [`xtask/`](xtask/) | The checks for this repository, in Rust |
+| [`site/`](site/) | Style, logo and fonts of the website |
+| [`xtask/`](xtask/) | The checks and the website build for this repository, in Rust |
 
 ## Checks
 
@@ -58,10 +59,20 @@ cargo xtask model
 
 The first checks notes, links, requirement IDs, ADRs, images, logos and workflows. The second validates the model and updates the diagrams in `arc42/`. It needs Docker or Podman.
 
+## Website
+
+<https://kinetic-defence.github.io/kinetic-defence-architecture/> shows the notes, decisions and model of `main`. [structurizr-site-generatr](https://github.com/avisi-cloud/structurizr-site-generatr) (Apache-2.0) makes the pages, as it does for [Linux Hello](https://linuxhello.github.io/linux-hello-architecture/main/). Nothing is written for the website alone.
+
+```bash
+cargo xtask site
+```
+
+This builds the website in `target/site` and checks its links. It needs Docker or Podman. To read the result, serve `target/site` with any web server and open `/kinetic-defence-architecture/`. The website hosts its own fonts and scripts, so a visitor makes no third-party requests.
+
 ## Contributing
 
 Read the [contribution guide](https://github.com/kinetic-defence/.github/blob/main/CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Report a security problem as the [security policy](https://github.com/kinetic-defence/.github/blob/main/SECURITY.md) describes.
 
 ## Licence
 
-[MIT](LICENSE), for documents and code. The project logos are not covered: they belong to their owners, under [these terms](assets/logos/README.md). KINETIC Defence is not affiliated with or endorsed by any of the projects.
+[MIT](LICENSE), for documents and code. The project logos are not covered: they belong to their owners, under [these terms](assets/logos/README.md). The fonts in `site/fonts/` are under the SIL Open Font License 1.1. KINETIC Defence is not affiliated with or endorsed by any of the projects.

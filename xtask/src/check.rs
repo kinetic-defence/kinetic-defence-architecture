@@ -142,7 +142,7 @@ fn link_targets(files: &Files, problems: &mut Vec<String>) {
 }
 
 /// Resolves a relative path against the file that holds the link.
-fn resolve(from: &str, path: &str) -> Option<String> {
+pub fn resolve(from: &str, path: &str) -> Option<String> {
     if path.is_empty() {
         return Some(from.to_owned());
     }

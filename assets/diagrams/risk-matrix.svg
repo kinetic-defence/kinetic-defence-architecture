@@ -16,7 +16,7 @@
   <rect x="170" y="196" width="260" height="96" rx="8" fill="#DBE6FB" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="300" y="252" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R15</text>
   <rect x="438" y="196" width="260" height="96" rx="8" fill="#9DBAF5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="568" y="252" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R3, R4, R10, R13, R16</text>
+  <text x="568" y="252" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R3, R4, R10, R13, R16, R17</text>
   <rect x="706" y="196" width="260" height="96" rx="8" fill="#1D4ED8" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="836" y="252" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">R1, R7</text>
   <text x="150" y="358" font-size="15" fill="#162436" font-weight="600" text-anchor="end">Medium</text>

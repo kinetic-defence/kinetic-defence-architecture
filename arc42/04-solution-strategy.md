@@ -69,13 +69,13 @@ Independence is our first goal, so we looked for what the layers share. This mat
 
 | Shared by several layers | Layers | What could fail together | What limits it |
 | :-- | :-- | :-- | :-- |
-| Envoy | Edge, Control | One flaw opens the entrance, the services and the way out | Cilium and the firewalls are other products behind it |
-| Cilium | Network, Telemetry (Hubble) | Blind and open at the same time | Firewalls, and Zeek at the zone borders |
+| Envoy | Edge, Control | One flaw opens the entrance, the services and the way out | Inside a cluster, Cilium checks calls instead. The firewalls are another product behind both |
+| Cilium | Network, Control, Telemetry (Hubble) | Inside a cluster, connections and requests are open, and nobody sees it. We accepted this in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Envoy at the cluster borders, firewalls, Kyverno, and Zeek at the zone borders |
 | The Linux kernel | Network, Kernel | An attacker with kernel rights stops both | Signed host images, firewalls outside the host |
 | The pipeline and Forgejo | All | A harmful change reaches every layer | Second approval, signatures, separate runners |
 | SPIRE | Edge, Identity, Control | No certificates, so no calls | One server in each cluster, and a repair within hours |
 
-[Risks R2, R5 and R13](11-risks-and-technical-debt.md) follow from this table.
+[Risks R2, R5, R13 and R17](11-risks-and-technical-debt.md) follow from this table.
 
 ## 4.3 Principles
 

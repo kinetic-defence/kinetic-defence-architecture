@@ -26,7 +26,7 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 | **E** [Edge](edge.md) (layer 1) | [Envoy](https://www.envoyproxy.io/), [Coraza](https://coraza.io/), [Keycloak](https://www.keycloak.org/), [NetBird](https://netbird.io/), [FreeRADIUS](https://www.freeradius.org/) |
 | **T** [Telemetry](telemetry.md) (layer 6) | [Zeek](https://zeek.org/), [Hubble](https://github.com/cilium/hubble), [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/oss/grafana/), [Wazuh](https://wazuh.com/), [Mattermost](https://mattermost.com/), [restic](https://restic.net/) |
 | **I** [Intent](intent.md) (layer 7) | [Nautobot](https://docs.nautobot.com/), [Git](https://git-scm.com/), [Forgejo](https://forgejo.org/), [Flux](https://fluxcd.io/), [Batfish](https://batfish.org/), [Ansible](https://docs.ansible.com/), [OpenTofu](https://opentofu.org/) |
-| **C** [Control](control.md) (layer 3) | [Envoy](https://www.envoyproxy.io/), [Open Policy Agent (OPA)](https://www.openpolicyagent.org/) |
+| **C** [Control](control.md) (layer 3) | [Envoy](https://www.envoyproxy.io/), [Cilium](https://cilium.io/), [Open Policy Agent (OPA)](https://www.openpolicyagent.org/) |
 
 ## How to read the project tables
 
@@ -36,11 +36,12 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## Roles filled on 24 December 2026
 
-These roles had no project. The maintainer has accepted the three choices of a project.
+These roles had no project. The maintainer has accepted every choice of a project.
 
 | Role | Choice | Decision | Status |
 | :-- | :-- | :-- | :-- |
 | Outbound proxy | Envoy, as a separate deployment | [ADR-0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Accepted |
+| Service mesh | Cilium, already in use for the Network layer | [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Accepted |
 | GitOps controller | Flux | [ADR-0011](../adr/0011-deploy-to-clusters-with-flux.md) | Accepted |
 | Git hosting, pipeline and registry | Forgejo | [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Accepted |
 | Export of network intent | Our own Rust program | [Section 5.4](../arc42/05-building-block-view.md#54-our-own-code-the-intent-exporter) | Designed, not written |

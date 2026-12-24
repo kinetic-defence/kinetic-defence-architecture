@@ -50,13 +50,14 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 secrets = container "Secrets store" "Holds secrets that an identity cannot replace, and signs images." "OpenBao"
             }
             group "3. Control" {
-                proxy = container "Service proxy" "Mutual TLS and service allowlist beside each workload." "Envoy" {
+                proxy = container "Service proxy" "Mutual TLS, tokens and decisions, where a call crosses a cluster border." "Envoy" {
                     listener = component "TLS listener" "Accepts only callers with a valid certificate from the trust domain." "Envoy TLS transport"
                     jwt = component "Token check" "Refuses missing, expired or forged user tokens." "Envoy JWT filter"
                     rbac = component "Service allowlist" "Refuses services that are not on the list." "Envoy RBAC filter"
                     authz = component "Decision request" "Asks the policy engine, and refuses if it does not answer." "Envoy ext_authz filter"
                     router = component "Router" "Passes the request to the application on the same host." "Envoy router"
                 }
+                mesh = container "Service mesh" "Checks calls inside a cluster, once on every node." "Cilium, Envoy"
                 opa = container "Policy engine" "Decides requests that depend on users or data." "Open Policy Agent"
             }
             group "4. Network" {
@@ -121,6 +122,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             spireServer -> spireRoot "Gets its signing certificate from" "gRPC"
             tetragon -> workloads "Watches and blocks processes in" "eBPF"
             cilium -> workloads "Limits connections of" "eBPF"
+            cilium -> mesh "Hands calls with HTTP rules to" "eBPF"
+            mesh -> workloads "Passes allowed calls to" "HTTP"
             admission -> workloads "Admits or refuses" "Admission webhook"
             hosts -> workloads "Runs" "Linux"
             proxy -> egress "Sends outbound calls through" "HTTPS, mTLS"
@@ -157,6 +160,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             gitops -> admission "Applies admission policy to" "Kubernetes API"
             gitops -> gateway "Applies routes and WAF rules to" "Kubernetes API"
             gitops -> proxy "Applies the service allowlist to" "Kubernetes API"
+            gitops -> mesh "Applies HTTP rules to" "Kubernetes API"
             gitops -> egress "Applies allowed destinations to" "Kubernetes API"
             gitops -> opa "Applies request policy to" "Kubernetes API"
             gitops -> spireServer "Applies workload registrations to" "Kubernetes API"
@@ -189,7 +193,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
         engineer -> kinetic.git "Changes policy in" "Git, HTTPS"
         approver -> kinetic.git "Approves changes in" "HTTPS"
         kinetic.chat -> analyst "Notifies" "HTTPS"
-        workloads -> kinetic.proxy "Call other services and the outside through" "HTTP, local"
+        workloads -> kinetic.proxy "Call the outside through" "HTTP, local"
+        workloads -> kinetic.mesh "Call services in the same cluster through" "HTTP"
         kinetic.zeek -> devices "Receives mirrored traffic from" "Port mirror"
 
         reference = deploymentEnvironment "Reference" {
@@ -201,6 +206,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             appZone = deploymentNode "Application zone" "Where the protected applications run." "Workload cluster on Kairos nodes" "" 3 {
                 deploymentNode "Every node" "Agents that enforce and observe." "Kubernetes DaemonSets" {
                     containerInstance kinetic.cilium
+                    containerInstance kinetic.mesh
                     containerInstance kinetic.tetragon
                     containerInstance kinetic.spireAgent
                     containerInstance kinetic.hubble
@@ -211,7 +217,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                     containerInstance kinetic.spireServer
                     containerInstance kinetic.collector
                 }
-                deploymentNode "Application pod" "One application with its own proxy." "Kubernetes Pod" {
+                deploymentNode "Application pod" "One application, with its own proxy where it needs one." "Kubernetes Pod" {
                     softwareSystemInstance workloads
                     containerInstance kinetic.proxy
                     containerInstance kinetic.opa
@@ -272,11 +278,11 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "ControlLayer" "How one service decides about a request." {
-            include kinetic.gateway kinetic.proxy kinetic.opa kinetic.spireAgent workloads kinetic.gitops kinetic.egress
+            include kinetic.gateway kinetic.proxy kinetic.mesh kinetic.opa kinetic.spireAgent workloads kinetic.gitops kinetic.egress
             autoLayout lr
         }
         container kinetic "NetworkLayer" "What limits connections inside and between zones." {
-            include kinetic.cilium workloads devices kinetic.hubble kinetic.gitops kinetic.ansible kinetic.zeek kinetic.nac
+            include kinetic.cilium kinetic.mesh workloads devices kinetic.hubble kinetic.gitops kinetic.ansible kinetic.zeek kinetic.nac
             autoLayout lr
         }
         container kinetic "KernelLayer" "What is checked before software runs, and while it runs." {
@@ -311,6 +317,15 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             kinetic.gateway -> kinetic.proxy "Forwards the request over mutual TLS"
             kinetic.proxy -> kinetic.opa "Asks whether this user may do this"
             kinetic.proxy -> workloads "Passes the allowed request"
+            autoLayout lr
+        }
+        dynamic kinetic "InternalCall" "One call between two services in the same cluster." {
+            properties {
+                "mermaid.sequenceDiagram" "true"
+            }
+            kinetic.gitops -> kinetic.mesh "Applied the list of callers and paths earlier"
+            workloads -> kinetic.mesh "The web service asks for the stock level"
+            kinetic.mesh -> workloads "Passes the call to the stock service, if it is listed"
             autoLayout lr
         }
         dynamic kinetic "IdentityIssue" "How a service gets its certificate." {

@@ -1,0 +1,47 @@
+/* The look of the architecture website (`cargo xtask site`), from the KINETIC Defence brand kit.
+   Fonts are hosted with the site, so a visitor makes no third-party requests. */
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  --navy: #162436;
+  --blue: #1d4ed8;
+  --paper: #f6f8fa;
+  --line: #d5dce5;
+  --slate-text: #475569;
+  --teal: #0d9488;
+}
+
+body { color: var(--navy); font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+code, pre, kbd, samp { font-family: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace; }
+.content :is(h1, h2, h3, h4) { color: var(--navy); font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700; }
+.content a:not(.button), .tabs li.is-active a { color: var(--blue); text-underline-offset: .15em; }
+.content :is(p, li, td) a:not(.button) { text-decoration: underline; }
+.content :is(h1, h2, h3, h4) a:not(.button) { color: inherit; text-decoration: none; }
+.content svg a { text-decoration: none; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* The logo carries the name, so the text title beside it would say it twice. */
+.navbar .navbar-brand img { height: 2rem; width: auto; max-width: none; max-height: none; }
+.navbar .navbar-brand .navbar-item + .navbar-item { display: none; }
+
+.menu { background: var(--paper); border-right-color: var(--line); }
+.menu-label { color: var(--slate-text); }
+.menu .has-site-branding a.is-active { background-color: var(--blue) !important; }
+
+/* Wide tables and diagrams scroll inside the page instead of widening it. */
+.site-layout { grid-template-columns: 300px minmax(0, 1fr); }
+.site-layout > .container { max-width: 76rem; width: 100%; margin: 0; }
+.content table { display: block; overflow-x: auto; }
+.content img { max-width: 100%; }
+/* The notes ask for 32 pixels, which the stylesheet of the generator overrides. */
+.content td img { height: 2rem; width: auto; max-width: none; }
+.content .mermaid { margin: 1rem 0; overflow-x: auto; }
+.content summary { cursor: pointer; }
+
+@media (max-width: 768px) {
+  .site-layout { grid-template-columns: minmax(0, 1fr); }
+  .site-layout > .container { order: -1; }
+  .menu { border-right: 0; border-top: 1px solid var(--line); }
+}

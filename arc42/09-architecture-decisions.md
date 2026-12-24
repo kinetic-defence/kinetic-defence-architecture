@@ -25,7 +25,7 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | :-- | :-- | :-- |
 | [0001](../adr/0001-seven-layers-named-kinetic.md) | Defence in depth is organised as seven layers named KINETIC | Accepted |
 | [0002](../adr/0002-nautobot-is-the-network-source-of-truth.md) | Nautobot is the source of truth for the network and L4 firewall intent, and Git for all other policy | Accepted |
-| [0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md) | Cilium owns L3/L4 policy and Envoy owns L7 policy | Accepted |
+| [0003](../adr/0003-cilium-owns-l4-envoy-owns-l7.md) | Cilium owns L3/L4 policy and Envoy owns L7 policy | Superseded |
 | [0004](../adr/0004-opentofu-and-no-consul.md) | OpenTofu replaces Terraform, and Consul is left out | Accepted |
 | [0005](../adr/0005-ci-pipeline-not-awx.md) | The CI pipeline runs deployments, not AWX | Accepted |
 | [0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md) | Reuse open-source projects and write mainly glue code | Accepted |
@@ -39,24 +39,23 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0014](../adr/0014-one-spiffe-trust-domain-per-environment.md) | Use one SPIFFE trust domain per environment, with short lifetimes | Accepted |
 | [0015](../adr/0015-five-zones-with-default-deny-between-them.md) | Divide the environment into five zones, with default deny between them | Accepted |
 | [0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) | Decide for each kind of component how it fails | Accepted |
-| [0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Use Cilium Service Mesh between services | Proposed |
+| [0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Use Cilium Service Mesh between services | Accepted |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". Green is accepted, and blue is proposed. The rejected 0013 is left out. If a decision changes, look at what points to it.
+An arrow means "makes sense only with". All of these are accepted. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
-    A3["0003<br/>Cilium L4, Envoy L7"] --> A1["0001<br/>Seven layers"]
+    A17["0017<br/>Cilium Service Mesh"] --> A1["0001<br/>Seven layers"]
     A2["0002<br/>Nautobot and Git"] --> A1
     A15["0015<br/>Five zones"] --> A1
     A16["0016<br/>How parts fail"] --> A1
     A7["0007<br/>Rust"] --> A6["0006<br/>Reuse first"]
     A4["0004<br/>OpenTofu"] --> A6
-    A10["0010<br/>Outbound proxy"] --> A3
+    A10["0010<br/>Outbound proxy"] --> A17
     A10 --> A15
     A10 --> A14
-    A17["0017<br/>Cilium Service Mesh"] -- "would replace" --> A3
     A17 --> A14["0014<br/>Trust domains"]
     A17 --> A16
     A5["0005<br/>Pipeline, not AWX"] --> A2
@@ -69,13 +68,12 @@ flowchart BT
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16 h
-    class A17 k
+    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17 h
 ```
 
-One is left to decide: 0017. It takes the place of 0013, and would replace 0003. Until it is accepted, 0003 is in force, and the drawings in sections 5 to 7 show 0003.
+None is left to decide. 0017 takes the place of both 0003 and 0013.
 
-0002, 0009 and 0012 were accepted with tests still open. Each record names them under Verification.
+0002, 0009, 0012 and 0017 were accepted with tests still open. Each record names them under Verification.
 
 ## 9.2 What a status means
 
