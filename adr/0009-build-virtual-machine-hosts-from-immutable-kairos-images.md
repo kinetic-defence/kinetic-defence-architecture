@@ -4,7 +4,7 @@ Date: 2026-12-24
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -21,7 +21,7 @@ The maintainer asked on 2026-12-24 for [Kairos](https://kairos.io/) to deploy im
 3. **Create.** OpenTofu creates VMs from the image.
 4. **Upgrade.** Cluster nodes are upgraded by the Kairos operator, from a version in Git that Flux applies. A VM outside a cluster is replaced by a new one, with its data on a separate disk.
 5. **Verify.** Signature verification is switched on in the Kairos configuration, with our public key. It is off unless configured.
-6. **Kernel.** The image uses a kernel that has what Tetragon needs. The `cloud` kernel of Hadron, the default Kairos base, does not have it today.
+6. **Base and kernel.** The base is a general-purpose Linux distribution that Kairos supports, with a kernel that has what Tetragon needs. The `cloud` kernel of Hadron, the default Kairos base, does not have it today.
 7. **Ansible** keeps network devices and hosts that cannot run Kairos. It does not configure Kairos hosts.
 8. **Trusted Boot** (Secure Boot, measured boot and disk encryption) is the goal where the platform offers a virtual TPM. It is not required until it has been tested on a target platform.
 
@@ -47,7 +47,9 @@ Talos is the strongest alternative. Compare again if every host turns out to be 
 
 ## Verification
 
-KRN-06, KRN-07 and KRN-08 in [Kernel](../layers/kernel.md#requirements). Nothing has been tested. Before acceptance, show on one VM that Tetragon blocks on the chosen kernel, and that an unsigned upgrade is refused.
+KRN-06, KRN-07 and KRN-08 in [Kernel](../layers/kernel.md#requirements). The maintainer accepted this record on 2026-12-24, stating that supported Linux distributions have already been proved to work as the base. This repository holds no test record of its own.
+
+Still to be shown here, on one VM: that Tetragon blocks on the chosen kernel, and that an unsigned upgrade is refused.
 
 ## Sources
 
@@ -59,6 +61,7 @@ Read on 2026-12-24.
 - [Kairos: Trusted Boot requirements and keys](https://kairos.io/docs/installation/trustedboot/)
 - [Kairos: boot assessment](https://kairos.io/docs/upgrade/boot_assessment/)
 - [Kairos: image sources, on cosign verification](https://kairos.io/docs/reference/image-sources/), and the `cosign` and `cosign-key` settings in [its configuration code](https://github.com/kairos-io/kairos/blob/master/sdk/types/config/config.go)
+- [Kairos: base distributions and their features](https://kairos.io/docs/reference/featuresets/)
 - [Hadron: `cloud` kernel configuration](https://github.com/kairos-io/hadron/blob/93e1721ffebae782649b4ce6fd9ea78adc62aedf/files/kernel/cloud.config) and [Tetragon: required kernel options](https://tetragon.io/docs/installation/faq/)
 - [Talos Linux: README](https://github.com/siderolabs/talos#readme)
 - The disadvantages of the general-purpose option are general knowledge, not checked for this record.

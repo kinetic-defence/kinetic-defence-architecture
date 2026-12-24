@@ -55,7 +55,7 @@ None is implemented or tested yet.
 
 ## Limits
 
-- Cilium cannot read HTTP that the mesh has already encrypted.
+- Cilium cannot read HTTP that a proxy beside the service has already encrypted. [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md), proposed, would give Cilium the HTTP rules for calls inside a cluster.
 - Segmentation does not stop misuse of an allowed connection. That is the Control layer's task.
 
 ## Open questions

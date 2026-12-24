@@ -15,7 +15,7 @@ date: 2026-12-24
 
 Part of the [arc42 documentation](README.md).
 
-**You learn here:** which decisions exist, which are only proposed, and which depend on each other.
+**You learn here:** which decisions exist, which are only proposed or were rejected, and which depend on each other.
 
 Each important decision has an **architecture decision record** (ADR): a short note with the problem, the options, the choice and its consequences. It lets a newcomer ask "why?" years later and get an answer.
 
@@ -31,18 +31,19 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md) | Reuse open-source projects and write mainly glue code | Accepted |
 | [0007](../adr/0007-write-our-own-code-only-in-rust.md) | Write our own code only in Rust | Accepted |
 | [0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md) | Document the architecture with arc42, C4 and adr-tools | Accepted |
-| [0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) | Build virtual machine hosts from immutable Kairos images | Proposed |
-| [0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Send outbound traffic through Envoy as a separate outbound proxy | Proposed |
-| [0011](../adr/0011-deploy-to-clusters-with-flux.md) | Deploy to clusters with Flux | Proposed |
+| [0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) | Build virtual machine hosts from immutable Kairos images | Accepted |
+| [0010](../adr/0010-send-outbound-traffic-through-envoy.md) | Send outbound traffic through Envoy as a separate outbound proxy | Accepted |
+| [0011](../adr/0011-deploy-to-clusters-with-flux.md) | Deploy to clusters with Flux | Accepted |
 | [0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) | Host Git, the pipeline and the registry with Forgejo | Accepted |
-| [0013](../adr/0013-run-envoy-without-a-service-mesh-first.md) | Run Envoy without a service mesh first | Proposed |
-| [0014](../adr/0014-one-spiffe-trust-domain-per-environment.md) | Use one SPIFFE trust domain per environment, with short lifetimes | Proposed |
+| [0013](../adr/0013-run-envoy-without-a-service-mesh-first.md) | Run Envoy without a service mesh first | Rejected |
+| [0014](../adr/0014-one-spiffe-trust-domain-per-environment.md) | Use one SPIFFE trust domain per environment, with short lifetimes | Accepted |
 | [0015](../adr/0015-five-zones-with-default-deny-between-them.md) | Divide the environment into five zones, with default deny between them | Accepted |
-| [0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) | Decide for each kind of component how it fails | Proposed |
+| [0016](../adr/0016-fail-closed-fail-static-or-fail-loud.md) | Decide for each kind of component how it fails | Accepted |
+| [0017](../adr/0017-use-cilium-service-mesh-between-services.md) | Use Cilium Service Mesh between services | Proposed |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". Green is accepted, and blue is proposed. If a decision is rejected, look at what points to it.
+An arrow means "makes sense only with". Green is accepted, and blue is proposed. The rejected 0013 is left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
@@ -55,8 +56,9 @@ flowchart BT
     A10["0010<br/>Outbound proxy"] --> A3
     A10 --> A15
     A10 --> A14
-    A13["0013<br/>No mesh first"] --> A3
-    A13 --> A14["0014<br/>Trust domains"]
+    A17["0017<br/>Cilium Service Mesh"] -- "would replace" --> A3
+    A17 --> A14["0014<br/>Trust domains"]
+    A17 --> A16
     A5["0005<br/>Pipeline, not AWX"] --> A2
     A12["0012<br/>Forgejo"] --> A5
     A11["0011<br/>Flux"] --> A12
@@ -67,13 +69,13 @@ flowchart BT
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A1,A2,A3,A4,A5,A6,A7,A8,A12,A15 h
-    class A9,A10,A11,A13,A14,A16 k
+    class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16 h
+    class A17 k
 ```
 
-Six are left to decide. A sensible order: 0011 first, then 0014, then 0010 and 0013. 0016 can be decided at any time. 0009 waits for a test on a virtual machine.
+One is left to decide: 0017. It takes the place of 0013, and would replace 0003. Until it is accepted, 0003 is in force, and the drawings in sections 5 to 7 show 0003.
 
-0002 and 0012 were accepted with tests still open. Each record names them under Verification.
+0002, 0009 and 0012 were accepted with tests still open. Each record names them under Verification.
 
 ## 9.2 What a status means
 
@@ -81,6 +83,7 @@ Six are left to decide. A sensible order: 0011 first, then 0014, then 0010 and 0
 | :-- | :-- |
 | Proposed | Open for review. Not binding |
 | Accepted | Decided by the maintainer. Documents and code follow it |
+| Rejected | Decided against by the maintainer. Kept, so that the reason is not lost |
 | Superseded | Replaced by a later record, which it names |
 
 An accepted record is not rewritten. A new record replaces it.

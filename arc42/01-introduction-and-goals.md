@@ -18,7 +18,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** which problem KINETIC addresses, its answer on one page, and what matters most when two wishes conflict.
 
-**Status:** first draft of a target design. ADRs 0001 to 0008, 0012 and 0015 are accepted, and the other six are proposed. Nothing is built or tested.
+**Status:** first draft of a target design. ADRs 0001 to 0012 and 0014 to 0016 are accepted, 0013 is rejected, and 0017 is proposed. Nothing is built or tested.
 
 ## 1.1 The problem
 

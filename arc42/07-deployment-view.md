@@ -115,7 +115,7 @@ graph LR
 - **On every node** (a machine in a cluster) run the agents that enforce and observe. No program can avoid them by moving to another machine.
 - **Once per cluster** run the services that decide what may start, and that issue identities. The edge and platform clusters have the same base.
 - **In each pod** (the smallest unit that Kubernetes starts) the application has its own proxy and, where needed, its own OPA.
-- Every node starts from an immutable Kairos image, if [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) is accepted.
+- Every node starts from an immutable Kairos image ([ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md)).
 
 ### Zones that govern and watch
 
@@ -275,7 +275,6 @@ Why does "see" come before "enforce"? A rule that is written without knowing the
 
 | Component | Add it when |
 | :-- | :-- |
-| Service mesh | The trigger in [ADR-0013](../adr/0013-run-envoy-without-a-service-mesh-first.md) is met |
 | OPA | Decisions depend on users or data |
 | Batfish | Several supported firewalls or routers are in use |
 | Zeek | Someone will act on what it finds |

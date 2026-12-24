@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 24 December 2026. ADRs 0001 to 0008, 0012 and 0015 are accepted, and the other six are proposed. Nothing is built or tested.
+**Status:** first draft of a target design, 24 December 2026. ADRs 0001 to 0012 and 0014 to 0016 are accepted, 0013 is rejected, and 0017 is proposed. Nothing is built or tested.
 
 ## Principles
 
@@ -20,7 +20,7 @@ This repository holds the architecture: principles, requirements, decisions, C4 
 
 ## The layers and their projects
 
-This is the initial selection. Flux is proposed, and the others are confirmed. No project has been deployed or tested here.
+This is the initial selection. All are confirmed by the maintainer. No project has been deployed or tested here.
 
 | | Layer | | Projects |
 | :-: | :-- | :-- | :-- |
