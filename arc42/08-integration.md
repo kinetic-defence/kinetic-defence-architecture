@@ -110,7 +110,7 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J26 | Tetragon → Collector | Events | Same machine | [JSON file](https://tetragon.io/docs/concepts/events/) | Configure |
 | J27 | Hubble → Collector | Flows | Same machine | [JSON file](https://docs.cilium.io/en/stable/observability/hubble/configuration/export/) | Configure |
-| J48 | Host (SELinux or AppArmor) → Collector | Refusals | Same machine | The [file receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver) reads the audit log ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed) | Configure |
+| J48 | Host (SELinux or AppArmor) → Collector | Refusals | Same machine | The [file receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver) reads the audit log ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md)) | Configure |
 | J28 | Envoy, OPA → Collector | Refusals and decisions | Same machine | JSON file | Configure |
 | J29 | Keycloak, gateway, proxies → Collector | Sign-ins, blocked requests | Same machine | JSON file | Configure |
 | J30 | Collector on a node → Telemetry gateway | All events and metrics | On the node a SPIRE certificate, at the gateway one placed at creation | Through an Envoy at each end. See [findings 3](#3-the-telemetry-zone-cannot-fetch-an-identity) and [4](#4-the-telemetry-gateway-cannot-tell-senders-apart) | **Test first** |

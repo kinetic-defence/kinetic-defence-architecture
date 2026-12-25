@@ -47,11 +47,11 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | Test every layer continuously, in three ways | Accepted |
 | [0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md) | Start from a temporary seed, and rebuild from it | Accepted |
 | [0024](../adr/0024-put-envoy-on-the-telemetry-road.md) | Put Envoy on the telemetry road, and give the gateway its certificate at creation | Accepted |
-| [0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Confine programs with SELinux or AppArmor, as the host's distribution does | Proposed |
+| [0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Confine programs with SELinux or AppArmor, as the host's distribution does | Accepted |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". All of these are accepted, except 0026, which is proposed. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
+An arrow means "makes sense only with". All of these are accepted. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
@@ -87,20 +87,18 @@ flowchart BT
     A24["0024<br/>Envoy for telemetry"] --> A18
     A24 --> A15
     A24 --> A23
-    A26["0026<br/>SELinux or AppArmor<br/>(proposed)"] --> A9
+    A26["0026<br/>SELinux or AppArmor"] --> A9
     A26 --> A18
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22,A23,A24 h
-    classDef o fill:#FFFFFF,stroke:#1D4ED8,color:#162436,stroke-dasharray:5 3
-    class A26 o
+    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22,A23,A24,A26 h
 ```
 
-0026 is left to decide. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
+0025 is left to decide. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
 
-0002, 0009, 0012, 0017 to 0020 and 0022 to 0024 were accepted with tests still open. Each record names them under Verification.
+0002, 0009, 0012, 0017 to 0020, 0022 to 0024 and 0026 were accepted with tests still open. Each record names them under Verification.
 
 ## 9.2 What a status means
 

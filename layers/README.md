@@ -36,7 +36,7 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## Roles filled on 24 and 25 December 2026
 
-These roles had no project, or a new project was asked for. The maintainer chose every project. The rule for SELinux and AppArmor is still proposed.
+These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project.
 
 | Role | Choice | Decision | Status |
 | :-- | :-- | :-- | :-- |
@@ -50,6 +50,6 @@ These roles had no project, or a new project was asked for. The maintainer chose
 | Alternative to Forgejo | GitLab, under conditions | [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Accepted |
 | Incident response workflows | None yet. Kogito is the first candidate | [ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Accepted |
 | Continuous testing of every layer | Atomic Red Team, Chaos Mesh, and ARTEX with Strix in a closed range | [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | Accepted |
-| Limits on every program of a host | SELinux or AppArmor, as the distribution of the host does | [ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Proposed |
+| Limits on every program of a host | SELinux or AppArmor, as the distribution of the host does | [ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Accepted |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

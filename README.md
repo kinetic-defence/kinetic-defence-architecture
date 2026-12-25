@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 25 December 2026. Of 26 ADRs, 22 are accepted, 0003 is superseded, 0013 is rejected, and 0025 and 0026 are proposed. Nothing is built or tested.
+**Status:** first draft of a target design, 25 December 2026. Of 26 ADRs, 23 are accepted, 0003 is superseded, 0013 is rejected and 0025 is proposed. Nothing is built or tested.
 
 ## Principles
 

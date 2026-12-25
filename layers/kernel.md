@@ -41,8 +41,8 @@ Refuse unsafe software before it starts, and stop harmful behaviour while it run
 | <a href="https://kyverno.io/"><img src="../assets/logos/kyverno.svg" alt="Kyverno logo" height="32"></a> | [Kyverno](https://kyverno.io/) | Refuses unsigned images and unsafe settings at admission | Apache-2.0 | Added |
 | <a href="https://tetragon.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logos/tetragon-dark.svg"><img src="../assets/logos/tetragon.svg" alt="Tetragon logo" height="32"></picture></a> | [Tetragon](https://tetragon.io/) | Ties processes, files and connections to a binary, and blocks through eBPF | Apache-2.0; its eBPF code is dual-licensed BSD-2-Clause or GPL-2.0 | Initial |
 | <a href="https://kairos.io/"><img src="../assets/logos/kairos.svg" alt="Kairos logo" height="32"></a> | [Kairos](https://kairos.io/) | Builds the immutable operating system image for virtual machines and cluster nodes ([ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md)) | Apache-2.0 | Added |
-|  | [SELinux](https://github.com/SELinuxProject/selinux) | Limits every program on hosts of the Red Hat and SUSE families, by labels ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed) | Kernel part GPL-2.0. Tools GPL-2.0, LGPL-2.1 or public domain, by part | Added |
-|  | [AppArmor](https://apparmor.net/) | The same on hosts with Debian or Ubuntu, by paths (ADR-0026, proposed) | GPL-2.0; LGPL-2.1 for its library | Added |
+|  | [SELinux](https://github.com/SELinuxProject/selinux) | Limits every program on hosts of the Red Hat and SUSE families, by labels ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md)) | Kernel part GPL-2.0. Tools GPL-2.0, LGPL-2.1 or public domain, by part | Added |
+|  | [AppArmor](https://apparmor.net/) | The same on hosts with Debian or Ubuntu, by paths (ADR-0026) | GPL-2.0; LGPL-2.1 for its library | Added |
 
 **SELinux or AppArmor, never both on one host.** The kernel starts only one of them.
 
@@ -50,7 +50,7 @@ The [project list](README.md) explains the columns and why some logos are missin
 
 ## Requirements
 
-None is implemented or tested yet. KRN-10 and KRN-11 depend on ADR-0026, which is proposed.
+None is implemented or tested yet.
 
 | ID | Requirement | How to verify |
 | :-- | :-- | :-- |

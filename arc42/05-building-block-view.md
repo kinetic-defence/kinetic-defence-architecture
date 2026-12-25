@@ -460,7 +460,7 @@ graph LR
 
 <!-- /c4:KernelLayer -->
 
-Read it as a timeline: build checks, then admission control, then runtime enforcement. The host image is the floor under all three. It also brings SELinux or AppArmor, which keep every program within fixed limits ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed). More: [Kernel](../layers/kernel.md).
+Read it as a timeline: build checks, then admission control, then runtime enforcement. The host image is the floor under all three. It also brings SELinux or AppArmor, which keep every program within fixed limits ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md)). More: [Kernel](../layers/kernel.md).
 
 ### Telemetry
 

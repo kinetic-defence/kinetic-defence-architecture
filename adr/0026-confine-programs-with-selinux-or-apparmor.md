@@ -4,7 +4,7 @@ Date: 2026-12-25
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -76,7 +76,7 @@ This record does not choose the distribution. It adds a condition to that open c
 
 ## Verification
 
-KRN-10 and KRN-11 in [Kernel](../layers/kernel.md#requirements), and TEL-01 for the reports. Nothing has been tested, apart from the one image described above.
+KRN-10 and KRN-11 in [Kernel](../layers/kernel.md#requirements), and TEL-01 for the reports. The maintainer accepted this record on 2026-12-25, before any test. Only the one image described above has been looked at.
 
 To be shown before this counts as working, on the chosen base:
 

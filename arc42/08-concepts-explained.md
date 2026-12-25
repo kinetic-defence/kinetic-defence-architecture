@@ -263,7 +263,7 @@ Linux has two common systems for this. They do the same job, and a host uses one
 
 **How it differs from Tetragon.** This control says what a program *may* do, and refuses the rest. Tetragon says what a program may *not* do, and tells us who tried. The first needs no idea of the attack. The second can be precise about it.
 
-**In KINETIC:** each host uses the one that its distribution supports, with the standard rules that come with it ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed). The source for the comparison is [the Kubernetes documentation](https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/#policy-based-mac).
+**In KINETIC:** each host uses the one that its distribution supports, with the standard rules that come with it ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md)). The source for the comparison is [the Kubernetes documentation](https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/#policy-based-mac).
 
 **What it does not do:** it cannot protect against someone who controls the kernel. It does not limit programs that are started with full privileges. And it can be switched on without any rules, and then does nothing, so we check that it works.
 
