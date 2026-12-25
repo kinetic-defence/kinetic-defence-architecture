@@ -50,7 +50,7 @@ Risks created by the design itself. Attacks from outside are in the [threat mode
 | R18 | The Collector on a node is stopped or altered, and everything that node reports vanishes or is falsified together | Medium | High | Alert on silence, configuration only from Git, Zeek as a separate witness at the zone borders. Accepted with [ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) | [Telemetry](../layers/telemetry.md) |
 | R19 | An attack tool used for tests is itself harmful, or an autonomous attacker leaves its targets | Low | High | Closed range with invented data, no route out, build from a reviewed commit, stop switch outside the tool. Accepted in [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | [Intent](../layers/intent.md) |
 | R20 | The seed that starts the platform is attacked, or its key is still trusted afterwards | Low | Critical | Short life, verified downloads, a new key in the platform, and a test that the old one is refused (INT-13). Accepted in [ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md) | [Intent](../layers/intent.md) |
-| R21 | Flux, Kyverno and Kairos cannot all read one signature from Forgejo, so the check of signed software has a gap | Medium | High | First test of the [runway](07-runway.md#en1-prove-the-joints), before anything is built on it | [Kernel](../layers/kernel.md), [Intent](../layers/intent.md) |
+| R21 | The check of signed software has a gap. Kairos' own check refused our signatures in a test, and its operator installs unsigned images unless Kyverno stops them | Medium | High | Kyverno checks host images ([ADR-0025](../adr/0025-let-kyverno-check-every-image-that-upgrades-a-cluster-node.md)), and its rules cover every registry | [Kernel](../layers/kernel.md), [Intent](../layers/intent.md) |
 
 ## 11.3 Technical debt
 
@@ -58,7 +58,7 @@ Debt is something we know is not right yet, and must pay back.
 
 - The projects for the outbound proxy, Git hosting and cluster deployment are chosen from documentation, not from a trial.
 - ADRs 0002, 0009, 0012 and 0017 were accepted before the tests that they name were done here.
-- Ten joints between products need a test before anything is built on them. [How the parts connect](08-integration.md) lists them, and the [runway](07-runway.md) says when.
+- Six joints between products still need a test before anything is built on them. [How the parts connect](08-integration.md) lists them, and the [runway](07-runway.md) says when.
 - ADRs 0023 and 0024 were accepted from documentation. Neither the seed nor the telemetry road has been tried.
 - Calls inside a cluster carry no certificate until Cilium's ztunnel passes the conditions in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md). Review them with each Cilium release.
 - When ztunnel is switched on, its names differ from the ones in ADR-0014, and one of the two must change.

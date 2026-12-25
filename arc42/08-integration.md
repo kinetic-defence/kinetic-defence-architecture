@@ -27,9 +27,9 @@ A **joint** is a place where one product must understand another. Most products 
 
 ## The short answer
 
-**The chosen products fit together, and no accepted decision has to be reversed.** Four need an addition. We looked at 47 joints in documentation; none has been tried here.
+**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 47 joints in documentation, and tried eight of them on throwaway machines.
 
-1. **Test ten joints before building on them.** The [runway](07-runway.md) says when each is tested. Four of the ten depend on one question: can every reader check the same signature ([finding 1](#1-one-signature-has-four-readers))?
+1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test six more joints before building on them.** The [runway](07-runway.md) says when.
 2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
 3. **The Telemetry zone cannot fetch a certificate** under its own rules, so it gets one when its machines are created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)).
 4. **Little code of our own is needed:** the intent exporter, and a client for Batfish. A third program is possible, to judge test results.
@@ -52,11 +52,12 @@ In the tables, "A → B" means that A opens the connection. "Proof" answers ques
 | State | Joints | Meaning | What to do |
 | :-- | :-- | :-- | :-- |
 | Built in | 9 | The products are made to work together, and document it | Switch it on |
-| Configure | 25 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
-| **Test first** | 10 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
+| Configure | 28 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
+| **Test first** | 6 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
 | **Own code** | 3 | No product does it in a way that our rules allow | Write a small Rust program |
+| **Fails** | 1 | Tried, and it does not work as designed | Use the answer that is named |
 
-The states are our own assessment, from documentation read on 24 December 2026.
+The states are our own assessment, from documentation read on 24 December 2026. **Tested** in a table means tried on throwaway machines on that day: see [what the first test showed](#what-the-first-test-showed).
 
 ![Where the layers touch, and how sure we are](../assets/diagrams/integration-heatmap.svg)
 
@@ -69,17 +70,17 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | | From → to | Carries | Proof | How they join | State |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J01 | Forgejo → Runners | Jobs | Runner token | The runner asks for work | Built in |
-| J02 | Runner → OpenBao | A credential for one job | Signed token from Forgejo | OpenBao checks the token with Forgejo's public keys. Both sides document it, and [one published example](https://eyenx.ch/2026/08/26/forgejo-actions-jwt-id-tokens-for-openbao/) joins them | Configure |
-| J03 | cosign → OpenBao | A signature | The same job token | [cosign names OpenBao](https://docs.sigstore.dev/cosign/key_management/overview/) as a place for its key | Configure |
-| J04 | Runner → Forgejo registry | Images, bundles, signatures | Job token | See [finding 1](#1-one-signature-has-four-readers) | **Test first** |
-| J05 | Flux → Forgejo registry | Policy bundles | Signature, public key | [cosign 3 needs Flux 2.8 or later](https://fluxcd.io/blog/2026/02/flux-v2.8.0/). Finding 1 | **Test first** |
-| J06 | Kyverno → Forgejo registry | Signatures of images | Signature, public key | Only with the policy type `ImageValidatingPolicy`. Finding 1 | **Test first** |
-| J07 | Kairos → Forgejo registry | Host images | Signature, public key | [Checks images from a registry only](https://kairos.io/docs/reference/image-sources/). Finding 1 | **Test first** |
+| J02 | Runner → OpenBao | A credential for one job | Signed token from Forgejo | OpenBao checks the token with Forgejo's public keys. Both sides document it, and [one published example](https://eyenx.ch/2026/08/26/forgejo-actions-jwt-id-tokens-for-openbao/) joins them. **Tested.** Bind the role to repository, branch, event *and* workflow file. See finding 2 | Configure |
+| J03 | cosign → OpenBao | A signature | The same job token | [cosign names OpenBao](https://docs.sigstore.dev/cosign/key_management/overview/) as a place for its key. **Tested** | Configure |
+| J04 | Runner → Forgejo registry | Images, bundles, signatures | Job token | **Tested.** Both forms of signature are stored. See [finding 1](#1-one-signature-has-four-readers) | Configure |
+| J05 | Flux → Forgejo registry | Policy bundles | Signature, public key | [cosign 3 needs Flux 2.8 or later](https://fluxcd.io/blog/2026/02/flux-v2.8.0/). Finding 1. **Tested** with Flux 2.10.2 | Configure |
+| J06 | Kyverno → Forgejo registry | Signatures of images | Signature, public key | Only with the policy type `ImageValidatingPolicy`. Finding 1. **Tested** with version 1.20.0 | Configure |
+| J07 | Kairos → Forgejo registry | Host images | Signature, public key | [Checks images from a registry only](https://kairos.io/docs/reference/image-sources/). **Tested:** refuses our signed images too. Use J12 with Kyverno | **Fails** |
 | J08 | Flux → Kyverno, Tetragon | Policy | Service account in the cluster | Kubernetes objects | Built in |
 | J09 | Flux → Cilium | Network policy | Service account in the cluster | Kubernetes objects | Built in |
 | J10 | Flux → SPIRE cluster server | Workload registrations | Service account in the cluster | SPIRE Controller Manager, which calls itself pre-production | Configure |
 | J11 | Flux → Envoy, OPA | Routes, lists, rules | Service account in the cluster | As files. [Envoy reads changed files by itself](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/config_source.proto) | Configure |
-| J12 | Flux → Kairos nodes | The next host image | Service account in the cluster | [Kairos operator](https://kairos.io/docs/upgrade/kubernetes/) | Configure |
+| J12 | Flux → Kairos nodes | The next host image | Service account in the cluster | [Kairos operator](https://kairos.io/docs/upgrade/kubernetes/). **Tested:** it checks no signature, so Kyverno must ([ADR-0025](../adr/0025-let-kyverno-check-every-image-that-upgrades-a-cluster-node.md)) | Configure |
 | J13 | OpenTofu → Virtual machines | Host image, first settings | Credential for one job | API of the cloud or hypervisor. The platform is not chosen | Configure |
 
 ### Identity: who is who
@@ -154,8 +155,8 @@ Eight findings. The first four can stop the work, so they come first.
 
 | | Finding | If we ignore it | Answer |
 | :-: | :-- | :-- | :-- |
-| 1 | One signature has four readers | Nothing starts, or unsigned software does | Test in EN1 |
-| 2 | The signer shares a room with unapproved code | A proposed change could sign itself | A third group of runners |
+| 1 | One signature has four readers | Nothing starts, or unsigned software does | Tested. Kyverno also checks host images (ADR-0025) |
+| 2 | The signer shares a room with unapproved code | A proposed change could sign itself | A third group of runners. OpenBao's part is tested |
 | 3 | The Telemetry zone cannot fetch an identity | No central log, or a hole in the zone | [ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md) |
 | 4 | The telemetry gateway cannot tell senders apart | A stolen service can write false events | ADR-0024 |
 | 5 | A restart locks OpenBao | Each host update needs people with keys | Decide in EN3 |
@@ -173,33 +174,39 @@ The design rests on this: software is signed once, and checked by whoever starts
 flowchart LR
     B["OpenBao<br/>holds the key"] --> S["cosign<br/>signs"] --> R["Forgejo registry<br/>stores image<br/>and signature"]
     R --> F["Flux<br/>checks policy"]
-    R --> K["Kyverno<br/>checks images"]
-    R --> H["Kairos<br/>checks host images"]
+    R --> K["Kyverno<br/>checks images,<br/>also of hosts"]
+    R -. "refuses all" .-> H["Kairos<br/>own check"]
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     class B,S k
     class R n
-    class F,K,H k
+    class F,K k
+    classDef x fill:#FFFFFF,stroke:#162436,color:#162436,stroke-dasharray:5 3
+    class H x
 ```
 
-Since version 3, cosign stores signatures in a new form by default. Each reader has moved at its own speed:
+Since version 3, cosign stores signatures in a new form by default. Each reader has moved at its own speed. We signed images in both forms, stored them in Forgejo, and offered each reader a good, an unsigned and a wrongly signed one:
 
 | Reader | What we found |
 | :-- | :-- |
-| Forgejo registry | The new form uses a newer part of the registry standard ("referrers"). [One outside test](https://github.com/lajstrom/lajstrom/blob/main/docs/registries/forgejo.md) of Forgejo 17.0.1 found it missing. cosign has a fallback. Forgejo's own documentation says nothing that we found |
-| Flux | Reads cosign 3 [from version 2.8](https://fluxcd.io/blog/2026/02/flux-v2.8.0/) |
-| Kyverno | Only through `ImageValidatingPolicy`. The older `ClusterPolicy`, which most examples still use, [stopped working in 1.20](https://kyverno.io/blog/2026/11/12/announcing-kyverno-release-1.20/) |
-| Kairos | Checks with a public key. We found no statement about the new form |
+| Forgejo registry | The new form uses a newer part of the registry standard ("referrers"). [One outside test](https://github.com/lajstrom/lajstrom/blob/main/docs/registries/forgejo.md) of Forgejo 17.0.1 found it missing, and so did we in 15.0.15. cosign's fallback works: it stores the signature under a tag |
+| Flux | Reads cosign 3 [from version 2.8](https://fluxcd.io/blog/2026/02/flux-v2.8.0/). **Works** with both forms, and refuses the bad ones |
+| Kyverno | Only through `ImageValidatingPolicy`. The older `ClusterPolicy`, which most examples still use, [stopped working in 1.20](https://kyverno.io/blog/2026/11/12/announcing-kyverno-release-1.20/). **Works** with both forms, and refuses the bad ones |
+| Kairos | **Does not work.** It refuses signed images too, because it expects an entry in a transparency log. Our image also lacked the cosign program. With both changed by hand, it read both forms |
 
-cosign can still write the old form. So we expect that one form exists that all four read, and a test must show it. **Until then, treat this as the largest technical risk of the design.**
+So the form is not the problem, and we can use the new one. The gap is on the hosts: the Kairos operator skips Kairos' check altogether, and it installed an unsigned image in the test.
+
+**Answer:** Kyverno checks host images before the operator can use them ([ADR-0025](../adr/0025-let-kyverno-check-every-image-that-upgrades-a-cluster-node.md)).
 
 ### 2. The signer shares a room with unapproved code
 
 [ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md) has two groups of runners. *Test runners* have no secrets, and *deploy runners* run approved versions only. The model lets the test hosts ask for signatures. That is a secret in all but name.
 
-**Answer:** a third group, *release runners*. They build and sign only from the protected branch, on hosts that never saw a proposed change. OpenBao enforces it: the token from Forgejo [names the branch and the workflow](https://forgejo.org/docs/latest/user/actions/security-openid-connect/), and a job of a pull request gets a token that says so. If the test in EN1 confirms this, it needs a short decision record that adds to ADR-0012.
+**Answer:** a third group, *release runners*. They build and sign only from the protected branch, on hosts that never saw a proposed change. OpenBao enforces it: the token from Forgejo [names the branch and the workflow](https://forgejo.org/docs/latest/user/actions/security-openid-connect/), and a job of a pull request gets a token that says so. The test confirmed it: only the release workflow on the protected branch got a credential. Another workflow, another branch, a pull request and `pull_request_target` were refused, and a pull request from a fork was offered no token.
 
-The open question of ADR-0012 also looks better now: an [independent example](https://eyenx.ch/2026/08/26/forgejo-actions-jwt-id-tokens-for-openbao/) of Forgejo signing in to OpenBao was published in August 2026. We have not repeated it.
+The test also showed what the role must name. A role without the workflow file let another workflow sign in. In Forgejo 15.0.15, the field `ref_protected` said "false" for a protected branch, and `pull_request_target` carried the same `sub` as an approved change, so neither can be relied on alone. **Still to write:** a short decision record that adds the third group to ADR-0012.
+
+The open question of ADR-0012 also looks better now: an [independent example](https://eyenx.ch/2026/08/26/forgejo-actions-jwt-id-tokens-for-openbao/) of Forgejo signing in to OpenBao was published in August 2026, and our own test worked too.
 
 ### 3. The Telemetry zone cannot fetch an identity
 
@@ -231,7 +238,7 @@ OpenBao starts *sealed*: it cannot read its own data until it gets a key. By def
 
 Coraza runs inside Envoy as a small plug-in (Wasm). The latest release of that plug-in that we found is 0.6.0, from July 2025. Its [release notes](https://github.com/corazawaf/coraza-proxy-wasm/releases) report memory leaks and slowdowns in the tools it is built with, and advise extensive testing. A newer way to load it into Envoy exists, but we found no stable release.
 
-**Answer:** a load test in EN1. If it fails, look at the newer way first, before replacing Coraza.
+**Answer:** a load test in EN1. In a first try, seven test attacks were refused and normal requests passed. A full day of load is not finished. If it fails, look at the newer way first, before replacing Coraza.
 
 ### 8. Four flows are missing from the flow matrix
 
@@ -245,6 +252,23 @@ We compared the joints with the [flow matrix](07-deployment-view.md#73-who-may-t
 | Telemetry → Platform: certificates | J30 | **Refused.** Finding 3 |
 
 The C4 model shows J17, J22 and the road of J30 with its two Envoys.
+
+## What the first test showed
+
+On 24 December 2026 we tried the joints of [EN1](07-runway.md#en1-prove-the-joints) on three throwaway virtual machines, with invented data. A refusal counts only if the same reader also accepted the good version.
+
+| What | Version | Result |
+| :-- | :-- | :-- |
+| Flux reads a signature from Forgejo | Flux 2.10.2, Forgejo 15.0.15, key in OpenBao 2.7.4 | Works. Unsigned, wrong key and a moved tag are refused |
+| Kyverno reads the same signature | Kyverno 1.20.0 | Works, with the same refusals |
+| Kairos' own check | Kairos 4.9.3 | **Fails.** Signed images are refused too |
+| Kairos operator, without Kyverno | Operator 0.4.0 | **Installs an unsigned image** |
+| Kairos operator, with Kyverno | Operator 0.5.0 | Works on one node, if the step that empties the node is off. Two nodes are not tested |
+| OpenBao gives a credential for signing | Forgejo 15.0.15 | Works. Only the release workflow on the protected branch gets it |
+| Tetragon blocks a write to a file | Tetragon 1.8.0, Ubuntu 26.04, kernel 7.0 | Works, as root too. [Its limits](../layers/kernel.md#limits) matter |
+| Coraza refuses attacks | Seven attacks chosen by hand | Works. Behaviour under a day of load is open |
+
+This shows that the products *can* work together. It is not a test of KINETIC, which is not built.
 
 ## What must start first
 
