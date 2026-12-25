@@ -71,7 +71,7 @@ flowchart LR
 
 ## The enablers
 
-Each has a benefit we expect, and four questions. The gate is open when all four answers are "yes", with a link to the evidence. None has been answered yet.
+Each has a benefit we expect, and four questions. The gate is open when all four answers are "yes", with a link to the evidence. Only EN1 has answers so far.
 
 ### EN1. Prove the joints
 
@@ -83,6 +83,15 @@ Each has a benefit we expect, and four questions. The gate is open when all four
 | 2 | Does OpenBao give a credential to a job of the protected branch, and refuse a job of a pull request? | J02, J03 |
 | 3 | Does Tetragon block a file write on the chosen Kairos base and kernel? | ADR-0009 |
 | 4 | Does the web firewall refuse a test attack, and is its memory level after a day of load? | J20 |
+
+**Answers so far**, from a [test on throwaway machines](08-integration.md#what-the-first-test-showed):
+
+| | Answer |
+| :-: | :-- |
+| 1 | **Partly.** Flux and Kyverno: yes. Kairos' own check: no. [ADR-0025](../adr/0025-let-kyverno-check-every-image-that-upgrades-a-cluster-node.md) makes Kyverno check host images |
+| 2 | **Yes**, if the OpenBao role names the workflow file |
+| 3 | **Yes**, on Ubuntu 26.04 with kernel 7.0 |
+| 4 | **Open.** Test attacks were refused. The day of load is not finished |
 
 **If the answer is no:** (1) try the older signature form, then a separate registry. (2) GitLab's own product [already signs in to OpenBao](../adr/0020-allow-gitlab-in-place-of-forgejo.md). (3) Choose another base. (4) See [finding 7](08-integration.md#7-the-web-firewall-needs-a-trial).
 
@@ -178,7 +187,7 @@ Analysts' sign-in (J44) is tested here. So is Wazuh (J35), if it is wanted.
 
 | | Gate | Checks |
 | :-: | :-- | :-- |
-| 1 | Did every new policy start in observe mode? | KRN-05 |
+| 1 | Did every new policy start in observe mode, and do events from the hosts themselves arrive? | KRN-05, KRN-14 |
 | 2 | Was at least one full business cycle observed, including month-end jobs? | R6 |
 | 3 | Is everything that a policy *would* have refused explained: listed, or unwanted? | R6 |
 | 4 | Do known attack techniques run in the test environment, with a verdict that comes from the log store only? | TEL-08, J46, J47 |
@@ -206,7 +215,7 @@ Analysts' sign-in (J44) is tested here. So is Wazuh (J35), if it is wanted.
 | :-: | :-- | :-- |
 | 1 | Is one attempt refused for every empty cell of the flow matrix, for a metadata address, and for a direct call to the outside? | NET-01, NET-03, NET-06, EDG-05 |
 | 2 | Does the edge refuse a test attack and too many requests, and has every port one owner of its HTTP rules? | EDG-03, EDG-04, NET-02 |
-| 3 | Are an unsigned image, a shell in a web service, a forbidden write and a container without limits refused, and does nothing new start without Kyverno? | KRN-02, KRN-03, KRN-04, KRN-09 to KRN-11 |
+| 3 | Are an unsigned image, a shell in a web service, a forbidden write and a container without limits refused, and does nothing new start without Kyverno? | KRN-02, KRN-03, KRN-04, KRN-09 to KRN-13 |
 | 4 | Is each of these refusals in the log store, and do they continue with Nautobot, Forgejo and Flux stopped? | TEL-01, INT-09 |
 
 ### EN11. Automate network change
