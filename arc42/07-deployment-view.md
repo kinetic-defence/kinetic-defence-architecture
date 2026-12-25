@@ -17,7 +17,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** where the parts run, which connections are allowed between them, and in which order to build.
 
-This is a **reference environment**: an example that shows the rules. It is not a real one. **Gap:** sizes, cost and performance are unknown until something is built.
+This is a **reference environment**: an example that shows the rules. It is not a real one. **Gap:** sizes, cost and performance are unknown until the prototype has been measured.
 
 ## 7.1 Five zones
 

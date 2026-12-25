@@ -1,5 +1,5 @@
 /*
- * C4 model of KINETIC: a target design. Nothing here is built.
+ * C4 model of KINETIC: a target design, not a record of what is built.
  * Each container belongs to one layer group. "OwnCode" marks what this project
  * would write itself. Every view has a fixed key and is embedded in arc42/.
  */
