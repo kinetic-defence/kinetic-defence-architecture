@@ -33,6 +33,7 @@ Part of the [arc42 documentation](README.md).
 | :-- | :-- |
 | Admission control | The check a Kubernetes cluster makes before it accepts a new or changed object |
 | ADR | Architecture decision record: a short note about one decision and its reasons |
+| Alert rule | A question that a program asks the stores again and again. When the answer is yes, a person is told. [Explained](08-concepts-explained.md#the-road-from-an-event-to-a-person) |
 | AppArmor | A mandatory access control in the Linux kernel. Its rules name file paths. [Explained](08-concepts-explained.md#mandatory-access-control) |
 | Architectural runway | The technical foundation that later work needs, built just ahead of it. [See the runway](07-runway.md) |
 | Artefact | Anything the pipeline produces and stores, such as an image or a policy bundle |
@@ -46,6 +47,7 @@ Part of the [arc42 documentation](README.md).
 | Collector | A program that gathers logs and metrics, puts them into one form, and passes them on. [Explained](08-concepts-explained.md#the-road-from-an-event-to-a-person) |
 | Container | In Kubernetes, a packaged program. In C4 diagrams, any program that runs on its own |
 | Correlation | Joining several events into one story. [Explained](08-concepts-explained.md#telemetry-and-recovery) |
+| Dashboard | A page of graphs and lists about the state of a system. It helps only the person who looks at it. [Explained](08-concepts-explained.md#the-road-from-an-event-to-a-person) |
 | Default deny | Everything is refused unless it is listed |
 | Defence in depth | Several independent controls, so that the failure of one is not the failure of all. [Explained](08-concepts-explained.md#defence-in-depth) |
 | Drift | A difference between what should be configured and what is |

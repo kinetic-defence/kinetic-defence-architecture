@@ -121,4 +121,4 @@ We checked four candidates for own code. Three were dropped:
 | Export a fixed version of the network intent | **Keep.** Designed in [section 5.4](05-building-block-view.md#54-our-own-code-the-intent-exporter) |
 | Report rules without an owner or a reason | Becomes one check inside that exporter |
 | Apply workload registrations from Git | Dropped. SPIRE Controller Manager does it |
-| Report log sources that went silent | Dropped for now. Try the alert rules of Grafana and Wazuh first |
+| Report log sources that went silent | Dropped for now. Try the alert rules of vmalert and Wazuh first |
