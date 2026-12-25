@@ -269,7 +269,7 @@ On 24 December 2026 we tried the joints of [EN1](07-runway.md#en1-prove-the-join
 | Tetragon blocks a write to a file | Tetragon 1.8.0, Ubuntu 26.04, kernel 7.0 | Works, as root too. [Its limits](../layers/kernel.md#limits) matter |
 | Coraza refuses attacks | Seven attacks chosen by hand | Works. Behaviour under a day of load is open |
 
-This shows that the products *can* work together. It is not a test of KINETIC, which is not built.
+This shows that the products *can* work together. It is not a test of KINETIC as a whole. The [prototype](../README.md#status-and-ambition) for that is still being built.
 
 ## What must start first
 

@@ -17,7 +17,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** how we would show that the design does what it promises. "Secure" cannot be tested. "A service that is not listed is refused" can.
 
-**None of the checks has been run on KINETIC itself**, because nothing is built. A few were [tried on throwaway machines](08-integration.md#what-the-first-test-showed).
+**No result on KINETIC itself is recorded yet**, because the prototype is still being built. A few were [tried on throwaway machines](08-integration.md#what-the-first-test-showed).
 
 ## 10.1 From goal to check
 

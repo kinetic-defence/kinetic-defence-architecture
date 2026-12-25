@@ -16,7 +16,7 @@ date: 2026-12-24
 
 The documentation follows the twelve sections of [arc42](https://arc42.org/overview), a common outline for describing a system ([ADR-0008](../adr/0008-document-the-architecture-with-arc42-c4-and-adr-tools.md)). It describes one target design. [Section 9](09-architecture-decisions.md) shows which decisions are accepted, which are rejected, and which are only **proposed**. **Gap** marks content that does not exist yet.
 
-**Status:** first draft of a target design. Nothing is built or tested.
+**Status:** first draft of a target design. A prototype is being built and tested in a test lab, and cannot demonstrate the architecture yet ([status and ambition](../README.md#status-and-ambition)).
 
 ## Choose your way in
 
