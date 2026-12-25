@@ -17,7 +17,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** how we would show that the design does what it promises. "Secure" cannot be tested. "A service that is not listed is refused" can.
 
-**None of the checks has been run**, because nothing is built.
+**None of the checks has been run on KINETIC itself**, because nothing is built. A few were [tried on throwaway machines](08-integration.md#what-the-first-test-showed).
 
 ## 10.1 From goal to check
 
@@ -73,7 +73,7 @@ The continuity scenario for OPA looks odd: refusing *stops* work. It is there be
 | [Identity](../layers/identity.md) | 6 | IDN-01, 02, 04, 06 | IDN-03 | IDN-05 |
 | [Control](../layers/control.md) | 5 | CTL-01 to CTL-04 | CTL-05 | |
 | [Network](../layers/network.md) | 7 | NET-01, 03, 04, 06, 07 | NET-02, 05 | |
-| [Kernel](../layers/kernel.md) | 9 | KRN-01 to KRN-04, 06, 07, 09 | | KRN-05, 08 |
+| [Kernel](../layers/kernel.md) | 12 | KRN-01 to KRN-04, 06, 07, 09, 12, 13 | KRN-14 | KRN-05, 08 |
 | [Telemetry](../layers/telemetry.md) | 9 | | TEL-01 to TEL-03, 06, 08, 09 | TEL-04, 05, 07 |
 | [Intent](../layers/intent.md) | 13 | INT-03, 04, 06, 07, 08, 11, 12 | INT-01, 02, 05, 10 | INT-09, 13 |
 

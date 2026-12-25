@@ -113,5 +113,5 @@ None is implemented or tested yet.
 
 - Which firewall platforms must Capirca and Batfish support?
 - Does OpenBao accept the sign-in tokens that Forgejo issues ([ADR-0012](../adr/0012-host-git-pipeline-and-registry-with-forgejo.md#verification))? An example was published in August 2026, and we have not repeated it.
-- Which form of signature can Flux, Kyverno and Kairos all read from Forgejo? See [how the parts connect](../arc42/08-integration.md#1-one-signature-has-four-readers).
+- How do machines outside a cluster check a signature before they start? Flux and Kyverno read ours from Forgejo, and Kairos' own check does not. See [how the parts connect](../arc42/08-integration.md#1-one-signature-has-four-readers).
 - Which runners may request a signature? The model still shows the test runners ([finding 2](../arc42/08-integration.md#2-the-signer-shares-a-room-with-unapproved-code)).
