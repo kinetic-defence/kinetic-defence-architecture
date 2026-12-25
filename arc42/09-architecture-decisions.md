@@ -93,7 +93,7 @@ flowchart BT
     A25 --> A16
     A26["0026<br/>SELinux or AppArmor"] --> A9
     A26 --> A18
-    A27["0027<br/>Perses, vmalert,<br/>Alertmanager"] --> A19
+    A27["0027<br/>Perses, vmalert,<br/>Alertmanager, ntfy"] --> A19
     A27 --> A15
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF

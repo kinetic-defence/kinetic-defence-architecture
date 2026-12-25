@@ -81,6 +81,7 @@ Part of the [arc42 documentation](README.md).
 | Pipeline, runner | The automatic steps that test and build a change, and the machine that performs them |
 | Planted marker | A harmless file or record with a unique text. Reading it proves that an attacker got that far |
 | Policy decision and enforcement | Deciding whether something is allowed, and carrying out that decision. KINETIC keeps them apart |
+| Push message | A message that appears on a phone without the person asking for it |
 | Proxy | A program that stands between two others and passes, checks or refuses what they send |
 | Pull request | A proposed change that others can read, test and approve before it counts. GitLab calls it a merge request |
 | Registry | The store for images and policy bundles |

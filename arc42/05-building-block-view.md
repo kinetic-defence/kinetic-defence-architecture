@@ -25,7 +25,7 @@ There are many parts, but only five kinds. Knowing the kind tells you most of wh
 flowchart LR
     T["<b>Sources of truth</b><br/>hold what should be<br/><br/>Nautobot, Git"] --> D["<b>Deliverers</b><br/>bring it into force<br/><br/>Flux, Ansible, OpenTofu"]
     D --> E["<b>Enforcers</b><br/>refuse or allow<br/><br/>Envoy, OPA, Cilium,<br/>Kyverno, Tetragon, Kairos,<br/>SELinux or AppArmor"]
-    E --> O["<b>Observers</b><br/>record and alert<br/><br/>Zeek, Hubble, Wazuh,<br/>OpenTelemetry Collector,<br/>VictoriaMetrics, VictoriaLogs,<br/>vmalert, Alertmanager, Perses"]
+    E --> O["<b>Observers</b><br/>record and alert<br/><br/>Zeek, Hubble, Wazuh,<br/>OpenTelemetry Collector,<br/>VictoriaMetrics, VictoriaLogs,<br/>vmalert, Alertmanager,<br/>ntfy, Perses"]
     R["<b>Roots of trust</b><br/>prove who and what is real<br/><br/>SPIRE, OpenBao, Keycloak"] --> E
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
@@ -96,26 +96,26 @@ graph LR
       subgraph group3 ["7. Intent"]
         style group3 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        46[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 46 fill:#162436,stroke:#0f1925,color:#ffffff
-        51[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
-        style 51 fill:#162436,stroke:#0f1925,color:#ffffff
+        47[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+        style 47 fill:#162436,stroke:#0f1925,color:#ffffff
+        52[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
+        style 52 fill:#162436,stroke:#0f1925,color:#ffffff
       end
 
     end
 
-    46-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    47-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
     1-. "<div>Uses applications through</div><div style='font-size: 70%'>[HTTPS]</div>" .->10
     2-. "<div>Connects through</div><div style='font-size: 70%'>[WireGuard]</div>" .->12
-    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
-    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->51
+    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->47
+    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->52
     10-. "<div>Passes sign-ins to</div><div style='font-size: 70%'>[OIDC]</div>" .->11
     10-. "<div>Forwards accepted requests to</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->19
     19-. "<div>Sends outbound calls through</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->13
     13-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
     14-. "<div>Admits clients on</div><div style='font-size: 70%'>[RADIUS]</div>" .->6
-    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->46
-    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->51
+    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->47
+    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->52
     12-. "<div>Verifies administrators with</div><div style='font-size: 70%'>[OIDC]</div>" .->11
 
   end
@@ -191,20 +191,20 @@ graph LR
       subgraph group6 ["7. Intent"]
         style group6 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        46[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 46 fill:#162436,stroke:#0f1925,color:#ffffff
-        54["<div style='font-weight: bold'>Deploy runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Apply approved versions to<br />devices and clouds. Run no<br />unreviewed code.</div>"]
-        style 54 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        58["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
-        style 58 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        47[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+        style 47 fill:#162436,stroke:#0f1925,color:#ffffff
+        55["<div style='font-weight: bold'>Deploy runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Apply approved versions to<br />devices and clouds. Run no<br />unreviewed code.</div>"]
+        style 55 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        59["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
+        style 59 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
     28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    54-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    46-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    58-. "<div>Applies workload<br />registrations to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->16
+    55-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
+    47-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
+    59-. "<div>Applies workload<br />registrations to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->16
     19-. "<div>Gets certificates from</div><div style='font-size: 70%'>[SDS, Unix socket]</div>" .->17
     10-. "<div>Gets certificates from</div><div style='font-size: 70%'>[SDS, Unix socket]</div>" .->17
     13-. "<div>Gets certificates from</div><div style='font-size: 70%'>[SDS, Unix socket]</div>" .->17
@@ -272,17 +272,17 @@ graph LR
       subgraph group4 ["7. Intent"]
         style group4 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        58["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
-        style 58 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        59["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
+        style 59 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
-    58-. "<div>Applies routes and WAF rules<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
-    58-. "<div>Applies the service allowlist<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
-    58-. "<div>Applies HTTP rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->25
-    58-. "<div>Applies allowed destinations<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->13
-    58-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->26
+    59-. "<div>Applies routes and WAF rules<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
+    59-. "<div>Applies the service allowlist<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
+    59-. "<div>Applies HTTP rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->25
+    59-. "<div>Applies allowed destinations<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->13
+    59-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->26
     5-. "<div>Call the outside through</div><div style='font-size: 70%'>[HTTP, local]</div>" .->19
     5-. "<div>Call services in the same<br />cluster through</div><div style='font-size: 70%'>[HTTP]</div>" .->25
     10-. "<div>Passes sign-ins to</div><div style='font-size: 70%'>[OIDC]</div>" .->11
@@ -358,17 +358,17 @@ graph LR
       subgraph group5 ["7. Intent"]
         style group5 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        56["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
-        style 56 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        58["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
-        style 58 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        57["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
+        style 57 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        59["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
+        style 59 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
-    56-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    58-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->27
-    58-. "<div>Applies HTTP rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->25
+    57-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    59-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->27
+    59-. "<div>Applies HTTP rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->25
     33-. "<div>Reads flows from</div><div style='font-size: 70%'>[gRPC]</div>" .->27
     5-. "<div>Call services in the same<br />cluster through</div><div style='font-size: 70%'>[HTTP]</div>" .->25
     32-. "<div>Receives mirrored traffic<br />from</div><div style='font-size: 70%'>[Port mirror]</div>" .->6
@@ -427,30 +427,30 @@ graph LR
       subgraph group3 ["7. Intent"]
         style group3 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        52["<div style='font-weight: bold'>Artefact registry</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo packages]</div><div style='font-size: 80%; margin-top:10px'>Holds signed images and<br />policy bundles.</div>"]
-        style 52 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        53["<div style='font-weight: bold'>Build and test runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Check proposed changes and<br />build artefacts. Cannot<br />deploy.</div>"]
+        53["<div style='font-weight: bold'>Artefact registry</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo packages]</div><div style='font-size: 80%; margin-top:10px'>Holds signed images and<br />policy bundles.</div>"]
         style 53 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        57["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
-        style 57 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        58["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
+        54["<div style='font-weight: bold'>Build and test runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Check proposed changes and<br />build artefacts. Cannot<br />deploy.</div>"]
+        style 54 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        58["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
         style 58 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        59["<div style='font-weight: bold'>Temporary seed</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo, Forgejo Runner, OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Builds and signs the first<br />images outside the zones, and<br />is then destroyed.</div>"]
+        59["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
         style 59 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        60["<div style='font-weight: bold'>Temporary seed</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo, Forgejo Runner, OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Builds and signs the first<br />images outside the zones, and<br />is then destroyed.</div>"]
+        style 60 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
-    53-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->28
-    53-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->52
+    54-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->28
+    54-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->53
     28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    53-. "<div>Builds</div><div style='font-size: 70%'>[OCI image]</div>" .->31
-    57-. "<div>Creates virtual machines from</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->31
-    58-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->52
-    58-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->30
-    58-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->29
-    58-. "<div>Upgrades cluster nodes to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->31
-    59-. "<div>Builds and signs the first<br />version of</div><div style='font-size: 70%'>[OCI image]</div>" .->31
+    54-. "<div>Builds</div><div style='font-size: 70%'>[OCI image]</div>" .->31
+    58-. "<div>Creates virtual machines from</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->31
+    59-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->53
+    59-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->30
+    59-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->29
+    59-. "<div>Upgrades cluster nodes to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->31
+    60-. "<div>Builds and signs the first<br />version of</div><div style='font-size: 70%'>[OCI image]</div>" .->31
     30-. "<div>Watches and blocks processes<br />in</div><div style='font-size: 70%'>[eBPF]</div>" .->5
     29-. "<div>Admits or refuses</div><div style='font-size: 70%'>[Admission webhook]</div>" .->5
     31-. "<div>Runs and limits</div><div style='font-size: 70%'>[Linux, SELinux or AppArmor]</div>" .->5
@@ -546,19 +546,21 @@ graph LR
         style 42 fill:#1d4ed8,stroke:#143697,color:#ffffff
         43["<div style='font-weight: bold'>Event correlation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Wazuh]</div><div style='font-size: 80%; margin-top:10px'>Joins security events into<br />one story, where needed.</div>"]
         style 43 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        44["<div style='font-weight: bold'>Alert delivery</div><div style='font-size: 70%; margin-top: 0px'>[Container: Mattermost]</div><div style='font-size: 80%; margin-top:10px'>Brings alerts to people.</div>"]
+        44["<div style='font-weight: bold'>Alert push</div><div style='font-size: 70%; margin-top: 0px'>[Container: ntfy, own server]</div><div style='font-size: 80%; margin-top:10px'>Shows alerts on the phones of<br />people.</div>"]
         style 44 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        45["<div style='font-weight: bold'>Backup store</div><div style='font-size: 70%; margin-top: 0px'>[Container: restic, append-only]</div><div style='font-size: 80%; margin-top:10px'>Accepts new copies, and lets<br />no sender delete old ones.</div>"]
+        45["<div style='font-weight: bold'>Team messages</div><div style='font-size: 70%; margin-top: 0px'>[Container: Mattermost]</div><div style='font-size: 80%; margin-top:10px'>Brings correlated alerts and<br />approvals to people.</div>"]
         style 45 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        46["<div style='font-weight: bold'>Backup store</div><div style='font-size: 70%; margin-top: 0px'>[Container: restic, append-only]</div><div style='font-size: 80%; margin-top:10px'>Accepts new copies, and lets<br />no sender delete old ones.</div>"]
+        style 46 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
       subgraph group7 ["7. Intent"]
         style group7 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        46[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 46 fill:#162436,stroke:#0f1925,color:#ffffff
-        51[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
-        style 51 fill:#162436,stroke:#0f1925,color:#ffffff
+        47[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+        style 47 fill:#162436,stroke:#0f1925,color:#ffffff
+        52[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
+        style 52 fill:#162436,stroke:#0f1925,color:#ffffff
       end
 
     end
@@ -584,11 +586,12 @@ graph LR
     40-. "<div>Queries</div><div style='font-size: 70%'>[HTTPS]</div>" .->39
     40-. "<div>Reports alerts to</div><div style='font-size: 70%'>[HTTP, local]</div>" .->41
     41-. "<div>Sends alerts to</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->44
-    43-. "<div>Sends alerts to</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->44
-    46-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->45
-    18-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->45
-    51-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->45
+    43-. "<div>Sends alerts to</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->45
+    47-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
+    18-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
+    52-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
     44-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
+    45-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
 
   end
 ```
@@ -597,7 +600,7 @@ graph LR
 
 Follow one event from left to right. It is written on a machine, and read by the **Telemetry collector** beside it. The **Telemetry sender** proves which node is calling, and the **Telemetry entrance** lets listed senders through to the **Telemetry gateway** ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)). The gateway knows the stores, and the sources do not. So a store can be replaced without touching a single source ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md) and [ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)).
 
-After the stores, the road splits. **Alert rules** and **Alert routing** bring a warning to a person. **Dashboards** wait until somebody looks. They are separate programs, so losing the screens does not silence the warnings ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)).
+After the stores, the road splits. **Alert rules**, **Alert routing** and **Alert push** bring a warning to the phone of a person. **Dashboards** wait until somebody looks. They are separate programs, so losing the screens does not silence the warnings ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)).
 
 Sources only send. They cannot read or delete what is stored, so an intruder cannot tidy up. More: [Telemetry](../layers/telemetry.md).
 
@@ -632,57 +635,57 @@ graph LR
       subgraph group1 ["7. Intent"]
         style group1 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        46[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 46 fill:#162436,stroke:#0f1925,color:#ffffff
-        47["<div style='font-weight: bold'>Intent exporter</div><div style='font-size: 70%; margin-top: 0px'>[Container: Rust, not written yet]</div><div style='font-size: 80%; margin-top:10px'>Turns saved network intent<br />into a reviewable, fixed<br />version.</div>"]
-        style 47 fill:#0f766e,stroke:#0a524d,color:#ffffff
-        51[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
-        style 51 fill:#162436,stroke:#0f1925,color:#ffffff
-        52["<div style='font-weight: bold'>Artefact registry</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo packages]</div><div style='font-size: 80%; margin-top:10px'>Holds signed images and<br />policy bundles.</div>"]
-        style 52 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        53["<div style='font-weight: bold'>Build and test runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Check proposed changes and<br />build artefacts. Cannot<br />deploy.</div>"]
+        47[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+        style 47 fill:#162436,stroke:#0f1925,color:#ffffff
+        48["<div style='font-weight: bold'>Intent exporter</div><div style='font-size: 70%; margin-top: 0px'>[Container: Rust, not written yet]</div><div style='font-size: 80%; margin-top:10px'>Turns saved network intent<br />into a reviewable, fixed<br />version.</div>"]
+        style 48 fill:#0f766e,stroke:#0a524d,color:#ffffff
+        52[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
+        style 52 fill:#162436,stroke:#0f1925,color:#ffffff
+        53["<div style='font-weight: bold'>Artefact registry</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo packages]</div><div style='font-size: 80%; margin-top:10px'>Holds signed images and<br />policy bundles.</div>"]
         style 53 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        54["<div style='font-weight: bold'>Deploy runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Apply approved versions to<br />devices and clouds. Run no<br />unreviewed code.</div>"]
+        54["<div style='font-weight: bold'>Build and test runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Check proposed changes and<br />build artefacts. Cannot<br />deploy.</div>"]
         style 54 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        55["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
+        55["<div style='font-weight: bold'>Deploy runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Apply approved versions to<br />devices and clouds. Run no<br />unreviewed code.</div>"]
         style 55 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        56["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
+        56["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
         style 56 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        57["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
+        57["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
         style 57 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        58["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
+        58["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
         style 58 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        59["<div style='font-weight: bold'>Temporary seed</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo, Forgejo Runner, OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Builds and signs the first<br />images outside the zones, and<br />is then destroyed.</div>"]
+        59["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
         style 59 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        60["<div style='font-weight: bold'>Resilience tests</div><div style='font-size: 70%; margin-top: 0px'>[Container: Atomic Red Team, Chaos Mesh]</div><div style='font-size: 80%; margin-top:10px'>Try known techniques and<br />remove parts. Test<br />environment only.</div>"]
+        60["<div style='font-weight: bold'>Temporary seed</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo, Forgejo Runner, OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Builds and signs the first<br />images outside the zones, and<br />is then destroyed.</div>"]
         style 60 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        61["<div style='font-weight: bold'>Autonomous attacker</div><div style='font-size: 70%; margin-top: 0px'>[Container: ARTEX, Strix]</div><div style='font-size: 80%; margin-top:10px'>Looks for ways in that nobody<br />listed. Closed range only.</div>"]
+        61["<div style='font-weight: bold'>Resilience tests</div><div style='font-size: 70%; margin-top: 0px'>[Container: Atomic Red Team, Chaos Mesh]</div><div style='font-size: 80%; margin-top:10px'>Try known techniques and<br />remove parts. Test<br />environment only.</div>"]
         style 61 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        62["<div style='font-weight: bold'>Autonomous attacker</div><div style='font-size: 70%; margin-top: 0px'>[Container: ARTEX, Strix]</div><div style='font-size: 80%; margin-top:10px'>Looks for ways in that nobody<br />listed. Closed range only.</div>"]
+        style 62 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
-    47-. "<div>Reads intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->46
-    47-. "<div>Opens a pull request in</div><div style='font-size: 70%'>[HTTPS]</div>" .->51
-    51-. "<div>Hands proposed changes to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->53
-    53-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->55
-    53-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->52
-    51-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->54
-    54-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->56
-    54-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->57
-    56-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    46-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    57-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
-    58-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->52
-    59-. "<div>Hands over all definitions,<br />with their history, to</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->51
-    58-. "<div>Schedules</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->60
-    57-. "<div>Creates and destroys the host<br />of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->61
-    60-. "<div>Attacks a test copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
-    61-. "<div>Attacks an invented copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
-    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
-    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->51
-    3-. "<div>Approves changes in</div><div style='font-size: 70%'>[HTTPS]</div>" .->51
-    46-. "<div>Notifies, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->47
+    47-. "<div>Notifies, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->48
+    48-. "<div>Reads intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->47
+    48-. "<div>Opens a pull request in</div><div style='font-size: 70%'>[HTTPS]</div>" .->52
+    52-. "<div>Hands proposed changes to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->54
+    54-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->56
+    54-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->53
+    52-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->55
+    55-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->57
+    55-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->58
+    57-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    47-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    58-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
+    59-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->53
+    60-. "<div>Hands over all definitions,<br />with their history, to</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->52
+    59-. "<div>Schedules</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->61
+    58-. "<div>Creates and destroys the host<br />of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->62
+    61-. "<div>Attacks a test copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
+    62-. "<div>Attacks an invented copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
+    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->47
+    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->52
+    3-. "<div>Approves changes in</div><div style='font-size: 70%'>[HTTPS]</div>" .->52
 
   end
 ```
@@ -818,79 +821,82 @@ graph LR
         style 42 fill:#1d4ed8,stroke:#143697,color:#ffffff
         43["<div style='font-weight: bold'>Event correlation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Wazuh]</div><div style='font-size: 80%; margin-top:10px'>Joins security events into<br />one story, where needed.</div>"]
         style 43 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        44["<div style='font-weight: bold'>Alert delivery</div><div style='font-size: 70%; margin-top: 0px'>[Container: Mattermost]</div><div style='font-size: 80%; margin-top:10px'>Brings alerts to people.</div>"]
+        44["<div style='font-weight: bold'>Alert push</div><div style='font-size: 70%; margin-top: 0px'>[Container: ntfy, own server]</div><div style='font-size: 80%; margin-top:10px'>Shows alerts on the phones of<br />people.</div>"]
         style 44 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        45["<div style='font-weight: bold'>Backup store</div><div style='font-size: 70%; margin-top: 0px'>[Container: restic, append-only]</div><div style='font-size: 80%; margin-top:10px'>Accepts new copies, and lets<br />no sender delete old ones.</div>"]
+        45["<div style='font-weight: bold'>Team messages</div><div style='font-size: 70%; margin-top: 0px'>[Container: Mattermost]</div><div style='font-size: 80%; margin-top:10px'>Brings correlated alerts and<br />approvals to people.</div>"]
         style 45 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        46["<div style='font-weight: bold'>Backup store</div><div style='font-size: 70%; margin-top: 0px'>[Container: restic, append-only]</div><div style='font-size: 80%; margin-top:10px'>Accepts new copies, and lets<br />no sender delete old ones.</div>"]
+        style 46 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
       subgraph group7 ["7. Intent"]
         style group7 fill:#ffffff,stroke:#475569,color:#475569,stroke-dasharray:5
 
-        46[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-        style 46 fill:#162436,stroke:#0f1925,color:#ffffff
-        47["<div style='font-weight: bold'>Intent exporter</div><div style='font-size: 70%; margin-top: 0px'>[Container: Rust, not written yet]</div><div style='font-size: 80%; margin-top:10px'>Turns saved network intent<br />into a reviewable, fixed<br />version.</div>"]
-        style 47 fill:#0f766e,stroke:#0a524d,color:#ffffff
-        51[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
-        style 51 fill:#162436,stroke:#0f1925,color:#ffffff
-        52["<div style='font-weight: bold'>Artefact registry</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo packages]</div><div style='font-size: 80%; margin-top:10px'>Holds signed images and<br />policy bundles.</div>"]
-        style 52 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        53["<div style='font-weight: bold'>Build and test runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Check proposed changes and<br />build artefacts. Cannot<br />deploy.</div>"]
+        47[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+        style 47 fill:#162436,stroke:#0f1925,color:#ffffff
+        48["<div style='font-weight: bold'>Intent exporter</div><div style='font-size: 70%; margin-top: 0px'>[Container: Rust, not written yet]</div><div style='font-size: 80%; margin-top:10px'>Turns saved network intent<br />into a reviewable, fixed<br />version.</div>"]
+        style 48 fill:#0f766e,stroke:#0a524d,color:#ffffff
+        52[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
+        style 52 fill:#162436,stroke:#0f1925,color:#ffffff
+        53["<div style='font-weight: bold'>Artefact registry</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo packages]</div><div style='font-size: 80%; margin-top:10px'>Holds signed images and<br />policy bundles.</div>"]
         style 53 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        54["<div style='font-weight: bold'>Deploy runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Apply approved versions to<br />devices and clouds. Run no<br />unreviewed code.</div>"]
+        54["<div style='font-weight: bold'>Build and test runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Check proposed changes and<br />build artefacts. Cannot<br />deploy.</div>"]
         style 54 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        55["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
+        55["<div style='font-weight: bold'>Deploy runners</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo Runner]</div><div style='font-size: 80%; margin-top:10px'>Apply approved versions to<br />devices and clouds. Run no<br />unreviewed code.</div>"]
         style 55 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        56["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
+        56["<div style='font-weight: bold'>Network validation</div><div style='font-size: 70%; margin-top: 0px'>[Container: Batfish]</div><div style='font-size: 80%; margin-top:10px'>Checks reachability and<br />shadowed rules before<br />deployment.</div>"]
         style 56 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        57["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
+        57["<div style='font-weight: bold'>Host and device deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Ansible]</div><div style='font-size: 80%; margin-top:10px'>Applies configuration to<br />devices, and to hosts without<br />Kairos.</div>"]
         style 57 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        58["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
+        58["<div style='font-weight: bold'>Cloud deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTofu]</div><div style='font-size: 80%; margin-top:10px'>Applies cloud networks,<br />security groups and virtual<br />machines.</div>"]
         style 58 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        59["<div style='font-weight: bold'>Temporary seed</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo, Forgejo Runner, OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Builds and signs the first<br />images outside the zones, and<br />is then destroyed.</div>"]
+        59["<div style='font-weight: bold'>Cluster deployment</div><div style='font-size: 70%; margin-top: 0px'>[Container: Flux]</div><div style='font-size: 80%; margin-top:10px'>Pulls signed policy into its<br />own cluster and corrects<br />drift.</div>"]
         style 59 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        60["<div style='font-weight: bold'>Resilience tests</div><div style='font-size: 70%; margin-top: 0px'>[Container: Atomic Red Team, Chaos Mesh]</div><div style='font-size: 80%; margin-top:10px'>Try known techniques and<br />remove parts. Test<br />environment only.</div>"]
+        60["<div style='font-weight: bold'>Temporary seed</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo, Forgejo Runner, OpenBao]</div><div style='font-size: 80%; margin-top:10px'>Builds and signs the first<br />images outside the zones, and<br />is then destroyed.</div>"]
         style 60 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        61["<div style='font-weight: bold'>Autonomous attacker</div><div style='font-size: 70%; margin-top: 0px'>[Container: ARTEX, Strix]</div><div style='font-size: 80%; margin-top:10px'>Looks for ways in that nobody<br />listed. Closed range only.</div>"]
+        61["<div style='font-weight: bold'>Resilience tests</div><div style='font-size: 70%; margin-top: 0px'>[Container: Atomic Red Team, Chaos Mesh]</div><div style='font-size: 80%; margin-top:10px'>Try known techniques and<br />remove parts. Test<br />environment only.</div>"]
         style 61 fill:#1d4ed8,stroke:#143697,color:#ffffff
+        62["<div style='font-weight: bold'>Autonomous attacker</div><div style='font-size: 70%; margin-top: 0px'>[Container: ARTEX, Strix]</div><div style='font-size: 80%; margin-top:10px'>Looks for ways in that nobody<br />listed. Closed range only.</div>"]
+        style 62 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
     end
 
-    47-. "<div>Reads intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->46
-    47-. "<div>Opens a pull request in</div><div style='font-size: 70%'>[HTTPS]</div>" .->51
-    51-. "<div>Hands proposed changes to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->53
-    53-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->28
-    53-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->55
-    53-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->52
+    47-. "<div>Notifies, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->48
+    48-. "<div>Reads intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->47
+    48-. "<div>Opens a pull request in</div><div style='font-size: 70%'>[HTTPS]</div>" .->52
+    52-. "<div>Hands proposed changes to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->54
+    54-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->28
+    54-. "<div>Tests rendered configuration<br />with</div><div style='font-size: 70%'>[API]</div>" .->56
+    54-. "<div>Stores signed artefacts in</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->53
     28-. "<div>Asks for signatures from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    51-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->54
-    54-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    54-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->56
-    54-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->57
-    46-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
-    53-. "<div>Builds</div><div style='font-size: 70%'>[OCI image]</div>" .->31
-    57-. "<div>Creates virtual machines from</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->31
-    56-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    46-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
-    57-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
-    58-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->52
-    58-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->27
-    58-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->30
-    58-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->29
-    58-. "<div>Applies routes and WAF rules<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
-    58-. "<div>Applies the service allowlist<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
-    58-. "<div>Applies HTTP rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->25
-    58-. "<div>Applies allowed destinations<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->13
-    58-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->26
-    58-. "<div>Applies workload<br />registrations to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->16
-    58-. "<div>Upgrades cluster nodes to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->31
-    59-. "<div>Builds and signs the first<br />version of</div><div style='font-size: 70%'>[OCI image]</div>" .->31
-    59-. "<div>Hands over all definitions,<br />with their history, to</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->51
-    58-. "<div>Schedules</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->60
-    57-. "<div>Creates and destroys the host<br />of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->61
-    60-. "<div>Attacks a test copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
-    61-. "<div>Attacks an invented copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
+    52-. "<div>Hands approved versions to</div><div style='font-size: 70%'>[HTTPS, polled by the runner]</div>" .->55
+    55-. "<div>Gets short-lived credentials<br />from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
+    55-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->57
+    55-. "<div>Runs</div><div style='font-size: 70%'>[CLI]</div>" .->58
+    47-. "<div>Reads device credentials at<br />run time from</div><div style='font-size: 70%'>[HTTPS]</div>" .->18
+    54-. "<div>Builds</div><div style='font-size: 70%'>[OCI image]</div>" .->31
+    58-. "<div>Creates virtual machines from</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->31
+    57-. "<div>Configures</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    47-. "<div>Compares intended with actual<br />configuration of</div><div style='font-size: 70%'>[SSH, NETCONF]</div>" .->6
+    58-. "<div>Provisions</div><div style='font-size: 70%'>[Cloud APIs]</div>" .->7
+    59-. "<div>Pulls and verifies signed<br />policy from</div><div style='font-size: 70%'>[OCI, HTTPS]</div>" .->53
+    59-. "<div>Applies network policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->27
+    59-. "<div>Applies runtime policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->30
+    59-. "<div>Applies admission policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->29
+    59-. "<div>Applies routes and WAF rules<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->10
+    59-. "<div>Applies the service allowlist<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->19
+    59-. "<div>Applies HTTP rules to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->25
+    59-. "<div>Applies allowed destinations<br />to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->13
+    59-. "<div>Applies request policy to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->26
+    59-. "<div>Applies workload<br />registrations to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->16
+    59-. "<div>Upgrades cluster nodes to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->31
+    60-. "<div>Builds and signs the first<br />version of</div><div style='font-size: 70%'>[OCI image]</div>" .->31
+    60-. "<div>Hands over all definitions,<br />with their history, to</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->52
+    59-. "<div>Schedules</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->61
+    58-. "<div>Creates and destroys the host<br />of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->62
+    61-. "<div>Attacks a test copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
+    62-. "<div>Attacks an invented copy of</div><div style='font-size: 70%'>[Various]</div>" .->5
     33-. "<div>Reads flows from</div><div style='font-size: 70%'>[gRPC]</div>" .->27
     33-. "<div>Writes flows for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
     30-. "<div>Writes events for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
@@ -907,7 +913,7 @@ graph LR
     34-. "<div>Passes logs and metrics to</div><div style='font-size: 70%'>[OTLP, local]</div>" .->35
     35-. "<div>Sends logs and metrics to</div><div style='font-size: 70%'>[OTLP, mTLS]</div>" .->36
     36-. "<div>Passes accepted events to</div><div style='font-size: 70%'>[OTLP, local]</div>" .->37
-    57-. "<div>Creates the machine and<br />places the certificate of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->36
+    58-. "<div>Creates the machine and<br />places the certificate of</div><div style='font-size: 70%'>[Cloud or hypervisor API]</div>" .->36
     37-. "<div>Writes metrics to</div><div style='font-size: 70%'>[OTLP, HTTPS]</div>" .->38
     37-. "<div>Writes logs and events to</div><div style='font-size: 70%'>[OTLP, HTTPS]</div>" .->39
     37-. "<div>Hands security events to</div><div style='font-size: 70%'>[JSON, local file]</div>" .->43
@@ -917,18 +923,20 @@ graph LR
     40-. "<div>Queries</div><div style='font-size: 70%'>[HTTPS]</div>" .->39
     40-. "<div>Reports alerts to</div><div style='font-size: 70%'>[HTTP, local]</div>" .->41
     41-. "<div>Sends alerts to</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->44
-    58-. "<div>Applies configuration to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->34
-    58-. "<div>Applies configuration to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->35
-    43-. "<div>Sends alerts to</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->44
-    46-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->45
-    18-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->45
-    51-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->45
+    44-. "<div>Asks to wake iPhones through,<br />without the text</div><div style='font-size: 70%'>[HTTPS]</div>" .->13
+    59-. "<div>Applies configuration to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->34
+    59-. "<div>Applies configuration to</div><div style='font-size: 70%'>[Kubernetes API]</div>" .->35
+    43-. "<div>Sends alerts to</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->45
+    47-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
+    18-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
+    52-. "<div>Sends copies to</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
     1-. "<div>Uses applications through</div><div style='font-size: 70%'>[HTTPS]</div>" .->10
     2-. "<div>Connects through</div><div style='font-size: 70%'>[WireGuard]</div>" .->12
-    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
-    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->51
-    3-. "<div>Approves changes in</div><div style='font-size: 70%'>[HTTPS]</div>" .->51
+    2-. "<div>Changes network intent in</div><div style='font-size: 70%'>[HTTPS]</div>" .->47
+    2-. "<div>Changes policy in</div><div style='font-size: 70%'>[Git, HTTPS]</div>" .->52
+    3-. "<div>Approves changes in</div><div style='font-size: 70%'>[HTTPS]</div>" .->52
     44-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
+    45-. "<div>Notifies</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
     5-. "<div>Call the outside through</div><div style='font-size: 70%'>[HTTP, local]</div>" .->19
     5-. "<div>Call services in the same<br />cluster through</div><div style='font-size: 70%'>[HTTP]</div>" .->25
     32-. "<div>Receives mirrored traffic<br />from</div><div style='font-size: 70%'>[Port mirror]</div>" .->6
@@ -953,10 +961,9 @@ graph LR
     19-. "<div>Sends outbound calls through</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->13
     13-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
     14-. "<div>Admits clients on</div><div style='font-size: 70%'>[RADIUS]</div>" .->6
-    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->46
-    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->51
+    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->47
+    12-. "<div>Gives administrators access<br />to</div><div style='font-size: 70%'>[WireGuard]</div>" .->52
     12-. "<div>Verifies administrators with</div><div style='font-size: 70%'>[OIDC]</div>" .->11
-    46-. "<div>Notifies, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->47
 
   end
 ```
@@ -1048,28 +1055,28 @@ graph LR
     subgraph 9 ["KINETIC"]
       style 9 fill:#ffffff,stroke:#143697,color:#143697
 
-      subgraph 47 ["Intent exporter"]
-        style 47 fill:#ffffff,stroke:#0a524d,color:#0a524d
+      subgraph 48 ["Intent exporter"]
+        style 48 fill:#ffffff,stroke:#0a524d,color:#0a524d
 
-        48["<div style='font-weight: bold'>Reader</div><div style='font-size: 70%; margin-top: 0px'>[Component: Rust]</div><div style='font-size: 80%; margin-top:10px'>Reads the intent and<br />generated rules from<br />Nautobot.</div>"]
-        style 48 fill:#0f766e,stroke:#0a524d,color:#ffffff
-        49["<div style='font-weight: bold'>Rule checker</div><div style='font-size: 70%; margin-top: 0px'>[Component: Rust]</div><div style='font-size: 80%; margin-top:10px'>Refuses rules without an<br />owner or a reason.</div>"]
+        49["<div style='font-weight: bold'>Reader</div><div style='font-size: 70%; margin-top: 0px'>[Component: Rust]</div><div style='font-size: 80%; margin-top:10px'>Reads the intent and<br />generated rules from<br />Nautobot.</div>"]
         style 49 fill:#0f766e,stroke:#0a524d,color:#ffffff
-        50["<div style='font-weight: bold'>Proposer</div><div style='font-size: 70%; margin-top: 0px'>[Component: Rust]</div><div style='font-size: 80%; margin-top:10px'>Writes a fixed version and<br />opens a pull request.</div>"]
+        50["<div style='font-weight: bold'>Rule checker</div><div style='font-size: 70%; margin-top: 0px'>[Component: Rust]</div><div style='font-size: 80%; margin-top:10px'>Refuses rules without an<br />owner or a reason.</div>"]
         style 50 fill:#0f766e,stroke:#0a524d,color:#ffffff
+        51["<div style='font-weight: bold'>Proposer</div><div style='font-size: 70%; margin-top: 0px'>[Component: Rust]</div><div style='font-size: 80%; margin-top:10px'>Writes a fixed version and<br />opens a pull request.</div>"]
+        style 51 fill:#0f766e,stroke:#0a524d,color:#ffffff
       end
 
-      46[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
-      style 46 fill:#162436,stroke:#0f1925,color:#ffffff
-      51[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
-      style 51 fill:#162436,stroke:#0f1925,color:#ffffff
+      47[("<div style='font-weight: bold'>Network source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Nautobot, Firewall Models, Golden Config]</div><div style='font-size: 80%; margin-top:10px'>Owns sites, devices, prefixes<br />and L4 firewall intent, and<br />reports drift.</div>")]
+      style 47 fill:#162436,stroke:#0f1925,color:#ffffff
+      52[("<div style='font-weight: bold'>Policy source of truth</div><div style='font-size: 70%; margin-top: 0px'>[Container: Forgejo]</div><div style='font-size: 80%; margin-top:10px'>Owns all policy and code that<br />Nautobot does not, and<br />records approvals.</div>")]
+      style 52 fill:#162436,stroke:#0f1925,color:#ffffff
     end
 
-    48-. "<div>Reads intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->46
-    48-. "<div>Passes intent to</div><div style='font-size: 70%'>[In process]</div>" .->49
-    49-. "<div>Passes checked intent to</div><div style='font-size: 70%'>[In process]</div>" .->50
-    50-. "<div>Opens a pull request in</div><div style='font-size: 70%'>[HTTPS]</div>" .->51
-    46-. "<div>Notifies, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->48
+    49-. "<div>Reads intent from</div><div style='font-size: 70%'>[REST or GraphQL]</div>" .->47
+    49-. "<div>Passes intent to</div><div style='font-size: 70%'>[In process]</div>" .->50
+    50-. "<div>Passes checked intent to</div><div style='font-size: 70%'>[In process]</div>" .->51
+    51-. "<div>Opens a pull request in</div><div style='font-size: 70%'>[HTTPS]</div>" .->52
+    47-. "<div>Notifies, when intent changes</div><div style='font-size: 70%'>[Webhook, HTTPS]</div>" .->49
 
   end
 ```

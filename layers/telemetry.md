@@ -35,10 +35,11 @@ Tell a person quickly when a layer fails, and make recovery possible.
 |  | [VictoriaMetrics](https://victoriametrics.com/) | Stores metrics ([ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)) | Apache-2.0. **Open core, see limits** | Added |
 |  | [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) | Stores logs and events, and by default lets nobody delete them (ADR-0019) | Apache-2.0. **Open core, see limits** | Added |
 |  | [vmalert](https://docs.victoriametrics.com/victoriametrics/vmalert/) | Asks both stores the questions in the alert rules. Part of VictoriaMetrics ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)) | Apache-2.0. **Open core, see limits** | Added |
-|  | [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) | Groups alerts, drops repeats, and sends them to Mattermost (ADR-0027) | Apache-2.0 | Added |
+|  | [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) | Groups alerts, drops repeats, and passes them to ntfy (ADR-0027) | Apache-2.0 | Added |
+|  | [ntfy](https://ntfy.sh/) | Shows alerts on phones and computers, from a server of our own (ADR-0027) | Apache-2.0 or GPL-2.0 | Added |
 | <a href="https://perses.dev/"><img src="../assets/logos/perses.svg" alt="Perses logo" height="32"></a> | [Perses](https://perses.dev/) | Reads both stores, and shows people dashboards. Raises no alerts (ADR-0027) | Apache-2.0 | Added |
 | <a href="https://wazuh.com/"><img src="../assets/logos/wazuh.svg" alt="Wazuh logo" height="32"></a> | [Wazuh](https://wazuh.com/) | Correlates security events, when alert rules are not enough | GPL-2.0; AGPL-3.0-or-later for the engine | Added |
-|  | [Mattermost](https://mattermost.com/) | Delivers alerts and approvals to people | **Mixed, see limits.** Source AGPL-3.0, enterprise parts not open source | Initial |
+|  | [Mattermost](https://mattermost.com/) | Delivers approvals, and Wazuh's alerts, to people | **Mixed, see limits.** Source AGPL-3.0, enterprise parts not open source | Initial |
 |  | [restic](https://restic.net/) | Backups, with one copy that production credentials cannot delete, in a store that only accepts additions | BSD-2-Clause | Added |
 
 The [project list](README.md) explains the columns and why some logos are missing.
@@ -57,15 +58,15 @@ flowchart LR
     G --> L["Events<br/>VictoriaLogs"] --> A
     M --> D["Show<br/>Perses"]
     L --> D
-    G -. "when needed" .-> W["Correlate<br/>Wazuh"]
-    A --> R["Group and send<br/>Alertmanager"] --> P["A person<br/>through Mattermost"]
+    G -. "when needed" .-> W["Correlate<br/>Wazuh"] -.-> T["Tell the team<br/>Mattermost"]
+    A --> R["Group and send<br/>Alertmanager"] --> N["Reach the phone<br/>ntfy"] --> P["A person"]
     D -.-> P
-    W -.-> P
+    T -.-> P
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
     class S n
-    class C,E,G,M,L,A,R,D,W k
+    class C,E,G,M,L,A,R,D,W,N,T k
     class P h
 ```
 
@@ -99,7 +100,7 @@ None is implemented or tested yet.
 | The connection to the Telemetry zone breaks | Collectors keep a queue on disk. When the disk is full, new events are lost |
 | VictoriaLogs or VictoriaMetrics is down | The gateway keeps a queue. Perses shows nothing from that store, and vmalert raises no alert from it |
 | Perses is down | Nobody sees dashboards. **Alerts still go out** |
-| vmalert or Alertmanager is down | Dashboards work, but nobody is warned. The watcher outside the environment notices that alerts have stopped |
+| vmalert, Alertmanager or ntfy is down | Dashboards work, but nobody is warned. The watcher outside the environment notices that alerts have stopped |
 | A backup fails | Alert the same day |
 
 ## Limits
@@ -108,6 +109,7 @@ None is implemented or tested yet.
 - An address match alone is a weak signal. Correlate before blocking automatically.
 - **VictoriaMetrics and VictoriaLogs are open core.** What we use is under Apache-2.0. Long-term support releases and mutual TLS at the stores are only in the paid Enterprise edition, so follow the regular releases and keep the stores behind the gateway.
 - **Perses is young.** It is a sandbox project of the CNCF, and its versions begin with 0. It finishes a sign-in by calling Keycloak, which this zone may not do. ADR-0027 names what to try.
+- **An alert on an iPhone needs ntfy.sh** to wake the phone. It learns that something happened, but not what. ntfy has no confirmation that somebody read the alert (ADR-0027).
 - Several Collector components that the design needs are still beta or alpha. ADR-0018 lists them.
 - The log store does not protect against a person who controls its machine. A protected copy of the logs is not designed yet.
 - Mattermost is open core. Its source is under AGPL-3.0, but the enterprise directories are under a source-available licence that is not open source. Principle P7 is met only by a build without them, so it needs its own ADR or a replacement.

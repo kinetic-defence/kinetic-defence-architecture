@@ -27,7 +27,7 @@ A **joint** is a place where one product must understand another. Most products 
 
 ## The short answer
 
-**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 50 joints in documentation, and tried eight of them on throwaway machines.
+**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 51 joints in documentation, and tried eight of them on throwaway machines.
 
 1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test six more joints before building on them.** The [runway](07-runway.md) says when.
 2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
@@ -52,7 +52,7 @@ In the tables, "A → B" means that A opens the connection. "Proof" answers ques
 | State | Joints | Meaning | What to do |
 | :-- | :-- | :-- | :-- |
 | Built in | 10 | The products are made to work together, and document it | Switch it on |
-| Configure | 30 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
+| Configure | 31 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
 | **Test first** | 6 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
 | **Own code** | 3 | No product does it in a way that our rules allow | Write a small Rust program |
 | **Fails** | 1 | Tried, and it does not work as designed | Use the answer that is named |
@@ -120,7 +120,8 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | J33 | Perses → VictoriaMetrics, VictoriaLogs | Queries | Read-only account | Plug-ins that come with Perses. The supplier of the stores documents both, for [metrics](https://docs.victoriametrics.com/victoriametrics/integrations/perses/) and [logs](https://docs.victoriametrics.com/victorialogs/integrations/perses/) ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)) | Configure |
 | J49 | vmalert → VictoriaMetrics, VictoriaLogs | Questions of the alert rules, state of the alerts | Read-only account, and one that writes the state | [One copy for each store](https://docs.victoriametrics.com/victorialogs/vmalert/) | Configure |
 | J50 | vmalert → Alertmanager | Alerts | Same machine | [Made to work together](https://docs.victoriametrics.com/victoriametrics/vmalert/) | Built in |
-| J34 | Alertmanager → Mattermost | Alerts | Secret address | [Alertmanager has settings for Mattermost](https://prometheus.io/docs/alerting/latest/configuration/#mattermost_config) | Configure |
+| J34 | Alertmanager → ntfy | Alerts | Token that may only write | Webhook. [ntfy has a template for Alertmanager](https://docs.ntfy.sh/publish/#pre-defined-templates) | Configure |
+| J51 | ntfy → Outbound proxy | A call that wakes an iPhone, without the text of the alert | None: the outbound proxy lets only ntfy.sh through | [Documented by ntfy](https://docs.ntfy.sh/config/#ios-instant-notifications). Not needed for Android | Configure |
 | J35 | Telemetry gateway → Wazuh | Security events | Same machine | JSON file. [Wazuh 5 needs new decoders](https://documentation.wazuh.com/current/release-notes/release-5-0-0.html). Optional | **Test first** |
 | J36 | OpenBao → Backup store | Encrypted copies | Add-only account | Snapshot, then restic | Configure |
 | J37 | Nautobot, Forgejo → Backup store | Copies | Add-only account | Export, then restic | Configure |
