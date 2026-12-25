@@ -8,7 +8,7 @@
 
 This repository holds the architecture: principles, requirements, decisions, C4 model and risks. It contains no deployment code.
 
-**Status:** first draft of a target design, 24 December 2026. The maintainer has decided on all 25 ADRs: 23 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built. Some connections were [tried on throwaway machines](arc42/08-integration.md#what-the-first-test-showed).
+**Status:** first draft of a target design, 25 December 2026. The maintainer has decided on all 26 ADRs: 24 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built. Some connections were [tried on throwaway machines](arc42/08-integration.md#what-the-first-test-showed).
 
 ## Principles
 
@@ -26,7 +26,7 @@ The maintainer has confirmed all projects. No project has been deployed or teste
 
 | | Layer | | Projects |
 | :-: | :-- | :-- | :-- |
-| **K** | [Kernel](layers/kernel.md) | <a href="https://trivy.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/trivy-dark.svg"><img src="assets/logos/trivy.svg" alt="Trivy logo" height="32"></picture></a> <a href="https://www.sigstore.dev/"><img src="assets/logos/cosign.svg" alt="cosign logo" height="32"></a> <a href="https://kyverno.io/"><img src="assets/logos/kyverno.svg" alt="Kyverno logo" height="32"></a> <a href="https://tetragon.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tetragon-dark.svg"><img src="assets/logos/tetragon.svg" alt="Tetragon logo" height="32"></picture></a> <a href="https://kairos.io/"><img src="assets/logos/kairos.svg" alt="Kairos logo" height="32"></a> | Gitleaks, Trivy, cosign, Kyverno, Tetragon, Kairos |
+| **K** | [Kernel](layers/kernel.md) | <a href="https://trivy.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/trivy-dark.svg"><img src="assets/logos/trivy.svg" alt="Trivy logo" height="32"></picture></a> <a href="https://www.sigstore.dev/"><img src="assets/logos/cosign.svg" alt="cosign logo" height="32"></a> <a href="https://kyverno.io/"><img src="assets/logos/kyverno.svg" alt="Kyverno logo" height="32"></a> <a href="https://tetragon.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/tetragon-dark.svg"><img src="assets/logos/tetragon.svg" alt="Tetragon logo" height="32"></picture></a> <a href="https://kairos.io/"><img src="assets/logos/kairos.svg" alt="Kairos logo" height="32"></a> | Gitleaks, Trivy, cosign, Kyverno, Tetragon, Kairos, SELinux or AppArmor |
 | **I** | [Identity](layers/identity.md) | <a href="https://spiffe.io/"><img src="assets/logos/spire.svg" alt="SPIRE logo" height="32"></a> <a href="https://openbao.org/"><img src="assets/logos/openbao.svg" alt="OpenBao logo" height="32"></a> | SPIRE, OpenBao |
 | **N** | [Network](layers/network.md) | <a href="https://cilium.io/"><img src="assets/logos/cilium.svg" alt="Cilium logo" height="32"></a> | Cilium, Calico |
 | **E** | [Edge](layers/edge.md) | <a href="https://www.envoyproxy.io/"><img src="assets/logos/envoy.svg" alt="Envoy logo" height="32"></a> <a href="https://www.keycloak.org/"><img src="assets/logos/keycloak.svg" alt="Keycloak logo" height="32"></a> | Envoy, Coraza, Keycloak, NetBird, FreeRADIUS |

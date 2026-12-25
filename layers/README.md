@@ -20,7 +20,7 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 | Layer | Projects |
 | :-- | :-- |
-| **K** [Kernel](kernel.md) (layer 5) | [Gitleaks](https://github.com/gitleaks/gitleaks), [Trivy](https://trivy.dev/), [cosign](https://www.sigstore.dev/), [Kyverno](https://kyverno.io/), [Tetragon](https://tetragon.io/), [Kairos](https://kairos.io/) |
+| **K** [Kernel](kernel.md) (layer 5) | [Gitleaks](https://github.com/gitleaks/gitleaks), [Trivy](https://trivy.dev/), [cosign](https://www.sigstore.dev/), [Kyverno](https://kyverno.io/), [Tetragon](https://tetragon.io/), [Kairos](https://kairos.io/), [SELinux](https://github.com/SELinuxProject/selinux) or [AppArmor](https://apparmor.net/) |
 | **I** [Identity](identity.md) (layer 2) | [SPIRE](https://spiffe.io/), [OpenBao](https://openbao.org/) |
 | **N** [Network](network.md) (layer 4) | [Cilium](https://cilium.io/), [Calico](https://www.tigera.io/project-calico/) |
 | **E** [Edge](edge.md) (layer 1) | [Envoy](https://www.envoyproxy.io/), [Coraza](https://coraza.io/), [Keycloak](https://www.keycloak.org/), [NetBird](https://netbird.io/), [FreeRADIUS](https://www.freeradius.org/) |
@@ -30,11 +30,11 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, Forgejo hosts Git, the pipeline and the registry, the OpenTelemetry Collector, VictoriaMetrics and VictoriaLogs carry and store telemetry, GitLab is an alternative to Forgejo, and Atomic Red Team, Chaos Mesh, ARTEX and Strix test the layers. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used.
-- **Licence.** As stated in the project's repository on 2026-12-24. All are OSI-approved, except parts of Mattermost and the paid editions of VictoriaMetrics and VictoriaLogs ([Telemetry](telemetry.md#limits)), and parts of GitLab ([Intent](intent.md#limits)).
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, Forgejo hosts Git, the pipeline and the registry, the OpenTelemetry Collector, VictoriaMetrics and VictoriaLogs carry and store telemetry, GitLab is an alternative to Forgejo, and Atomic Red Team, Chaos Mesh, ARTEX and Strix test the layers. The maintainer added SELinux and AppArmor on 2026-12-25; a host uses one of them. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used.
+- **Licence.** As stated in the project's repository on 2026-12-24, or 2026-12-25 for SELinux and AppArmor. All are OSI-approved, except parts of Mattermost and the paid editions of VictoriaMetrics and VictoriaLogs ([Telemetry](telemetry.md#limits)), and parts of GitLab ([Intent](intent.md#limits)).
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 
-## Roles filled on 24 December 2026
+## Roles filled on 24 and 25 December 2026
 
 These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project.
 
@@ -50,5 +50,6 @@ These roles had no project, or a new project was asked for. The maintainer has a
 | Alternative to Forgejo | GitLab, under conditions | [ADR-0020](../adr/0020-allow-gitlab-in-place-of-forgejo.md) | Accepted |
 | Incident response workflows | None yet. Kogito is the first candidate | [ADR-0021](../adr/0021-leave-kogito-out-until-a-response-needs-a-workflow-engine.md) | Accepted |
 | Continuous testing of every layer | Atomic Red Team, Chaos Mesh, and ARTEX with Strix in a closed range | [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | Accepted |
+| Limits on every program of a host | SELinux or AppArmor, as the distribution of the host does | [ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Accepted |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

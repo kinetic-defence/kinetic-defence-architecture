@@ -33,6 +33,7 @@ Part of the [arc42 documentation](README.md).
 | :-- | :-- |
 | Admission control | The check a Kubernetes cluster makes before it accepts a new or changed object |
 | ADR | Architecture decision record: a short note about one decision and its reasons |
+| AppArmor | A mandatory access control in the Linux kernel. Its rules name file paths. [Explained](08-concepts-explained.md#mandatory-access-control) |
 | Architectural runway | The technical foundation that later work needs, built just ahead of it. [See the runway](07-runway.md) |
 | Artefact | Anything the pipeline produces and stores, such as an image or a policy bundle |
 | Authentication | Proving who someone or something is. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
@@ -68,6 +69,7 @@ Part of the [arc42 documentation](README.md).
 | Least privilege | Giving only the rights that a task needs |
 | Log, metric, trace | A sentence about one event, a number over time, and the path of one request through several programs |
 | LSM | Linux Security Modules: the kernel's hooks for refusing an action |
+| Mandatory access control (MAC) | Fixed limits on what each program may touch, which the program cannot change, even as root. [Explained](08-concepts-explained.md#mandatory-access-control) |
 | Metadata address | An internal address in many clouds where a machine can ask for its own credentials |
 | Mutual TLS (mTLS) | An encrypted connection in which both sides prove their identity. [Explained](08-concepts-explained.md#tls-and-mutual-tls) |
 | Open core | A product whose basis is open source, while some functions are sold under another licence |
@@ -83,6 +85,7 @@ Part of the [arc42 documentation](README.md).
 | Root of trust | The part that all others believe, and that must therefore be protected most |
 | Seal | The state in which OpenBao starts: it cannot read its own data until it gets a key |
 | Seed | A small temporary system that builds the first signed images, and is then destroyed |
+| SELinux | A mandatory access control in the Linux kernel. Its rules name labels on files and programs. [Explained](08-concepts-explained.md#mandatory-access-control) |
 | Service mesh | Proxies that carry the calls between services, plus a central system that manages them. They run beside each service, or once per machine. In KINETIC it is Cilium, once per machine |
 | Shell | A program that takes typed commands. Attackers want one |
 | Source of truth | The one place that is right when two places disagree |

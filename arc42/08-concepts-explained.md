@@ -32,13 +32,14 @@ flowchart TB
     T --> W["Workload identity<br/>proof for programs"]
     S --> N["Layers 3, 4 and 7<br/>what a control can see"]
     N --> E["eBPF<br/>control inside the kernel"]
-    E --> H["Immutable hosts<br/>and signed software"]
+    E --> M["Mandatory access control<br/>fixed limits for programs"]
+    M --> H["Immutable hosts<br/>and signed software"]
     W --> P["Policy as code and GitOps<br/>how rules are changed"]
     H --> P
     P --> R["Telemetry and recovery<br/>notice, and repair"]
     R --> Q["Testing the layers<br/>does it really hold?"]
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
-    class A,B,C,S,T,W,N,E,H,P,R,Q k
+    class A,B,C,S,T,W,N,E,M,H,P,R,Q k
 ```
 
 ## Defence in depth
@@ -232,6 +233,39 @@ A **shell** is the program that takes typed commands. A web service has no reaso
 **In KINETIC:** Tetragon uses eBPF to watch and block programs, and Cilium uses it to control connections. Hubble reads what Cilium sees.
 
 **What it does not do:** it cannot protect against someone who controls the kernel itself. The host image and its signature are there for that. See the [limits of the Kernel layer](../layers/kernel.md#limits).
+
+## Mandatory access control
+
+**The problem.** Normally the owner of a file decides who may read it, and the administrator, called *root*, may do everything. A program that an attacker takes over has all the rights of the account that it runs under. If that is root, nothing is out of reach.
+
+**The idea.** Give each *program* a fixed list of what it may touch, and let the kernel enforce it. The program cannot change its own list, not even as root. That is why it is called *mandatory*. Think of a hotel key card: it opens your room and the gym, whoever holds it.
+
+```mermaid
+flowchart LR
+    W["Web service<br/>taken over,<br/>running as root"] --> K{"Kernel:<br/>is it on the list<br/>of this program?"}
+    K -- "its own web pages" --> Y["Allowed"]
+    K -- "the passwords<br/>of the host" --> N["Refused,<br/>and reported"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    class W,Y n
+    class K k
+    class N d
+```
+
+Linux has two common systems for this. They do the same job, and a host uses one of them:
+
+| | SELinux | AppArmor |
+| :-- | :-- | :-- |
+| How a rule names things | By a label on each file and program | By the path of the file |
+| Comes with | Red Hat and SUSE systems | Debian and Ubuntu |
+| Trying a rule without blocking is called | Permissive | Complain |
+
+**How it differs from Tetragon.** This control says what a program *may* do, and refuses the rest. Tetragon says what a program may *not* do, and tells us who tried. The first needs no idea of the attack. The second can be precise about it.
+
+**In KINETIC:** each host uses the one that its distribution supports, with the standard rules that come with it ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md)). The source for the comparison is [the Kubernetes documentation](https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/#policy-based-mac).
+
+**What it does not do:** it cannot protect against someone who controls the kernel. It does not limit programs that are started with full privileges. And it can be switched on without any rules, and then does nothing, so we check that it works.
 
 ## Immutable hosts and signed software
 

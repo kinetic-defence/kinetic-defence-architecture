@@ -18,7 +18,7 @@ Part of the [arc42 documentation](README.md).
 
 **You learn here:** which problem KINETIC addresses, its answer on one page, and what matters most when two wishes conflict.
 
-**Status:** first draft of a target design. The maintainer has decided on all 25 ADRs: 23 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built. Some connections were [tried on throwaway machines](08-integration.md#what-the-first-test-showed).
+**Status:** first draft of a target design. The maintainer has decided on all 26 ADRs: 24 are accepted, 0003 is superseded and 0013 is rejected. Nothing is built. Some connections were [tried on throwaway machines](08-integration.md#what-the-first-test-showed).
 
 ## 1.1 The problem
 

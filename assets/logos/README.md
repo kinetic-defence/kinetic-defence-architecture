@@ -40,7 +40,7 @@ These projects appear by name only. A logo can be added when its owner gives per
 | Mattermost | Its licence file requires prior written approval |
 | GitLab | Its [trademark guidelines](https://handbook.gitlab.com/handbook/marketing/brand-and-product-marketing/brand/brand-activation/trademark-guidelines/) do not permit it |
 | NetBird | The [press kit](https://netbird.io/press) is offered for media use |
-| Batfish, Calico, Coraza, FreeRADIUS, Gitleaks, Nautobot, restic, VictoriaMetrics, VictoriaLogs | No published logo terms found |
+| AppArmor, Batfish, Calico, Coraza, FreeRADIUS, Gitleaks, Nautobot, restic, SELinux, VictoriaMetrics, VictoriaLogs | No published logo terms found |
 
 ## Adding a logo
 

@@ -215,7 +215,7 @@ Analysts' sign-in (J44) is tested here. So is Wazuh (J35), if it is wanted.
 | :-: | :-- | :-- |
 | 1 | Is one attempt refused for every empty cell of the flow matrix, for a metadata address, and for a direct call to the outside? | NET-01, NET-03, NET-06, EDG-05 |
 | 2 | Does the edge refuse a test attack and too many requests, and has every port one owner of its HTTP rules? | EDG-03, EDG-04, NET-02 |
-| 3 | Are an unsigned image, a shell in a web service and a forbidden write refused, and does nothing new start without Kyverno? | KRN-02, KRN-03, KRN-04, KRN-09, KRN-12, KRN-13 |
+| 3 | Are an unsigned image, a shell in a web service, a forbidden write and a container without limits refused, and does nothing new start without Kyverno? | KRN-02, KRN-03, KRN-04, KRN-09 to KRN-13 |
 | 4 | Is each of these refusals in the log store, and do they continue with Nautobot, Forgejo and Flux stopped? | TEL-01, INT-09 |
 
 ### EN11. Automate network change

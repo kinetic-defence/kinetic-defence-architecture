@@ -59,7 +59,7 @@ Debt is something we know is not right yet, and must pay back.
 - The projects for the outbound proxy, Git hosting and cluster deployment are chosen from documentation, not from a trial.
 - ADRs 0002, 0009, 0012 and 0017 were accepted before the tests that they name were done here.
 - Six joints between products still need a test before anything is built on them. [How the parts connect](08-integration.md) lists them, and the [runway](07-runway.md) says when.
-- ADRs 0023 and 0024 were accepted from documentation. Neither the seed nor the telemetry road has been tried.
+- ADRs 0023, 0024 and 0026 were accepted from documentation. Neither the seed nor the telemetry road has been tried, nor SELinux or AppArmor with Kubernetes, Cilium and Tetragon.
 - Calls inside a cluster carry no certificate until Cilium's ztunnel passes the conditions in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md). Review them with each Cilium release.
 - When ztunnel is switched on, its names differ from the ones in ADR-0014, and one of the two must change.
 - SPIRE Controller Manager is labelled pre-production by its own project ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)).
@@ -67,7 +67,7 @@ Debt is something we know is not right yet, and must pay back.
 - VictoriaMetrics and VictoriaLogs keep long-term support releases and mutual TLS for their paid edition ([ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)).
 - Stored logs have no protected copy yet.
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
-- The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)).
+- The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)). The same choice decides between SELinux and AppArmor, and Kairos does not test Kubernetes under SELinux ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md)).
 - The mapping of threats to layers has not been tested. [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) says how it will be.
 - We found no independent review of the ARTEX fork, and have not reviewed its code ourselves.
 - The runner of Atomic Red Team last changed in September 2025.
