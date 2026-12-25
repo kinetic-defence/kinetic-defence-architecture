@@ -94,7 +94,7 @@
   <rect x="634" y="370" width="112" height="58" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
   <text x="690.0" y="405" font-size="14" fill="#475569" text-anchor="middle">–</text>
   <rect x="750" y="370" width="112" height="58" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
-  <text x="806.0" y="397" font-size="20" fill="#162436" font-weight="700" text-anchor="middle">1</text>
+  <text x="806.0" y="397" font-size="20" fill="#162436" font-weight="700" text-anchor="middle">2</text>
   <text x="806.0" y="416" font-size="12.5" fill="#162436" font-weight="600" text-anchor="middle">configure</text>
   <rect x="866" y="370" width="112" height="58" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
   <text x="922.0" y="397" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
@@ -140,6 +140,6 @@
   <rect x="866" y="494" width="112" height="58" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
   <text x="922.0" y="521" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
   <text x="922.0" y="540" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">test first</text>
-  <text x="28" y="592" font-size="14" fill="#475569">47 joints: 9 built in, 25 to configure, 10 to test first, 3 that need our own code. Assessed from documentation.</text>
+  <text x="28" y="592" font-size="14" fill="#475569">48 joints: 9 built in, 26 to configure, 10 to test first, 3 that need our own code. Assessed from documentation.</text>
   <text x="28" y="614" font-size="14" fill="#475569">From most to least certain: built in, configure, own code, test first.</text>
 </svg>

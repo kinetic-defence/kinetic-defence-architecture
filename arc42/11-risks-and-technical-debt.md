@@ -67,7 +67,7 @@ Debt is something we know is not right yet, and must pay back.
 - VictoriaMetrics and VictoriaLogs keep long-term support releases and mutual TLS for their paid edition ([ADR-0019](../adr/0019-store-metrics-and-logs-with-victoriametrics-and-victorialogs.md)).
 - Stored logs have no protected copy yet.
 - Mattermost is open core, so it does not fully meet principle P7 ([Telemetry](../layers/telemetry.md#limits)).
-- The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)).
+- The distribution and kernel for the Kairos hosts are not named yet, and Tetragon has not been tested on them here ([Kernel](../layers/kernel.md#limits)). The same choice decides between SELinux and AppArmor, and Kairos does not test Kubernetes under SELinux ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed).
 - The mapping of threats to layers has not been tested. [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) says how it will be.
 - We found no independent review of the ARTEX fork, and have not reviewed its code ourselves.
 - The runner of Atomic Red Team last changed in September 2025.

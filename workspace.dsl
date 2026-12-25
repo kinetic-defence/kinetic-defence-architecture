@@ -67,7 +67,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 scanners = container "Build checks" "Find secrets and vulnerabilities, and request signatures." "Gitleaks, Trivy, cosign"
                 admission = container "Admission control" "Refuses unsigned images and unsafe settings." "Kyverno"
                 tetragon = container "Runtime enforcement" "Watches and blocks processes, files and connections." "Tetragon, eBPF"
-                hosts = container "Host image" "Immutable operating system of virtual machines and cluster nodes. Replaced, not changed." "Kairos"
+                hosts = container "Host image" "Immutable operating system of virtual machines and cluster nodes. Replaced, not changed. Limits every program." "Kairos, SELinux or AppArmor"
             }
             group "6. Telemetry" {
                 zeek = container "Network sensor" "Records metadata at zone boundaries." "Zeek"
@@ -136,7 +136,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             cilium -> mesh "Hands calls with HTTP rules to" "eBPF"
             mesh -> workloads "Passes allowed calls to" "HTTP"
             admission -> workloads "Admits or refuses" "Admission webhook"
-            hosts -> workloads "Runs" "Linux"
+            hosts -> workloads "Runs and limits" "Linux, SELinux or AppArmor"
             proxy -> egress "Sends outbound calls through" "HTTPS, mTLS"
             egress -> destinations "Forwards allowed traffic to" "HTTPS"
             nac -> devices "Admits clients on" "RADIUS"
@@ -191,6 +191,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             hubble -> cilium "Reads flows from" "gRPC"
             hubble -> collector "Writes flows for" "JSON, local file"
             tetragon -> collector "Writes events for" "JSON, local file"
+            hosts -> collector "Writes refusals of SELinux or AppArmor for" "Audit log, local file"
             gateway -> collector "Writes WAF events for" "JSON, local file"
             egress -> collector "Writes refused destinations for" "JSON, local file"
             idp -> collector "Writes sign-in events for" "JSON, local file"

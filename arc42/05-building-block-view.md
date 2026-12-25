@@ -24,7 +24,7 @@ There are many parts, but only five kinds. Knowing the kind tells you most of wh
 ```mermaid
 flowchart LR
     T["<b>Sources of truth</b><br/>hold what should be<br/><br/>Nautobot, Git"] --> D["<b>Deliverers</b><br/>bring it into force<br/><br/>Flux, Ansible, OpenTofu"]
-    D --> E["<b>Enforcers</b><br/>refuse or allow<br/><br/>Envoy, OPA, Cilium,<br/>Kyverno, Tetragon, Kairos"]
+    D --> E["<b>Enforcers</b><br/>refuse or allow<br/><br/>Envoy, OPA, Cilium,<br/>Kyverno, Tetragon, Kairos,<br/>SELinux or AppArmor"]
     E --> O["<b>Observers</b><br/>record and alert<br/><br/>Zeek, Hubble, Grafana, Wazuh,<br/>OpenTelemetry Collector,<br/>VictoriaMetrics, VictoriaLogs"]
     R["<b>Roots of trust</b><br/>prove who and what is real<br/><br/>SPIRE, OpenBao, Keycloak"] --> E
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
@@ -420,7 +420,7 @@ graph LR
         style 29 fill:#1d4ed8,stroke:#143697,color:#ffffff
         30["<div style='font-weight: bold'>Runtime enforcement</div><div style='font-size: 70%; margin-top: 0px'>[Container: Tetragon, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Watches and blocks processes,<br />files and connections.</div>"]
         style 30 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        31["<div style='font-weight: bold'>Host image</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kairos]</div><div style='font-size: 80%; margin-top:10px'>Immutable operating system of<br />virtual machines and cluster<br />nodes. Replaced, not changed.</div>"]
+        31["<div style='font-weight: bold'>Host image</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kairos, SELinux or AppArmor]</div><div style='font-size: 80%; margin-top:10px'>Immutable operating system of<br />virtual machines and cluster<br />nodes. Replaced, not changed.<br />Limits every program.</div>"]
         style 31 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
@@ -453,14 +453,14 @@ graph LR
     57-. "<div>Builds and signs the first<br />version of</div><div style='font-size: 70%'>[OCI image]</div>" .->31
     30-. "<div>Watches and blocks processes<br />in</div><div style='font-size: 70%'>[eBPF]</div>" .->5
     29-. "<div>Admits or refuses</div><div style='font-size: 70%'>[Admission webhook]</div>" .->5
-    31-. "<div>Runs</div><div style='font-size: 70%'>[Linux]</div>" .->5
+    31-. "<div>Runs and limits</div><div style='font-size: 70%'>[Linux, SELinux or AppArmor]</div>" .->5
 
   end
 ```
 
 <!-- /c4:KernelLayer -->
 
-Read it as a timeline: build checks, then admission control, then runtime enforcement. The host image is the floor under all three. More: [Kernel](../layers/kernel.md).
+Read it as a timeline: build checks, then admission control, then runtime enforcement. The host image is the floor under all three. It also brings SELinux or AppArmor, which keep every program within fixed limits ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed). More: [Kernel](../layers/kernel.md).
 
 ### Telemetry
 
@@ -778,7 +778,7 @@ graph LR
         style 29 fill:#1d4ed8,stroke:#143697,color:#ffffff
         30["<div style='font-weight: bold'>Runtime enforcement</div><div style='font-size: 70%; margin-top: 0px'>[Container: Tetragon, eBPF]</div><div style='font-size: 80%; margin-top:10px'>Watches and blocks processes,<br />files and connections.</div>"]
         style 30 fill:#1d4ed8,stroke:#143697,color:#ffffff
-        31["<div style='font-weight: bold'>Host image</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kairos]</div><div style='font-size: 80%; margin-top:10px'>Immutable operating system of<br />virtual machines and cluster<br />nodes. Replaced, not changed.</div>"]
+        31["<div style='font-weight: bold'>Host image</div><div style='font-size: 70%; margin-top: 0px'>[Container: Kairos, SELinux or AppArmor]</div><div style='font-size: 80%; margin-top:10px'>Immutable operating system of<br />virtual machines and cluster<br />nodes. Replaced, not changed.<br />Limits every program.</div>"]
         style 31 fill:#1d4ed8,stroke:#143697,color:#ffffff
       end
 
@@ -880,6 +880,7 @@ graph LR
     33-. "<div>Reads flows from</div><div style='font-size: 70%'>[gRPC]</div>" .->27
     33-. "<div>Writes flows for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
     30-. "<div>Writes events for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
+    31-. "<div>Writes refusals of SELinux or<br />AppArmor for</div><div style='font-size: 70%'>[Audit log, local file]</div>" .->34
     10-. "<div>Writes WAF events for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
     13-. "<div>Writes refused destinations<br />for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
     11-. "<div>Writes sign-in events for</div><div style='font-size: 70%'>[JSON, local file]</div>" .->34
@@ -931,7 +932,7 @@ graph LR
     27-. "<div>Hands calls with HTTP rules<br />to</div><div style='font-size: 70%'>[eBPF]</div>" .->25
     25-. "<div>Passes allowed calls to</div><div style='font-size: 70%'>[HTTP]</div>" .->5
     29-. "<div>Admits or refuses</div><div style='font-size: 70%'>[Admission webhook]</div>" .->5
-    31-. "<div>Runs</div><div style='font-size: 70%'>[Linux]</div>" .->5
+    31-. "<div>Runs and limits</div><div style='font-size: 70%'>[Linux, SELinux or AppArmor]</div>" .->5
     19-. "<div>Sends outbound calls through</div><div style='font-size: 70%'>[HTTPS, mTLS]</div>" .->13
     13-. "<div>Forwards allowed traffic to</div><div style='font-size: 70%'>[HTTPS]</div>" .->8
     14-. "<div>Admits clients on</div><div style='font-size: 70%'>[RADIUS]</div>" .->6

@@ -54,7 +54,7 @@ sequenceDiagram
 | 4. The proxy asks OPA | May Anna do this, to this item? | Refused, with a reason in the log |
 | 5. The application answers | – | – |
 
-Three more controls act **without being asked**, so they are not in the diagram. Cilium lets only listed callers connect to this service. Tetragon watches what the application does. Kyverno checked its image before it started.
+Four more controls act **without being asked**, so they are not in the diagram. Cilium lets only listed callers connect to this service. Tetragon watches what the application does. SELinux or AppArmor keeps it within fixed limits. Kyverno checked its image before it started.
 
 ### When that service calls another one
 

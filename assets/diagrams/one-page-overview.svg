@@ -65,9 +65,9 @@
   <text x="688" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
   <text x="688" y="359" font-size="13" fill="#475569">Harmful program on</text>
   <text x="688" y="376.55" font-size="13" fill="#475569">the inside</text>
-  <text x="688" y="400" font-size="12.5" fill="#162436">Trivy, cosign,</text>
+  <text x="688" y="400" font-size="12.5" fill="#162436">Trivy, cosign, Kairos,</text>
   <text x="688" y="416.875" font-size="12.5" fill="#162436">Kyverno, Tetragon,</text>
-  <text x="688" y="433.75" font-size="12.5" fill="#162436">Kairos</text>
+  <text x="688" y="433.75" font-size="12.5" fill="#162436">SELinux or AppArmor</text>
   <path d="M751 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <path d="M836 331H862" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <rect x="866" y="268" width="106" height="126" rx="8" fill="#475569" stroke="#475569" stroke-width="1.5"/>

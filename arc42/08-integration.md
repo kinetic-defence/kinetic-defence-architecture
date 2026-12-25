@@ -27,7 +27,7 @@ A **joint** is a place where one product must understand another. Most products 
 
 ## The short answer
 
-**The chosen products fit together, and no accepted decision has to be reversed.** Four need an addition. We looked at 47 joints in documentation; none has been tried here.
+**The chosen products fit together, and no accepted decision has to be reversed.** Four need an addition. We looked at 48 joints in documentation; none has been tried here.
 
 1. **Test ten joints before building on them.** The [runway](07-runway.md) says when each is tested. Four of the ten depend on one question: can every reader check the same signature ([finding 1](#1-one-signature-has-four-readers))?
 2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
@@ -52,7 +52,7 @@ In the tables, "A → B" means that A opens the connection. "Proof" answers ques
 | State | Joints | Meaning | What to do |
 | :-- | :-- | :-- | :-- |
 | Built in | 9 | The products are made to work together, and document it | Switch it on |
-| Configure | 25 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
+| Configure | 26 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
 | **Test first** | 10 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
 | **Own code** | 3 | No product does it in a way that our rules allow | Write a small Rust program |
 
@@ -110,6 +110,7 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J26 | Tetragon → Collector | Events | Same machine | [JSON file](https://tetragon.io/docs/concepts/events/) | Configure |
 | J27 | Hubble → Collector | Flows | Same machine | [JSON file](https://docs.cilium.io/en/stable/observability/hubble/configuration/export/) | Configure |
+| J48 | Host (SELinux or AppArmor) → Collector | Refusals | Same machine | The [file receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver) reads the audit log ([ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md), proposed) | Configure |
 | J28 | Envoy, OPA → Collector | Refusals and decisions | Same machine | JSON file | Configure |
 | J29 | Keycloak, gateway, proxies → Collector | Sign-ins, blocked requests | Same machine | JSON file | Configure |
 | J30 | Collector on a node → Telemetry gateway | All events and metrics | On the node a SPIRE certificate, at the gateway one placed at creation | Through an Envoy at each end. See [findings 3](#3-the-telemetry-zone-cannot-fetch-an-identity) and [4](#4-the-telemetry-gateway-cannot-tell-senders-apart) | **Test first** |
