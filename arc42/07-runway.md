@@ -164,7 +164,7 @@ New zones refuse everything that is not listed from their first day. They have n
 
 For three attacks in the [threat model](08-threat-model.md), a person *is* the second barrier: password spraying, stolen tickets, and misuse of a service identity. Gate 3 is what protects against them. The time limit is not set yet. We suggest to measure first, and then to stay far below three hours.
 
-Analysts' sign-in (J44) is tested here. So is Wazuh (J35), if it is wanted.
+Gate 3 is also tried while Perses is stopped: a warning must not depend on the screens ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)). Analysts' sign-in (J44) is tested here. So is Wazuh (J35), if it is wanted.
 
 ### EN7. Count the network
 

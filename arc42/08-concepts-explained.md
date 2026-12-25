@@ -363,15 +363,19 @@ flowchart LR
     A["Many products,<br/>many formats"] --> C["<b>Collector</b><br/>gather, clean,<br/>one form"]
     C --> M["<b>Metrics store</b><br/>'refusals per minute: 40'"]
     C --> L["<b>Log store</b><br/>'10:42, shop tried<br/>to start a shell'"]
-    M --> G["Dashboards<br/>and alerts"]
+    M --> G["<b>Dashboard</b><br/>a person looks"]
     L --> G
+    M --> A2["<b>Alert rule</b><br/>'more than 20 a minute?<br/>Tell somebody'"]
+    L --> A2
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     class A n
-    class C,M,L,G k
+    class C,M,L,G,A2 k
 ```
 
 Two stores, because the questions differ. A **metric** is a number, small and quick to compare: it shows *that* something is unusual. A **log** is a sentence about one event: it shows *what* happened. **OpenTelemetry** is an open standard for the common form, so no supplier owns it ([opentelemetry.io](https://opentelemetry.io/docs/what-is-opentelemetry/)).
+
+The stores are used in two ways. A **dashboard** is a page of graphs and lists: it helps a person who is already looking. An **alert rule** is a question that a program asks again and again, such as "more than 20 refusals in a minute?". When the answer is yes, it tells somebody. KINETIC gives the two tasks to separate programs, so that a broken screen does not silence a warning.
 
 The collector also **cleans**. Programs sometimes write a password into a log by mistake. It is removed on the machine, before it travels.
 
@@ -379,7 +383,7 @@ The collector also **cleans**. Programs sometimes write a password into a log by
 
 Attackers who want a ransom also look for the backups. One copy must therefore be out of reach of every credential that production has, and restoring must be practised ([CISA's ransomware guide](https://www.cisa.gov/stopransomware/ransomware-guide) advises offline, encrypted and tested backups).
 
-**In KINETIC:** the OpenTelemetry Collector gathers, VictoriaMetrics and VictoriaLogs store, Grafana warns, and Wazuh correlates when that is not enough. restic keeps the copies. See [Telemetry](../layers/telemetry.md).
+**In KINETIC:** the OpenTelemetry Collector gathers, VictoriaMetrics and VictoriaLogs store, and Perses shows. vmalert checks the alert rules, Alertmanager groups what they find, ntfy shows it on a phone, and Wazuh correlates when that is not enough. restic keeps the copies. See [Telemetry](../layers/telemetry.md).
 
 **What it does not do:** seeing is not stopping. An alert that nobody reads has no effect.
 

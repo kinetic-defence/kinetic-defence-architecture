@@ -78,9 +78,12 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 intake = container "Telemetry gateway" "Receives accepted events, and passes them on to the stores." "OpenTelemetry Collector"
                 metrics = container "Metrics store" "Keeps numbers over time." "VictoriaMetrics"
                 logs = container "Log store" "Keeps every event, and lets no sender or reader delete one." "VictoriaLogs"
-                dashboards = container "Dashboards and alerts" "Reads both stores, draws dashboards and raises alerts." "Grafana"
+                rules = container "Alert rules" "Asks both stores the questions in the alert rules, and reports what is wrong." "vmalert"
+                router = container "Alert routing" "Groups alerts, drops repeats and chooses who is told." "Alertmanager"
+                dashboards = container "Dashboards" "Reads both stores and draws dashboards. Raises no alerts." "Perses"
                 siem = container "Event correlation" "Joins security events into one story, where needed." "Wazuh"
-                chat = container "Alert delivery" "Brings alerts to people." "Mattermost"
+                push = container "Alert push" "Shows alerts on the phones of people." "ntfy, own server"
+                chat = container "Team messages" "Brings correlated alerts and approvals to people." "Mattermost"
                 backup = container "Backup store" "Accepts new copies, and lets no sender delete old ones." "restic, append-only"
             }
             group "7. Intent" {
@@ -210,7 +213,11 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             intake -> siem "Hands security events to" "JSON, local file"
             dashboards -> metrics "Queries" "HTTPS"
             dashboards -> logs "Queries" "HTTPS"
-            dashboards -> chat "Sends alerts to" "Webhook, HTTPS"
+            rules -> metrics "Queries, and keeps the state of alerts in" "HTTPS"
+            rules -> logs "Queries" "HTTPS"
+            rules -> router "Reports alerts to" "HTTP, local"
+            router -> push "Sends alerts to" "Webhook, HTTPS"
+            push -> egress "Asks to wake iPhones through, without the text" "HTTPS"
             gitops -> collector "Applies configuration to" "Kubernetes API"
             gitops -> sender "Applies configuration to" "Kubernetes API"
             siem -> chat "Sends alerts to" "Webhook, HTTPS"
@@ -224,6 +231,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
         engineer -> kinetic.nautobot "Changes network intent in" "HTTPS"
         engineer -> kinetic.git "Changes policy in" "Git, HTTPS"
         approver -> kinetic.git "Approves changes in" "HTTPS"
+        kinetic.push -> analyst "Notifies" "HTTPS"
         kinetic.chat -> analyst "Notifies" "HTTPS"
         workloads -> kinetic.proxy "Call the outside through" "HTTP, local"
         workloads -> kinetic.mesh "Call services in the same cluster through" "HTTP"
@@ -284,8 +292,11 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 containerInstance kinetic.intake
                 containerInstance kinetic.metrics
                 containerInstance kinetic.logs
+                containerInstance kinetic.rules
+                containerInstance kinetic.router
                 containerInstance kinetic.dashboards
                 containerInstance kinetic.siem
+                containerInstance kinetic.push
                 containerInstance kinetic.chat
                 containerInstance kinetic.backup
             }
@@ -332,7 +343,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "TelemetryLayer" "How signals reach a person, and copies reach the backup store." {
-            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.sender kinetic.entrance kinetic.intake kinetic.metrics kinetic.logs kinetic.dashboards kinetic.siem kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
+            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.sender kinetic.entrance kinetic.intake kinetic.metrics kinetic.logs kinetic.rules kinetic.router kinetic.dashboards kinetic.siem kinetic.push kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
             exclude "kinetic.gateway -> kinetic.idp"
             exclude "kinetic.gateway -> kinetic.proxy"
             exclude "kinetic.proxy -> kinetic.idp"

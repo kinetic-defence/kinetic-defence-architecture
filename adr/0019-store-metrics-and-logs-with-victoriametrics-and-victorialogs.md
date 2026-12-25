@@ -6,6 +6,8 @@ Date: 2026-12-24
 
 Accepted
 
+Amended by [27. Show telemetry with Perses, and raise alerts with vmalert and Alertmanager](0027-show-telemetry-with-perses-and-alert-with-vmalert.md)
+
 ## Context
 
 Wazuh is the only place in the design where logs are stored. [Section 7.5](../arc42/07-deployment-view.md#75-build-order) also says to add Wazuh only when Grafana's alerts are not enough. Both cannot be true: without Wazuh there is no central log, and TEL-01 fails.

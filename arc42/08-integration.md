@@ -27,7 +27,7 @@ A **joint** is a place where one product must understand another. Most products 
 
 ## The short answer
 
-**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 48 joints in documentation, and tried eight of them on throwaway machines.
+**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 51 joints in documentation, and tried eight of them on throwaway machines.
 
 1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test six more joints before building on them.** The [runway](07-runway.md) says when.
 2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
@@ -51,13 +51,13 @@ In the tables, "A → B" means that A opens the connection. "Proof" answers ques
 
 | State | Joints | Meaning | What to do |
 | :-- | :-- | :-- | :-- |
-| Built in | 9 | The products are made to work together, and document it | Switch it on |
-| Configure | 29 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
+| Built in | 10 | The products are made to work together, and document it | Switch it on |
+| Configure | 31 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
 | **Test first** | 6 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
 | **Own code** | 3 | No product does it in a way that our rules allow | Write a small Rust program |
 | **Fails** | 1 | Tried, and it does not work as designed | Use the answer that is named |
 
-The states are our own assessment, from documentation read on 24 December 2026. **Tested** in a table means tried on throwaway machines on that day: see [what the first test showed](#what-the-first-test-showed).
+The states are our own assessment, from documentation read on 24 and 25 December 2026. **Tested** in a table means tried on throwaway machines on 24 December: see [what the first test showed](#what-the-first-test-showed).
 
 ![Where the layers touch, and how sure we are](../assets/diagrams/integration-heatmap.svg)
 
@@ -117,8 +117,11 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | J30 | Collector on a node → Telemetry gateway | All events and metrics | On the node a SPIRE certificate, at the gateway one placed at creation | Through an Envoy at each end. See [findings 3](#3-the-telemetry-zone-cannot-fetch-an-identity) and [4](#4-the-telemetry-gateway-cannot-tell-senders-apart) | **Test first** |
 | J31 | Firewalls → Telemetry gateway | Refused connections | Address only | Syslog. The format differs for each platform | Configure |
 | J32 | Telemetry gateway → VictoriaMetrics, VictoriaLogs | Metrics, logs | Write-only account | [Both accept OTLP](https://docs.victoriametrics.com/victorialogs/data-ingestion/opentelemetry/) | Built in |
-| J33 | Grafana → VictoriaMetrics, VictoriaLogs | Queries, alert rules | Read-only account | Plug-ins from the supplier of the stores | Configure |
-| J34 | Grafana → Mattermost | Alerts | Secret address | [Mattermost accepts Slack's format](https://docs.mattermost.com/integrations-guide/incoming-webhooks.html), which Grafana sends | Configure |
+| J33 | Perses → VictoriaMetrics, VictoriaLogs | Queries | Read-only account | Plug-ins that come with Perses. The supplier of the stores documents both, for [metrics](https://docs.victoriametrics.com/victoriametrics/integrations/perses/) and [logs](https://docs.victoriametrics.com/victorialogs/integrations/perses/) ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)) | Configure |
+| J49 | vmalert → VictoriaMetrics, VictoriaLogs | Questions of the alert rules, state of the alerts | Read-only account, and one that writes the state | [One copy for each store](https://docs.victoriametrics.com/victorialogs/vmalert/) | Configure |
+| J50 | vmalert → Alertmanager | Alerts | Same machine | [Made to work together](https://docs.victoriametrics.com/victoriametrics/vmalert/) | Built in |
+| J34 | Alertmanager → ntfy | Alerts | Token that may only write | Webhook. [ntfy has a template for Alertmanager](https://docs.ntfy.sh/publish/#pre-defined-templates) | Configure |
+| J51 | ntfy → Outbound proxy | A call that wakes an iPhone, without the text of the alert | None: the outbound proxy lets only ntfy.sh through | [Documented by ntfy](https://docs.ntfy.sh/config/#ios-instant-notifications). Not needed for Android | Configure |
 | J35 | Telemetry gateway → Wazuh | Security events | Same machine | JSON file. [Wazuh 5 needs new decoders](https://documentation.wazuh.com/current/release-notes/release-5-0-0.html). Optional | **Test first** |
 | J36 | OpenBao → Backup store | Encrypted copies | Add-only account | Snapshot, then restic | Configure |
 | J37 | Nautobot, Forgejo → Backup store | Copies | Add-only account | Export, then restic | Configure |
@@ -138,7 +141,7 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | | From → to | Carries | Proof | How they join | State |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J43 | NetBird → Keycloak | Sign-ins of administrators | Client registration | [Documented by NetBird](https://docs.netbird.io/selfhosted/identity-providers/keycloak) | Configure |
-| J44 | Grafana → Keycloak | Sign-ins of analysts | Signed token | The usual way needs a connection that finding 3 refuses | **Test first** |
+| J44 | Perses → Keycloak | Sign-ins of analysts | Signed token | The usual way needs a connection that finding 3 refuses | **Test first** |
 | J45 | Forgejo, Nautobot → Keycloak | Sign-ins of engineers | Client registration | OpenID Connect | Configure |
 
 FreeRADIUS is left out, because it is [added only when needed](07-deployment-view.md#add-only-when-needed).
@@ -148,7 +151,7 @@ FreeRADIUS is left out, because it is [added only when needed](07-deployment-vie
 | | From → to | Carries | Proof | How they join | State |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J46 | Atomic Red Team, Chaos Mesh → Tetragon and the other controls | A known attack, a removed part | Test environment only | Started by Flux ([ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md)) | Configure |
-| J47 | Grafana → VictoriaLogs | Did the refusal arrive? | Read-only account | An alert rule first. A small Rust program only if a rule is not enough | Configure |
+| J47 | vmalert → VictoriaLogs | Did the refusal arrive? | Read-only account | An alert rule first. A small Rust program only if a rule is not enough | Configure |
 
 ## What does not fit yet
 
@@ -215,7 +218,7 @@ The open question of ADR-0012 also looks better now: an [independent example](ht
 
 Opening the border is the easy answer, and the wrong one. Telemetry would then depend on Platform within hours, and it exists to survive the loss of the others.
 
-**Answer:** give the gateway its certificate when its machine is created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)). Analysts have the same problem: Grafana normally calls Keycloak to finish a sign-in. It can also check a signed token [against a local file of keys](https://grafana.com/docs/grafana/latest/setup-grafana/configure-access/configure-authentication/jwt/). That is not tested.
+**Answer:** give the gateway its certificate when its machine is created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)). Analysts have the same problem: Perses [calls Keycloak to finish a sign-in](https://perses.dev/perses/docs/concepts/authentication/), and we found no setting that avoids it. To try first: the edge gateway signs the analyst in, and an Envoy in front of Perses checks the token [against a local file of keys](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/jwt_authn_filter). That is not tested ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)).
 
 ### 4. The telemetry gateway cannot tell senders apart
 
@@ -313,7 +316,7 @@ Two smaller circles remain, and both have an answer already. Administrators reac
 | :-- | :-- | :-- |
 | Intent exporter | J38, J39 | Yes. [Designed](05-building-block-view.md#54-our-own-code-the-intent-exporter), not written |
 | Batfish client | J40 | Yes, if Batfish is used. It has an [HTTP interface](https://github.com/batfish/pybatfish/blob/master/pybatfish/client/consts.py), but the only documented client is Python |
-| Judge of test results | J47 | Only if an alert rule in Grafana cannot say "this refusal did not arrive" |
+| Judge of test results | J47 | Only if an alert rule in vmalert cannot say "this refusal did not arrive" |
 
 Not needed: code for signing, certificates, moving logs, or bringing settings to Envoy. Listed products do all of that.
 
