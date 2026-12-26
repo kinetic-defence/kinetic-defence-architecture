@@ -29,7 +29,7 @@ A **joint** is a place where one product must understand another. Most products 
 
 **The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 52 joints in documentation, and tried eight of them on throwaway machines.
 
-1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test eight more joints before building on them.** The [runway](07-runway.md) says when.
+1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test seven more joints before building on them.** The [runway](07-runway.md) says when.
 2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
 3. **The Telemetry zone cannot fetch a certificate** under its own rules, so it gets one when its machines are created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)).
 4. **Little code of our own is needed:** the intent exporter, and a client for Batfish. A third program is possible, to judge test results.
@@ -52,12 +52,12 @@ In the tables, "A → B" means that A opens the connection. "Proof" answers ques
 | State | Joints | Meaning | What to do |
 | :-- | :-- | :-- | :-- |
 | Built in | 10 | The products are made to work together, and document it | Switch it on |
-| Configure | 30 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
-| **Test first** | 8 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
+| Configure | 31 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
+| **Test first** | 7 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
 | **Own code** | 3 | No product does it in a way that our rules allow | Write a small Rust program |
 | **Fails** | 1 | Tried, and it does not work as designed | Use the answer that is named |
 
-The states are our own assessment, from documentation read from 24 to 26 December 2026. **Tested** in a table means tried on throwaway machines on 24 December: see [what the first test showed](#what-the-first-test-showed).
+The states are our own assessment, from documentation read from 24 to 26 December 2026. **Tested** in a table means tried on throwaway machines from 24 to 26 December: see [what the first test showed](#what-the-first-test-showed).
 
 ![Where the layers touch, and how sure we are](../assets/diagrams/integration-heatmap.svg)
 
@@ -98,7 +98,7 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | | From → to | Carries | Proof | How they join | State |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J19 | Edge gateway → Keycloak | Sign-ins | Client registration | OpenID Connect | Configure |
-| J20 | Coraza → Edge gateway | A verdict on each request | Same process | See [finding 7](#7-the-web-firewall-needs-a-trial) | **Test first** |
+| J20 | Coraza → Edge gateway | A verdict on each request | Same process | **Tested** with a light load. Limit its log. See [finding 7](#7-the-web-firewall-needs-a-trial) | Configure |
 | J21 | Edge gateway → Envoy beside a service | User requests | SPIRE certificates, both ways | Mutual TLS in Envoy | Built in |
 | J22 | Envoy beside a service → Keycloak | Public keys that check user tokens | Server certificate | [Envoy fetches and keeps them](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/jwt_authn_filter) | Configure |
 | J23 | Envoy beside a service → OPA | A question, a decision | Same machine | [OPA's Envoy plug-in](https://www.openpolicyagent.org/docs/envoy) | Built in |
@@ -166,7 +166,7 @@ Eight findings. The first four can stop the work, so they come first.
 | 4 | The telemetry gateway cannot tell senders apart | A stolen service can write false events | ADR-0024 |
 | 5 | A restart locks OpenBao | Each host update needs people with keys | Decide in EN3 |
 | 6 | A cluster cannot prove itself with Kubernetes | The root must reach into every cluster | TPM, or a placed certificate |
-| 7 | The web firewall needs a trial | A slow or unstable entrance | Test in EN1 |
+| 7 | The web firewall needs a trial | A slow or unstable entrance | Tested. Repeat with real traffic |
 | 8 | Four flows are missing from the flow matrix | Default deny blocks our own design | Three added, one refused |
 
 EN1 and EN3 are steps of the [runway](07-runway.md).
@@ -243,7 +243,23 @@ OpenBao starts *sealed*: it cannot read its own data until it gets a key. By def
 
 Coraza runs inside Envoy as a small plug-in (Wasm). The latest release of that plug-in that we found is 0.6.0, from July 2025. Its [release notes](https://github.com/corazawaf/coraza-proxy-wasm/releases) report memory leaks and slowdowns in the tools it is built with, and advise extensive testing. A newer way to load it into Envoy exists, but we found no stable release.
 
-**Answer:** a load test in EN1. In a first try, seven test attacks were refused and normal requests passed. A full day of load is not finished. If it fails, look at the newer way first, before replacing Coraza.
+**What the test showed.** Three copies of Envoy 1.40.2 each received 200 requests a second: one without a firewall, one with the plug-in, and one with the newer way, a *module*. We planned 24 hours. The test machine restarted after 22 hours and 52 minutes, so the last hour is missing.
+
+| | No firewall | Plug-in 0.6.0 | Module |
+| :-- | --: | --: | --: |
+| Memory in hour 3 | 66 MB | 318 MB | 166 MB |
+| Memory in the last hour | 67 MB (+2.4%) | 325 MB (+2.3%) | 168 MB (+1.2%) |
+| Restarts, server errors | 0, 0 | 0, 0 | 0, 0 |
+| Time for 99% of page requests | 1.8 ms | 6.9 ms | 4.2 ms |
+| Use of one processor core | 4% | 44% | 29% |
+
+The times are the median of 272 runs of five minutes. Seven attacks, chosen by hand, were refused each time, and normal requests passed. We found no memory leak at this load. Three things to know:
+
+- **Short delays.** In three or four of the runs, 1% of requests took up to 2 seconds. The test machine's disk was busy at that time, and the copy without a firewall slowed down once too, but less. We have not proved the cause.
+- **One server error in an earlier run.** In a first try of four hours, the plug-in returned one error 503 in about 2.9 million requests. We do not know why.
+- **The log fills the disk.** The firewall wrote almost 9 GB of log in those four hours, because it recorded a warning for every request. Limit the log before you use it.
+
+**Answer:** Coraza can stay. The plug-in passed, and the module needed about half the memory. The load was light and even, so repeat the test with traffic like your own. The full test set of the rules, and large uploads, were not tried.
 
 ### 8. Four flows are missing from the flow matrix
 
@@ -260,7 +276,7 @@ The C4 model shows J17, J22 and the road of J30 with its two Envoys.
 
 ## What the first test showed
 
-On 24 December 2026 we tried the joints of [EN1](07-runway.md#en1-prove-the-joints) on three throwaway virtual machines, with invented data. A refusal counts only if the same reader also accepted the good version.
+From 24 to 26 December 2026 we tried the joints of [EN1](07-runway.md#en1-prove-the-joints) on three throwaway virtual machines, with invented data. A refusal counts only if the same reader also accepted the good version.
 
 | What | Version | Result |
 | :-- | :-- | :-- |
@@ -271,7 +287,7 @@ On 24 December 2026 we tried the joints of [EN1](07-runway.md#en1-prove-the-join
 | Kairos operator, with Kyverno | Operator 0.5.0 | Works on one node, if the step that empties the node is off. Two nodes are not tested |
 | OpenBao gives a credential for signing | Forgejo 15.0.15 | Works. Only the release workflow on the protected branch gets it |
 | Tetragon blocks a write to a file | Tetragon 1.8.0, Ubuntu 26.04, kernel 7.0 | Works, as root too. [Its limits](../layers/kernel.md#limits) matter |
-| Coraza refuses attacks | Seven attacks chosen by hand | Works. Behaviour under a day of load is open |
+| Coraza refuses attacks, under load | Coraza plug-in 0.6.0 and the newer module, Envoy 1.40.2 | Works. Memory was level for almost 23 hours ([finding 7](#7-the-web-firewall-needs-a-trial)) |
 
 This shows that the products *can* work together. It is not a test of KINETIC as a whole. The [prototype](../README.md#status-and-ambition) for that is still being built.
 

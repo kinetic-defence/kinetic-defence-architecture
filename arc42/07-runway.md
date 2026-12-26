@@ -91,7 +91,7 @@ Each has a benefit we expect, and four questions. The gate is open when all four
 | 1 | **Partly.** Flux and Kyverno: yes. Kairos' own check: no. [ADR-0025](../adr/0025-let-kyverno-check-every-image-that-upgrades-a-cluster-node.md) makes Kyverno check host images |
 | 2 | **Yes**, if the OpenBao role names the workflow file |
 | 3 | **Yes**, on Ubuntu 26.04 with kernel 7.0 |
-| 4 | **Open.** Test attacks were refused. The day of load is not finished |
+| 4 | **Yes**, at 200 requests a second. Memory was level for almost 23 hours, when the test was cut short ([finding 7](08-integration.md#7-the-web-firewall-needs-a-trial)) |
 
 **If the answer is no:** (1) try the older signature form, then a separate registry. (2) GitLab's own product [already signs in to OpenBao](../adr/0020-allow-gitlab-in-place-of-forgejo.md). (3) Choose another base. (4) See [finding 7](08-integration.md#7-the-web-firewall-needs-a-trial).
 
