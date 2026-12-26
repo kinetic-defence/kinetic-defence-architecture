@@ -84,7 +84,7 @@ graph TB
 | Cloud platforms | Networks, security groups and virtual machines | The cloud provider and the environment |
 | External services | Only named destinations | Others |
 
-KINETIC configures or watches the network devices, clouds and workloads. It does not include them. The firewall between the zones is a part of KINETIC, as proposed in [ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md).
+KINETIC configures or watches the network devices, clouds and workloads. It does not include them. The firewall between the zones is a part of KINETIC ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)).
 
 ## 3.3 Scope
 

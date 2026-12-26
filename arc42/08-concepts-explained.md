@@ -237,7 +237,7 @@ flowchart LR
 
 Products called **next-generation firewalls** often open TLS, read it and close it again. KINETIC does not. The machine that does this holds a key that can imitate every site, and becomes the best target in the network ([CISA](https://www.cisa.gov/news-events/alerts/2017/03/16/https-interception-weakens-tls-security) describes how such interception weakens TLS). Web requests are read where they are open anyway: at the edge gateway, by the WAF.
 
-**In KINETIC:** OPNsense is the firewall between the zones, and Suricata runs on it as the second guard ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md), proposed). Zeek stands beside the road and writes down who passed, without judging.
+**In KINETIC:** OPNsense is the firewall between the zones, and Suricata runs on it as the second guard ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)). Zeek stands beside the road and writes down who passed, without judging.
 
 **What it does not do:** it knows only attacks that somebody has described. A new one passes.
 

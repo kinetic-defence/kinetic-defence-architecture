@@ -30,13 +30,13 @@ Each KINETIC layer has one document with its purpose, projects, requirements, fa
 
 ## How to read the project tables
 
-- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, Forgejo hosts Git, the pipeline and the registry, the OpenTelemetry Collector, VictoriaMetrics and VictoriaLogs carry and store telemetry, GitLab is an alternative to Forgejo, and Atomic Red Team, Chaos Mesh, ARTEX and Strix test the layers. The maintainer added SELinux and AppArmor on 2026-12-25; a host uses one of them. They added Perses, vmalert, Alertmanager and ntfy on the same day, in place of Grafana. OPNsense, pfSense CE and Suricata are *proposed*, and wait for the maintainer. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used.
+- **Choice.** *Initial* projects were named in the starting material. *Added* projects came later, and the maintainer confirmed them on 2026-12-24: NetBird, OpenBao, cosign, Kyverno, Wazuh and restic fill roles that had no project, Kairos builds the hosts, Forgejo hosts Git, the pipeline and the registry, the OpenTelemetry Collector, VictoriaMetrics and VictoriaLogs carry and store telemetry, GitLab is an alternative to Forgejo, and Atomic Red Team, Chaos Mesh, ARTEX and Strix test the layers. The maintainer added SELinux and AppArmor on 2026-12-25; a host uses one of them. They added Perses, vmalert, Alertmanager and ntfy on the same day, in place of Grafana. On 2026-12-26 they added OPNsense with Suricata, and pfSense CE as an alternative. [ADR-0009](../adr/0009-build-virtual-machine-hosts-from-immutable-kairos-images.md) says how Kairos is used.
 - **Licence.** As stated in the project's repository on 2026-12-24, or 2026-12-25 for SELinux, AppArmor, vmalert, Alertmanager, Perses and ntfy, and 2026-12-26 for OPNsense, pfSense CE and Suricata. All are OSI-approved, except parts of Mattermost and the paid editions of VictoriaMetrics and VictoriaLogs ([Telemetry](telemetry.md#limits)), and parts of GitLab ([Intent](intent.md#limits)). pfSense also has a paid edition, Plus, that is not open source and not used here.
 - **Logo.** Shown only where the owner's published terms allow it. A missing logo says nothing about the project. [The logo list](../assets/logos/README.md) has the source and terms of each.
 
 ## Roles filled since 24 December 2026
 
-These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project, except the last, which is proposed.
+These roles had no project, or a new project was asked for. The maintainer has accepted every choice of a project.
 
 | Role | Choice | Decision | Status |
 | :-- | :-- | :-- | :-- |
@@ -52,6 +52,6 @@ These roles had no project, or a new project was asked for. The maintainer has a
 | Continuous testing of every layer | Atomic Red Team, Chaos Mesh, and ARTEX with Strix in a closed range | [ADR-0022](../adr/0022-test-every-layer-continuously-in-three-ways.md) | Accepted |
 | Limits on every program of a host | SELinux or AppArmor, as the distribution of the host does | [ADR-0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Accepted |
 | Dashboards and alerts | Perses shows, vmalert, Alertmanager and ntfy warn, instead of Grafana | [ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md) | Accepted |
-| Firewall between zones, and detection of known attacks | OPNsense with Suricata. pfSense CE as an alternative | [ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md) | Proposed |
+| Firewall between zones, and detection of known attacks | OPNsense with Suricata. pfSense CE as an alternative | [ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md) | Accepted |
 
 A new project follows [ADR-0006](../adr/0006-reuse-open-source-projects-and-write-mainly-glue-code.md): one layer, a stated purpose, and an OSI-approved licence.

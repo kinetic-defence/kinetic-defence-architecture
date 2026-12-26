@@ -25,7 +25,7 @@ A **zone** is an area with its own border. Things are in the same zone when they
 
 ![The five zones and the main flows between them](../assets/diagrams/zones.svg)
 
-Every border between two zones is a pair of OPNsense firewalls. Suricata runs on them and checks chosen traffic for known attacks ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md), proposed).
+Every border between two zones is a pair of OPNsense firewalls. Suricata runs on them and checks chosen traffic for known attacks ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)).
 
 Look at the direction of the arrows. The Platform zone holds the most valuable things, and pushes no change into the others: they come and fetch. An attacker in the Application zone finds no way *into* Platform except the few services that must answer there.
 

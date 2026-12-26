@@ -100,7 +100,7 @@ None is implemented or tested yet.
 
 - Firewall Models covers L4, NAT and zones. It does not push configuration to devices.
 - Capirca does not support FQDN or IP-range objects, and supports zones only for Palo Alto and Juniper SRX.
-- Neither Capirca nor Batfish lists OPNsense, the firewall proposed in [ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md). The intent exporter must write its rules as data for the Ansible collection, and Ansible's check mode looks for drift.
+- Neither Capirca nor Batfish lists OPNsense, the firewall of [ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md). The intent exporter must write its rules as data for the Ansible collection, and Ansible's check mode looks for drift.
 - Importing existing rules from devices is listed as future development.
 - Nautobot's webhook fires when a change is saved, before approval. The intent exporter therefore proposes a fixed version, and never deploys.
 - Forgejo holds three roles, so its administrators need close control.

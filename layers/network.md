@@ -30,9 +30,9 @@ Allow only listed connections, so that one compromised system cannot reach the r
 | :-: | :-- | :-- | :-- | :-- |
 | <a href="https://cilium.io/"><img src="../assets/logos/cilium.svg" alt="Cilium logo" height="32"></a> | [Cilium](https://cilium.io/) | Default deny at L3/L4 by workload identity, and encryption between nodes. Also the service mesh of the [Control](control.md) layer | Apache-2.0 | Initial |
 |  | [Calico](https://www.tigera.io/project-calico/) | Option for hosts outside Kubernetes | Apache-2.0 | Initial |
-|  | [OPNsense](https://opnsense.org/) | Firewall between the zones: refuses every connection that is not listed ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)) | BSD-2-Clause | Proposed |
-|  | [Suricata](https://suricata.io/) | Runs on OPNsense, and compares chosen traffic with known attack patterns. First it reports, later it also refuses (ADR-0028) | GPL-2.0 | Proposed |
-|  | [pfSense CE](https://www.pfsense.org/) | Takes the place of OPNsense where an environment already runs it (ADR-0028) | Apache-2.0. **The Plus edition is not open source** | Proposed, as an alternative |
+|  | [OPNsense](https://opnsense.org/) | Firewall between the zones: refuses every connection that is not listed ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)) | BSD-2-Clause | Added |
+|  | [Suricata](https://suricata.io/) | Runs on OPNsense, and compares chosen traffic with known attack patterns. First it reports, later it also refuses (ADR-0028) | GPL-2.0 | Added |
+|  | [pfSense CE](https://www.pfsense.org/) | Takes the place of OPNsense where an environment already runs it (ADR-0028) | Apache-2.0. **The Plus edition is not open source** | Added, as an alternative |
 
 **The firewall** gets its rules from Nautobot, delivered by Ansible. An environment may keep another one, if Ansible can configure it and it passes NET-01, NET-08 and NET-09. The [five zones](../adr/0015-five-zones-with-default-deny-between-them.md) and the [flow matrix](../arc42/07-deployment-view.md#73-who-may-talk-to-whom) say which zones may connect.
 

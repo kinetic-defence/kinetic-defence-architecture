@@ -14,7 +14,7 @@ This repository holds the architecture: principles, requirements, decisions, C4 
 - **Next: examples to try.** Once the prototype can demonstrate the architecture, tangible examples that people can try out will be released.
 - **Ambition: the missing glue code.** We also aim to build all the glue code for integrations that are not in place today. [Where our own code is needed](arc42/08-integration.md#where-our-own-code-is-needed) lists what we have found so far.
 
-The design is a first draft, 26 December 2026. The maintainer has decided on 27 of 28 ADRs: 25 are accepted, 0003 is superseded and 0013 is rejected. [0028](adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md), about the firewall, is proposed. Some connections were [tried on throwaway machines](arc42/08-integration.md#what-the-first-test-showed).
+The design is a first draft, 26 December 2026. The maintainer has decided on all 28 ADRs: 26 are accepted, 0003 is superseded and 0013 is rejected. Some connections were [tried on throwaway machines](arc42/08-integration.md#what-the-first-test-showed).
 
 ## Principles
 
@@ -28,7 +28,7 @@ The design is a first draft, 26 December 2026. The maintainer has decided on 27 
 
 ## The layers and their projects
 
-The maintainer has confirmed all projects except OPNsense, pfSense CE and Suricata, which are proposed. A place in this list does not mean that a project has been tested here. [What the first test showed](arc42/08-integration.md#what-the-first-test-showed) names those that have.
+The maintainer has confirmed all projects. A place in this list does not mean that a project has been tested here. [What the first test showed](arc42/08-integration.md#what-the-first-test-showed) names those that have.
 
 | | Layer | | Projects |
 | :-: | :-- | :-- | :-- |
