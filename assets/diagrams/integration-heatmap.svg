@@ -7,9 +7,9 @@
   <text x="28" y="106" font-size="14" fill="#0F766E" font-weight="600">From ↓ to →</text>
   <text x="226.0" y="110" font-size="13.5" fill="#162436" font-weight="700" text-anchor="middle">1. Edge</text>
   <text x="28" y="157" font-size="14.5" fill="#162436" font-weight="600">1. Edge</text>
-  <rect x="170" y="122" width="112" height="58" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
-  <text x="226.0" y="149" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
-  <text x="226.0" y="168" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">test first</text>
+  <rect x="170" y="122" width="112" height="58" rx="5" fill="#DBE6FB" stroke="#DBE6FB" stroke-width="1"/>
+  <text x="226.0" y="149" font-size="20" fill="#162436" font-weight="700" text-anchor="middle">3</text>
+  <text x="226.0" y="168" font-size="12.5" fill="#162436" font-weight="600" text-anchor="middle">configure</text>
   <rect x="286" y="122" width="112" height="58" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
   <text x="342.0" y="157" font-size="14" fill="#475569" text-anchor="middle">–</text>
   <rect x="402" y="122" width="112" height="58" rx="5" fill="#0F766E" stroke="#0F766E" stroke-width="1"/>
@@ -141,6 +141,6 @@
   <rect x="866" y="494" width="112" height="58" rx="5" fill="#162436" stroke="#162436" stroke-width="1"/>
   <text x="922.0" y="521" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
   <text x="922.0" y="540" font-size="12.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">own code</text>
-  <text x="28" y="592" font-size="14" fill="#475569">52 joints: 10 built in, 30 to configure, 8 to test first, 3 that need our own code, 1 that fails.</text>
+  <text x="28" y="592" font-size="14" fill="#475569">52 joints: 10 built in, 31 to configure, 7 to test first, 3 that need our own code, 1 that fails.</text>
   <text x="28" y="614" font-size="14" fill="#475569">From most to least certain: built in, configure, own code, test first, fails.</text>
 </svg>
