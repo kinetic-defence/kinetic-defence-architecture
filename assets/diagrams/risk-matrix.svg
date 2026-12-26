@@ -17,16 +17,16 @@
   <text x="300" y="252" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R15, R19</text>
   <rect x="438" y="196" width="260" height="96" rx="8" fill="#9DBAF5" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="568" y="240" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R3, R4, R10, R13,</text>
-  <text x="568" y="264" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R16, R17, R18, R21</text>
+  <text x="568" y="264" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R16, R17, R18, R21, R22</text>
   <rect x="706" y="196" width="260" height="96" rx="8" fill="#1D4ED8" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="836" y="252" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">R1, R7</text>
   <text x="150" y="358" font-size="15" fill="#162436" font-weight="600" text-anchor="end">Medium</text>
   <rect x="170" y="300" width="260" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="300" y="356" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">–</text>
   <rect x="438" y="300" width="260" height="96" rx="8" fill="#DBE6FB" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="568" y="356" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R8, R9, R11</text>
+  <text x="568" y="356" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R9, R11</text>
   <rect x="706" y="300" width="260" height="96" rx="8" fill="#9DBAF5" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="836" y="356" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R6</text>
+  <text x="836" y="356" font-size="19" fill="#162436" font-weight="700" text-anchor="middle">R6, R8</text>
   <text x="300" y="426" font-size="15" fill="#162436" font-weight="600" text-anchor="middle">Low</text>
   <text x="568" y="426" font-size="15" fill="#162436" font-weight="600" text-anchor="middle">Medium</text>
   <text x="836" y="426" font-size="15" fill="#162436" font-weight="600" text-anchor="middle">High</text>

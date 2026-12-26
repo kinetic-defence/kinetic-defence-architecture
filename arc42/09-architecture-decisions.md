@@ -50,10 +50,11 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0025](../adr/0025-let-kyverno-check-every-image-that-upgrades-a-cluster-node.md) | Let Kyverno check every image that upgrades a cluster node | Accepted |
 | [0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Confine programs with SELinux or AppArmor, as the host's distribution does | Accepted |
 | [0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md) | Show telemetry with Perses, and raise alerts with vmalert and Alertmanager | Accepted |
+| [0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md) | Guard the zone borders with OPNsense, and look for known attacks there with Suricata | Proposed |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". All of these are accepted. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
+An arrow means "makes sense only with". Green records are accepted, and the grey one is proposed. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
@@ -95,14 +96,19 @@ flowchart BT
     A26 --> A18
     A27["0027<br/>Perses, vmalert,<br/>Alertmanager, ntfy"] --> A19
     A27 --> A15
+    A28["0028<br/>OPNsense, Suricata"] --> A15
+    A28 --> A2
+    A28 --> A16
+    A28 --> A24
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
     class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22,A23,A24,A25,A26,A27 h
+    class A28 n
 ```
 
-None is left to decide. 0027 changes one point of 0019: who shows, and who warns. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
+0028 is left to decide. 0027 changes one point of 0019: who shows, and who warns. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
 
 0002, 0009, 0012, 0017 to 0020 and 0022 to 0027 were accepted with tests still open. Each record names them under Verification.
 

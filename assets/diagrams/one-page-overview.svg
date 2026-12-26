@@ -53,7 +53,8 @@
   <text x="526" y="342" font-size="12.5" fill="#0F766E" font-weight="600">Helps against</text>
   <text x="526" y="359" font-size="13" fill="#475569">Moving to the next</text>
   <text x="526" y="376.55" font-size="13" fill="#475569">system</text>
-  <text x="526" y="400" font-size="12.5" fill="#162436">Cilium, firewalls</text>
+  <text x="526" y="400" font-size="12.5" fill="#162436">Cilium, OPNsense,</text>
+  <text x="526" y="416.875" font-size="12.5" fill="#162436">Suricata</text>
   <path d="M589 444V492" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <path d="M751 180V214" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <rect x="676" y="218" width="150" height="226" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>

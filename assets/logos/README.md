@@ -38,6 +38,9 @@ These projects appear by name only. A logo can be added when its owner gives per
 | Zeek | [Asks to be contacted first](https://zeek.org/marks-and-logos/) |
 | Alertmanager | Part of Prometheus, whose logo would suggest that Prometheus itself is used |
 | Ansible | [Red Hat's guidelines](https://www.redhat.com/en/about/trademark-guidelines-and-policies) give no general permission for logos |
+| OPNsense | Its [terms](https://docs.opnsense.org/legal.html) allow the logo for promoting OPNsense and serving its community. We are not sure that this use is covered |
+| pfSense | Its terms were not checked. It is named only as an alternative |
+| Suricata | Its owner, the OISF, asks to be [contacted for permission](https://suricata.io/?p=6638) |
 | Mattermost | Its licence file requires prior written approval |
 | GitLab | Its [trademark guidelines](https://handbook.gitlab.com/handbook/marketing/brand-and-product-marketing/brand/brand-activation/trademark-guidelines/) do not permit it |
 | NetBird | The [press kit](https://netbird.io/press) is offered for media use |

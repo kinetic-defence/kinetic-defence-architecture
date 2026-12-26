@@ -50,7 +50,7 @@ graph TB
     style 4 fill:#162436,stroke:#0f1925,color:#ffffff
     5["<div style='font-weight: bold'>Protected workloads</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>The applications and data<br />that KINETIC protects.</div>"]
     style 5 fill:#475569,stroke:#313b49,color:#ffffff
-    6["<div style='font-weight: bold'>Firewalls and network devices</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Enforce the zone rules that<br />KINETIC deploys.</div>"]
+    6["<div style='font-weight: bold'>Network devices</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Switches, routers and other<br />firewalls that KINETIC<br />configures.</div>"]
     style 6 fill:#475569,stroke:#313b49,color:#ffffff
     7["<div style='font-weight: bold'>Cloud platforms</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Networks, security groups and<br />accounts that KINETIC<br />provisions.</div>"]
     style 7 fill:#475569,stroke:#313b49,color:#ffffff
@@ -80,11 +80,11 @@ graph TB
 | Engineers and approvers | Proposed and approved changes | – |
 | Security analyst | Alerts, and what to do about them | – |
 | Protected workloads | Checked requests in, checked calls out | The application teams |
-| Firewalls and network devices | Rules in, and a comparison with what is really configured | The environment |
+| Network devices | Settings in, and a comparison with what is really configured | The environment |
 | Cloud platforms | Networks, security groups and virtual machines | The cloud provider and the environment |
 | External services | Only named destinations | Others |
 
-KINETIC configures or watches the firewalls, clouds and workloads. It does not include them.
+KINETIC configures or watches the network devices, clouds and workloads. It does not include them. The firewall between the zones is a part of KINETIC, as proposed in [ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md).
 
 ## 3.3 Scope
 

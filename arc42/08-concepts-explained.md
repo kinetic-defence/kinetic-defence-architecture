@@ -10,6 +10,7 @@ tags: [architecture, kinetic, arc42, learning]
 sources:
   - "[NIST glossary: defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth)"
   - "[NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)"
+  - "[Suricata: encrypted traffic](https://docs.suricata.io/en/latest/configuration/suricata-yaml.html)"
   - "[SPIFFE: concepts](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)"
   - "[eBPF: what is eBPF?](https://ebpf.io/what-is-ebpf/)"
   - "[OpenGitOps: principles](https://opengitops.dev/)"
@@ -30,6 +31,7 @@ flowchart TB
     B --> S["Segmentation<br/>who can reach whom?"]
     C --> T["TLS and mutual TLS<br/>proof on a connection"]
     T --> W["Workload identity<br/>proof for programs"]
+    S --> D["Known attacks<br/>detect or prevent"]
     S --> N["Layers 3, 4 and 7<br/>what a control can see"]
     N --> E["eBPF<br/>control inside the kernel"]
     E --> M["Mandatory access control<br/>fixed limits for programs"]
@@ -39,7 +41,7 @@ flowchart TB
     P --> R["Telemetry and recovery<br/>notice, and repair"]
     R --> Q["Testing the layers<br/>does it really hold?"]
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
-    class A,B,C,S,T,W,N,E,M,H,P,R,Q k
+    class A,B,C,S,D,T,W,N,E,M,H,P,R,Q k
 ```
 
 ## Defence in depth
@@ -163,7 +165,7 @@ A SPIFFE name looks like a web address: `spiffe://production/cluster-1/shop/fron
 
 ![What a control can see of a message](../assets/diagrams/what-each-layer-sees.svg)
 
-**In KINETIC:** Cilium and the firewalls own L3 and L4. For L7, each port has one owner: Cilium for calls inside a cluster, or the Envoy beside the service for the rest. One owner means that everyone knows where to look when something is refused ([ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md)).
+**In KINETIC:** Cilium and the firewall own L3 and L4. For L7, each port has one owner: Cilium for calls inside a cluster, or the Envoy beside the service for the rest. One owner means that everyone knows where to look when something is refused ([ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md)).
 
 A **web application firewall** (WAF) is an L7 control that refuses requests that look like known attacks. KINETIC uses Coraza with the [OWASP Core Rule Set](https://coreruleset.org/).
 
@@ -202,6 +204,42 @@ In the segmented network the attacker still reaches the database, because the we
 It applies to traffic that **leaves** too. An attacker needs a way out to fetch tools and to send data away. **Egress** is the word for traffic that leaves.
 
 **In KINETIC:** five zones for the environment ([ADR-0015](../adr/0015-five-zones-with-default-deny-between-them.md)), and rules for each workload inside them with Cilium.
+
+## Detecting and preventing known attacks
+
+**The problem.** A firewall asks who talks to whom. If the connection is on the list, it passes, whatever is inside.
+
+**The idea.** Look at the traffic as well, and compare it with a collection of known attack patterns. Think of a guard at a gate. The firewall checks the guest list. The second guard has photographs of known burglars.
+
+| | Intrusion detection (IDS) | Intrusion prevention (IPS) |
+| :-- | :-- | :-- |
+| Where it stands | Beside the road, and looks at a copy | In the road |
+| When a pattern matches | Tells somebody | Refuses, and tells somebody |
+| When it is wrong | A person loses time | Real work stops |
+| When it breaks | Nobody is warned | The road is closed, or open and unguarded |
+
+That is why KINETIC begins with detection, and lets a pattern refuse only after it has shown that it gives no false alarm.
+
+**What can it see?** Less than its reputation says, because most traffic is encrypted:
+
+```mermaid
+flowchart LR
+    P["Not encrypted<br/>name lookups, syslog"] --> P1["Sees everything"]
+    T["TLS<br/>most web traffic"] --> T1["Sees addresses, usually<br/>the server's name, and<br/>which kind of program calls"]
+    W["WireGuard<br/>a tunnel"] --> W1["Sees that<br/>a tunnel exists"]
+    classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
+    classDef n fill:#475569,stroke:#162436,color:#FFFFFF
+    classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
+    class P,T,W n
+    class P1,T1 k
+    class W1 d
+```
+
+Products called **next-generation firewalls** often open TLS, read it and close it again. KINETIC does not. The machine that does this holds a key that can imitate every site, and becomes the best target in the network ([CISA](https://www.cisa.gov/news-events/alerts/2017/03/16/https-interception-weakens-tls-security) describes how such interception weakens TLS). Web requests are read where they are open anyway: at the edge gateway, by the WAF.
+
+**In KINETIC:** OPNsense is the firewall between the zones, and Suricata runs on it as the second guard ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md), proposed). Zeek stands beside the road and writes down who passed, without judging.
+
+**What it does not do:** it knows only attacks that somebody has described. A new one passes.
 
 ## eBPF and the kernel
 

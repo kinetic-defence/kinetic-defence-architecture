@@ -62,5 +62,5 @@ An assumption is something we believe without proof. If one is wrong, part of th
 | :-- | :-- |
 | Workloads run on Linux, mostly on Kubernetes (a system that runs programs in *containers* across many machines) | Kyverno, Flux and Cilium do not apply. Kernel and Network need other products |
 | Windows endpoints are protected by something else | They are an unprotected way in |
-| Firewalls between zones exist and can be configured by Ansible | Zones need another border |
+| OPNsense, or another firewall that Ansible can configure, can stand between the zones | Zones need another border |
 | The team can operate the components it selects | Start with fewer. See the [build order](07-deployment-view.md#75-build-order) |

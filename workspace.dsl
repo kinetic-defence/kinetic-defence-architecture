@@ -20,7 +20,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
         workloads = softwareSystem "Protected workloads" "The applications and data that KINETIC protects." {
             tags "External"
         }
-        devices = softwareSystem "Firewalls and network devices" "Enforce the zone rules that KINETIC deploys." {
+        devices = softwareSystem "Network devices" "Switches, routers and other firewalls that KINETIC configures." {
             tags "External"
         }
         cloud = softwareSystem "Cloud platforms" "Networks, security groups and accounts that KINETIC provisions." {
@@ -62,6 +62,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             }
             group "4. Network" {
                 cilium = container "Cluster network" "Default deny at L3/L4, and encryption between nodes." "Cilium, eBPF"
+                firewall = container "Zone firewall" "Refuses every connection between zones that is not listed." "OPNsense"
+                inspection = container "Attack detection" "Compares chosen traffic at the zone borders with known attack patterns." "Suricata, on the firewall"
             }
             group "5. Kernel" {
                 scanners = container "Build checks" "Find secrets and vulnerabilities, and request signatures." "Gitleaks, Trivy, cosign"
@@ -143,6 +145,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             proxy -> egress "Sends outbound calls through" "HTTPS, mTLS"
             egress -> destinations "Forwards allowed traffic to" "HTTPS"
             nac -> devices "Admits clients on" "RADIUS"
+            firewall -> inspection "Sends chosen traffic through" "Divert socket, local"
+            firewall -> egress "Gets updates and attack patterns through" "HTTPS"
 
             // Policy path
             access -> nautobot "Gives administrators access to" "WireGuard"
@@ -166,6 +170,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             pipeline -> hosts "Builds" "OCI image"
             tofu -> hosts "Creates virtual machines from" "Cloud or hypervisor API"
             ansible -> devices "Configures" "SSH, NETCONF"
+            ansible -> firewall "Configures, and compares daily" "HTTPS"
+            ansible -> inspection "Applies attack patterns and exceptions to" "HTTPS"
             nautobot -> devices "Compares intended with actual configuration of" "SSH, NETCONF"
             tofu -> cloud "Provisions" "Cloud APIs"
             gitops -> registry "Pulls and verifies signed policy from" "OCI, HTTPS"
@@ -201,6 +207,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             proxy -> collector "Writes refused calls for" "JSON, local file"
             nac -> collector "Writes admission decisions for" "Local file"
             opa -> collector "Writes decisions for" "JSON, local file"
+            firewall -> entrance "Sends refused connections to" "Syslog, TLS"
+            inspection -> entrance "Sends alerts to" "Syslog, TLS"
             zeek -> intake "Writes metadata for" "JSON, local file"
             collector -> tetragon "Collects metrics from" "HTTP"
             collector -> cilium "Collects metrics from" "HTTP"
@@ -242,6 +250,10 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
                 containerInstance kinetic.gateway
                 containerInstance kinetic.egress
                 containerInstance kinetic.access
+            }
+            borders = deploymentNode "Zone borders" "All traffic between zones passes here. One machine takes over from the other." "A pair of OPNsense machines" "" 2 {
+                containerInstance kinetic.firewall
+                containerInstance kinetic.inspection
             }
             appZone = deploymentNode "Application zone" "Where the protected applications run." "Workload cluster on Kairos nodes" "" 3 {
                 deploymentNode "Every node" "Agents that enforce and observe." "Kubernetes DaemonSets" {
@@ -334,7 +346,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "NetworkLayer" "What limits connections inside and between zones." {
-            include kinetic.cilium kinetic.mesh workloads devices kinetic.hubble kinetic.gitops kinetic.ansible kinetic.zeek kinetic.nac
+            include kinetic.cilium kinetic.mesh kinetic.firewall kinetic.inspection workloads devices kinetic.hubble kinetic.gitops kinetic.ansible kinetic.zeek kinetic.nac
             autoLayout lr
         }
         container kinetic "KernelLayer" "What is checked before software runs, and while it runs." {
@@ -343,7 +355,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "TelemetryLayer" "How signals reach a person, and copies reach the backup store." {
-            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.collector kinetic.sender kinetic.entrance kinetic.intake kinetic.metrics kinetic.logs kinetic.rules kinetic.router kinetic.dashboards kinetic.siem kinetic.push kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
+            include kinetic.gateway kinetic.idp kinetic.proxy kinetic.tetragon kinetic.cilium kinetic.hubble kinetic.zeek kinetic.firewall kinetic.inspection kinetic.collector kinetic.sender kinetic.entrance kinetic.intake kinetic.metrics kinetic.logs kinetic.rules kinetic.router kinetic.dashboards kinetic.siem kinetic.push kinetic.chat analyst kinetic.backup kinetic.nautobot kinetic.secrets kinetic.git
             exclude "kinetic.gateway -> kinetic.idp"
             exclude "kinetic.gateway -> kinetic.proxy"
             exclude "kinetic.proxy -> kinetic.idp"
@@ -351,7 +363,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         container kinetic "IntentLayer" "How a change is proposed, approved and applied." {
-            include engineer approver kinetic.nautobot kinetic.exporter kinetic.git kinetic.registry kinetic.pipeline kinetic.deployer kinetic.batfish kinetic.ansible kinetic.tofu kinetic.gitops kinetic.seed kinetic.tester kinetic.attacker workloads devices cloud
+            include engineer approver kinetic.nautobot kinetic.exporter kinetic.git kinetic.registry kinetic.pipeline kinetic.deployer kinetic.batfish kinetic.ansible kinetic.tofu kinetic.gitops kinetic.seed kinetic.tester kinetic.attacker workloads kinetic.firewall devices cloud
             autoLayout lr
         }
         component kinetic.proxy "ProxyComponents" "The checks inside the service proxy, in order." {
@@ -424,8 +436,8 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             kinetic.git -> kinetic.deployer "Starts the deployment of that version"
             kinetic.deployer -> kinetic.secrets "Gets a credential for this job"
             kinetic.deployer -> kinetic.ansible "Deploys that version"
-            kinetic.ansible -> devices "Configures the firewall"
-            kinetic.nautobot -> devices "Compares later, and reports drift"
+            kinetic.ansible -> kinetic.firewall "Configures the firewall"
+            kinetic.ansible -> kinetic.firewall "Compares later, and reports drift"
             autoLayout lr
         }
         dynamic kinetic "SoftwareBuild" "A new version, from proposal to signed artefact." {
@@ -466,7 +478,7 @@ workspace "KINETIC" "Open-source defence in depth in seven layers: Kernel, Ident
             autoLayout lr
         }
         deployment kinetic reference "DeploymentWorkloads" "Reference environment: the zones that carry user traffic." {
-            include reference.edgeZone reference.appZone
+            include reference.edgeZone reference.borders reference.appZone
             exclude "kinetic.gitops -> *"
             exclude "kinetic.collector -> *"
             exclude "kinetic.gateway -> kinetic.collector"
