@@ -27,9 +27,9 @@ A **joint** is a place where one product must understand another. Most products 
 
 ## The short answer
 
-**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 51 joints in documentation, and tried eight of them on throwaway machines.
+**The chosen products fit together, and no accepted decision has to be reversed.** Five need an addition. We looked at 52 joints in documentation, and tried eight of them on throwaway machines.
 
-1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test six more joints before building on them.** The [runway](07-runway.md) says when.
+1. **One joint fails.** Kairos' own check does not accept our signatures, so Kyverno must check host images ([finding 1](#1-one-signature-has-four-readers)). **Test eight more joints before building on them.** The [runway](07-runway.md) says when.
 2. **Eight parts wait for each other.** None of them can be the first to start. A temporary *seed* solves it ([ADR-0023](../adr/0023-start-from-a-temporary-seed-and-rebuild-from-it.md)).
 3. **The Telemetry zone cannot fetch a certificate** under its own rules, so it gets one when its machines are created ([ADR-0024](../adr/0024-put-envoy-on-the-telemetry-road.md)).
 4. **Little code of our own is needed:** the intent exporter, and a client for Batfish. A third program is possible, to judge test results.
@@ -52,12 +52,12 @@ In the tables, "A → B" means that A opens the connection. "Proof" answers ques
 | State | Joints | Meaning | What to do |
 | :-- | :-- | :-- | :-- |
 | Built in | 10 | The products are made to work together, and document it | Switch it on |
-| Configure | 31 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
-| **Test first** | 6 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
+| Configure | 30 | Documented, with settings or a condition that we must get right | Configure, then check with a requirement |
+| **Test first** | 8 | Not documented for this pair, or the documentation gives reason for doubt | Try it before anything is built on it |
 | **Own code** | 3 | No product does it in a way that our rules allow | Write a small Rust program |
 | **Fails** | 1 | Tried, and it does not work as designed | Use the answer that is named |
 
-The states are our own assessment, from documentation read on 24 and 25 December 2026. **Tested** in a table means tried on throwaway machines on 24 December: see [what the first test showed](#what-the-first-test-showed).
+The states are our own assessment, from documentation read from 24 to 26 December 2026. **Tested** in a table means tried on throwaway machines on 24 December: see [what the first test showed](#what-the-first-test-showed).
 
 ![Where the layers touch, and how sure we are](../assets/diagrams/integration-heatmap.svg)
 
@@ -115,7 +115,7 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | J28 | Envoy, OPA → Collector | Refusals and decisions | Same machine | JSON file | Configure |
 | J29 | Keycloak, gateway, proxies → Collector | Sign-ins, blocked requests | Same machine | JSON file | Configure |
 | J30 | Collector on a node → Telemetry gateway | All events and metrics | On the node a SPIRE certificate, at the gateway one placed at creation | Through an Envoy at each end. See [findings 3](#3-the-telemetry-zone-cannot-fetch-an-identity) and [4](#4-the-telemetry-gateway-cannot-tell-senders-apart) | **Test first** |
-| J31 | Firewalls → Telemetry gateway | Refused connections | Address only | Syslog. The format differs for each platform | Configure |
+| J31 | OPNsense, Suricata → Telemetry gateway | Refused connections, alerts | Certificate, checked by the Envoy at the entrance | [Syslog over TLS](https://docs.opnsense.org/manual/settingsmenu.html), and [JSON for alerts](https://docs.opnsense.org/manual/ips.html). Some records of dropped packets stay on the firewall ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)). Other devices: plain syslog, and only their address as proof | **Test first** |
 | J32 | Telemetry gateway → VictoriaMetrics, VictoriaLogs | Metrics, logs | Write-only account | [Both accept OTLP](https://docs.victoriametrics.com/victorialogs/data-ingestion/opentelemetry/) | Built in |
 | J33 | Perses → VictoriaMetrics, VictoriaLogs | Queries | Read-only account | Plug-ins that come with Perses. The supplier of the stores documents both, for [metrics](https://docs.victoriametrics.com/victoriametrics/integrations/perses/) and [logs](https://docs.victoriametrics.com/victorialogs/integrations/perses/) ([ADR-0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md)) | Configure |
 | J49 | vmalert → VictoriaMetrics, VictoriaLogs | Questions of the alert rules, state of the alerts | Read-only account, and one that writes the state | [One copy for each store](https://docs.victoriametrics.com/victorialogs/vmalert/) | Configure |
@@ -132,9 +132,10 @@ The layer on the left opens the connection to the layer at the top. Two lines ar
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | J38 | Nautobot → Intent exporter | Firewall intent | Read-only account | Webhook, then the API. Not written | **Own code** |
 | J39 | Intent exporter → Forgejo | A pull request | Account that can only propose | API. Not written | **Own code** |
-| J40 | Runner → Batfish | Rendered rules, a verdict | Same machine | Only a Python client is [documented](https://batfish.readthedocs.io/en/latest/getting_started.html). Ours must be Rust (ADR-0007) | **Own code** |
-| J41 | Ansible → Firewalls | Approved rules | Credential for one job | Modules of each platform. The platforms are not listed | **Test first** |
-| J42 | Nautobot → Firewalls | The real settings | Read-only credential | Golden Config, once a day | Configure |
+| J40 | Runner → Batfish | Rendered rules, a verdict | Same machine | Does not list OPNsense. Only a Python client is [documented](https://batfish.readthedocs.io/en/latest/getting_started.html). Ours must be Rust (ADR-0007) | **Own code** |
+| J41 | Ansible → OPNsense, Suricata | Approved rules, attack patterns, a daily comparison | Credential for one job | [Ansible collection](https://github.com/O-X-L/ansible-opnsense), which must match the OPNsense version. The intent exporter writes the rules as its data (ADR-0028) | **Test first** |
+| J42 | Nautobot → Network devices | The real settings | Read-only credential | Golden Config, once a day. We found no support for OPNsense, so J41 compares there | Configure |
+| J52 | OPNsense → Outbound proxy | Updates, attack patterns | Not decided. It has no SPIRE certificate | We found no proxy setting in the documentation of OPNsense. The way out may be a mirror of our own (ADR-0028) | **Test first** |
 
 ### People: who may sign in where
 

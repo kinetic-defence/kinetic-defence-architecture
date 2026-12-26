@@ -60,6 +60,7 @@ flowchart LR
 | Continuity | The SPIRE server of a cluster is stopped for one hour. No call fails | **Gap:** measure with IDN-02 |
 | Continuity | The platform is lost. It is rebuilt from the seed and the backups | INT-13 |
 | Verifiability | A stolen service identity is misused in a test. A person knows within the set time | TEL-09 |
+| Independence | Suricata is stopped. The traffic that it checks is refused, and the firewall still separates the zones | NET-09 |
 | Continuity | OPA is stopped. Requests that need it are refused, not allowed | CTL-04 |
 | Operability | A device is changed by hand. The drift is reported within a day | INT-05 |
 
@@ -72,7 +73,7 @@ The continuity scenario for OPA looks odd: refusing *stops* work. It is there be
 | [Edge](../layers/edge.md) | 5 | EDG-01 to EDG-05 | | |
 | [Identity](../layers/identity.md) | 6 | IDN-01, 02, 04, 06 | IDN-03 | IDN-05 |
 | [Control](../layers/control.md) | 5 | CTL-01 to CTL-04 | CTL-05 | |
-| [Network](../layers/network.md) | 7 | NET-01, 03, 04, 06, 07 | NET-02, 05 | |
+| [Network](../layers/network.md) | 9 | NET-01, 03, 04, 06 to 09 | NET-02, 05 | |
 | [Kernel](../layers/kernel.md) | 14 | KRN-01 to KRN-04, 06, 07, 09 to 13 | KRN-14 | KRN-05, 08 |
 | [Telemetry](../layers/telemetry.md) | 9 | | TEL-01 to TEL-03, 06, 08, 09 | TEL-04, 05, 07 |
 | [Intent](../layers/intent.md) | 13 | INT-03, 04, 06, 07, 08, 11, 12 | INT-01, 02, 05, 10 | INT-09, 13 |

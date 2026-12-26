@@ -65,11 +65,11 @@ The web service needs the stock level, from a service in the same cluster.
 ```mermaid
 sequenceDiagram
 
-  participant 59 as Cluster deployment<br />[Container: Flux]
+  participant 61 as Cluster deployment<br />[Container: Flux]
   participant 25 as Service mesh<br />[Container: Cilium, Envoy]
   participant 5 as Protected workloads<br />[Software System]
 
-  59->>25: Applied the list of callers and paths earlier<br />[Kubernetes API]
+  61->>25: Applied the list of callers and paths earlier<br />[Kubernetes API]
   5->>25: The web service asks for the stock level<br />[HTTP]
   25->>5: Passes the call to the stock service, if it is listed<br />[HTTP]
 ```
@@ -89,12 +89,12 @@ sequenceDiagram
 
   participant 16 as SPIRE cluster server<br />[Container: SPIRE, Controller Manager]
   participant 15 as SPIRE root server<br />[Container: SPIRE]
-  participant 59 as Cluster deployment<br />[Container: Flux]
+  participant 61 as Cluster deployment<br />[Container: Flux]
   participant 19 as Service proxy<br />[Container: Envoy]
   participant 17 as SPIRE agent<br />[Container: SPIRE]
 
   16->>15: Gets a signing certificate for this cluster<br />[gRPC]
-  59->>16: Registers which workload gets which name<br />[Kubernetes API]
+  61->>16: Registers which workload gets which name<br />[Kubernetes API]
   19->>17: Asks who am I<br />[SDS, Unix socket]
   17->>16: Proves the node, and requests the identity<br />[gRPC]
   19->>17: Receives a certificate that expires in hours<br />[SDS, Unix socket]
@@ -119,12 +119,12 @@ sequenceDiagram
   participant 19 as Service proxy<br />[Container: Envoy]
   participant 13 as Outbound proxy<br />[Container: Envoy]
   participant 8 as External services<br />[Software System]
-  participant 34 as Telemetry collector<br />[Container: OpenTelemetry Collector]
+  participant 36 as Telemetry collector<br />[Container: OpenTelemetry Collector]
 
   5->>19: Calls an outside service<br />[HTTP, local]
   19->>13: Forwards the call over mutual TLS<br />[HTTPS, mTLS]
   13->>8: Connects, if this service may use this destination<br />[HTTPS]
-  13->>34: Reports a refused destination<br />[JSON, local file]
+  13->>36: Reports a refused destination<br />[JSON, local file]
 ```
 
 <!-- /c4:OutboundCall -->
@@ -158,20 +158,20 @@ An engineer needs a new rule between two zones. No person ever types it into a f
 sequenceDiagram
 
   actor 2 as Engineer<br />[Person]
-  participant 47 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
-  participant 48 as Intent exporter<br />[Container: Rust, not written yet]
-  participant 52 as Policy source of truth<br />[Container: Forgejo]
-  participant 54 as Build and test runners<br />[Container: Forgejo Runner]
-  participant 56 as Network validation<br />[Container: Batfish]
+  participant 49 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
+  participant 50 as Intent exporter<br />[Container: Rust, not written yet]
+  participant 54 as Policy source of truth<br />[Container: Forgejo]
+  participant 56 as Build and test runners<br />[Container: Forgejo Runner]
+  participant 58 as Network validation<br />[Container: Batfish]
   actor 3 as Approver<br />[Person]
 
-  2->>47: Saves a new rule<br />[HTTPS]
-  47->>48: Notifies<br />[Webhook, HTTPS]
-  48->>47: Reads the intent<br />[REST or GraphQL]
-  48->>52: Opens a pull request with a fixed version<br />[HTTPS]
-  52->>54: Starts the checks<br />[HTTPS, polled by the runner]
-  54->>56: Tests the rendered rules<br />[API]
-  3->>52: Approves that version<br />[HTTPS]
+  2->>49: Saves a new rule<br />[HTTPS]
+  49->>50: Notifies<br />[Webhook, HTTPS]
+  50->>49: Reads the intent<br />[REST or GraphQL]
+  50->>54: Opens a pull request with a fixed version<br />[HTTPS]
+  54->>56: Starts the checks<br />[HTTPS, polled by the runner]
+  56->>58: Tests the rendered rules<br />[API]
+  3->>54: Approves that version<br />[HTTPS]
 ```
 
 <!-- /c4:FirewallPropose -->
@@ -183,18 +183,17 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
 
-  participant 52 as Policy source of truth<br />[Container: Forgejo]
-  participant 55 as Deploy runners<br />[Container: Forgejo Runner]
+  participant 54 as Policy source of truth<br />[Container: Forgejo]
+  participant 57 as Deploy runners<br />[Container: Forgejo Runner]
   participant 18 as Secrets store<br />[Container: OpenBao]
-  participant 57 as Host and device deployment<br />[Container: Ansible]
-  participant 6 as Firewalls and network devices<br />[Software System]
-  participant 47 as Network source of truth<br />[Container: Nautobot, Firewall Models, Golden Config]
+  participant 59 as Host and device deployment<br />[Container: Ansible]
+  participant 28 as Zone firewall<br />[Container: OPNsense]
 
-  52->>55: Starts the deployment of that version<br />[HTTPS, polled by the runner]
-  55->>18: Gets a credential for this job<br />[HTTPS]
-  55->>57: Deploys that version<br />[CLI]
-  57->>6: Configures the firewall<br />[SSH, NETCONF]
-  47->>6: Compares later, and reports drift<br />[SSH, NETCONF]
+  54->>57: Starts the deployment of that version<br />[HTTPS, polled by the runner]
+  57->>18: Gets a credential for this job<br />[HTTPS]
+  57->>59: Deploys that version<br />[CLI]
+  59->>28: Configures the firewall<br />[HTTPS]
+  59->>28: Compares later, and reports drift<br />[HTTPS]
 ```
 
 <!-- /c4:FirewallDeploy -->
@@ -202,8 +201,8 @@ sequenceDiagram
 Three details carry the safety:
 
 1. **The version is frozen.** What the approver reads is exactly what is deployed, even if someone edits Nautobot in the meantime (INT-04).
-2. **Batfish tests before anyone reads.** It calculates what the new rules would allow, without touching a device, on platforms that it supports.
-3. **Nautobot looks again later.** A rule that somebody changed by hand shows up as drift within a day (INT-05).
+2. **Batfish tests before anyone reads.** It calculates what the new rules would allow, without touching a device, on platforms that it supports. OPNsense is not one of them, so this check is an [open point](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md#verification).
+3. **Ansible looks again later.** It compares without changing anything. A rule that somebody changed by hand shows up as drift within a day (INT-05).
 
 ## 6.6 New software, or a new policy
 
@@ -217,19 +216,19 @@ The road is the same for an application, a policy for Cilium and a rule in OPA. 
 sequenceDiagram
 
   actor 2 as Engineer<br />[Person]
-  participant 52 as Policy source of truth<br />[Container: Forgejo]
-  participant 54 as Build and test runners<br />[Container: Forgejo Runner]
-  participant 28 as Build checks<br />[Container: Gitleaks, Trivy, cosign]
+  participant 54 as Policy source of truth<br />[Container: Forgejo]
+  participant 56 as Build and test runners<br />[Container: Forgejo Runner]
+  participant 30 as Build checks<br />[Container: Gitleaks, Trivy, cosign]
   actor 3 as Approver<br />[Person]
   participant 18 as Secrets store<br />[Container: OpenBao]
-  participant 53 as Artefact registry<br />[Container: Forgejo packages]
+  participant 55 as Artefact registry<br />[Container: Forgejo packages]
 
-  2->>52: Proposes a change<br />[Git, HTTPS]
-  52->>54: Starts the checks<br />[HTTPS, polled by the runner]
-  54->>28: Looks for secrets and vulnerabilities<br />[CLI]
-  3->>52: Approves the change<br />[HTTPS]
-  28->>18: Requests a signature<br />[HTTPS]
-  54->>53: Stores the signed artefact<br />[OCI, HTTPS]
+  2->>54: Proposes a change<br />[Git, HTTPS]
+  54->>56: Starts the checks<br />[HTTPS, polled by the runner]
+  56->>30: Looks for secrets and vulnerabilities<br />[CLI]
+  3->>54: Approves the change<br />[HTTPS]
+  30->>18: Requests a signature<br />[HTTPS]
+  56->>55: Stores the signed artefact<br />[OCI, HTTPS]
 ```
 
 <!-- /c4:SoftwareBuild -->
@@ -241,14 +240,14 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
 
-  participant 59 as Cluster deployment<br />[Container: Flux]
-  participant 53 as Artefact registry<br />[Container: Forgejo packages]
-  participant 29 as Admission control<br />[Container: Kyverno]
+  participant 61 as Cluster deployment<br />[Container: Flux]
+  participant 55 as Artefact registry<br />[Container: Forgejo packages]
+  participant 31 as Admission control<br />[Container: Kyverno]
   participant 5 as Protected workloads<br />[Software System]
 
-  59->>53: Pulls it and verifies the signature<br />[OCI, HTTPS]
-  59->>29: Applies policy in the cluster<br />[Kubernetes API]
-  29->>5: Admits the signed image<br />[Admission webhook]
+  61->>55: Pulls it and verifies the signature<br />[OCI, HTTPS]
+  61->>31: Applies policy in the cluster<br />[Kubernetes API]
+  31->>5: Admits the signed image<br />[Admission webhook]
 ```
 
 <!-- /c4:SoftwareDeploy -->
@@ -266,28 +265,28 @@ An attacker finds a flaw in a web application and tries to start a shell. The WA
 ```mermaid
 sequenceDiagram
 
-  participant 30 as Runtime enforcement<br />[Container: Tetragon, eBPF]
+  participant 32 as Runtime enforcement<br />[Container: Tetragon, eBPF]
   participant 5 as Protected workloads<br />[Software System]
-  participant 34 as Telemetry collector<br />[Container: OpenTelemetry Collector]
-  participant 33 as Flow observer<br />[Container: Hubble]
-  participant 35 as Telemetry sender<br />[Container: Envoy]
-  participant 36 as Telemetry entrance<br />[Container: Envoy]
-  participant 37 as Telemetry gateway<br />[Container: OpenTelemetry Collector]
-  participant 39 as Log store<br />[Container: VictoriaLogs]
-  participant 43 as Event correlation<br />[Container: Wazuh]
-  participant 45 as Team messages<br />[Container: Mattermost]
+  participant 36 as Telemetry collector<br />[Container: OpenTelemetry Collector]
+  participant 35 as Flow observer<br />[Container: Hubble]
+  participant 37 as Telemetry sender<br />[Container: Envoy]
+  participant 38 as Telemetry entrance<br />[Container: Envoy]
+  participant 39 as Telemetry gateway<br />[Container: OpenTelemetry Collector]
+  participant 41 as Log store<br />[Container: VictoriaLogs]
+  participant 45 as Event correlation<br />[Container: Wazuh]
+  participant 47 as Team messages<br />[Container: Mattermost]
   actor 4 as Security analyst<br />[Person]
 
-  30->>5: Blocks a shell in a web service<br />[eBPF]
-  30->>34: Writes the event<br />[JSON, local file]
-  33->>34: Writes the related flows<br />[JSON, local file]
-  34->>35: Passes both on, without secrets<br />[OTLP, local]
-  35->>36: Sends them over mutual TLS<br />[OTLP, mTLS]
-  36->>37: Passes them on, because the sender is listed<br />[OTLP, local]
-  37->>39: Keeps them as evidence<br />[OTLP, HTTPS]
-  37->>43: Hands them over for correlation<br />[JSON, local file]
-  43->>45: Raises one correlated alert<br />[Webhook, HTTPS]
-  45->>4: Notifies a named person<br />[HTTPS]
+  32->>5: Blocks a shell in a web service<br />[eBPF]
+  32->>36: Writes the event<br />[JSON, local file]
+  35->>36: Writes the related flows<br />[JSON, local file]
+  36->>37: Passes both on, without secrets<br />[OTLP, local]
+  37->>38: Sends them over mutual TLS<br />[OTLP, mTLS]
+  38->>39: Passes them on, because the sender is listed<br />[OTLP, local]
+  39->>41: Keeps them as evidence<br />[OTLP, HTTPS]
+  39->>45: Hands them over for correlation<br />[JSON, local file]
+  45->>47: Raises one correlated alert<br />[Webhook, HTTPS]
+  47->>4: Notifies a named person<br />[HTTPS]
 ```
 
 <!-- /c4:AlertFlow -->
@@ -332,6 +331,8 @@ Read the lower half first. The systems that *manage* can stop without stopping a
 | :-- | :-- |
 | Edge gateway | No user gets in, and its events are missing. Run at least two |
 | Outbound proxy | Whatever needs the outside fails. The rest works |
+| Suricata, while it refuses | The traffic that it checks is refused: from the internet, to the internet, and from devices. Users cannot reach the edge gateway, and nothing can be downloaded. Everything else continues. Its alerts are missing |
+| Both zone firewalls | The zones cannot reach each other. Calls inside a cluster continue. Logs wait on each node |
 | Keycloak | People who are signed in continue until their session ends. Nobody new can sign in, administrators included. Keep a tested emergency account |
 | SPIRE server of one cluster | Works until the certificates end, within 4 hours. New programs get no identity |
 | OpenBao | What runs keeps what it holds. Programs that need a secret do not start, and nothing can be signed or deployed |

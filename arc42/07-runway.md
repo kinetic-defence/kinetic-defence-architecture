@@ -177,7 +177,7 @@ Gate 3 is also tried while Perses is stopped: a warning must not depend on the s
 | 1 | Is every system that a scan finds also in Nautobot? | INT-02 |
 | 2 | Is a change by hand on a test device reported within a day? | INT-05, J42 |
 | 3 | Is Nautobot reachable only through private access, and does it hold no device credential? | INT-06, J18 |
-| 4 | Is there a list of the firewall platforms in use, and was each one tried with Capirca, Ansible, Batfish and a Rust client? | ADR-0002, J40, J41 |
+| 4 | Is there a list of the firewall platforms in use, and was each one tried with Capirca, Ansible, Batfish and a Rust client? For OPNsense: does a rule from Nautobot arrive through Ansible, and is a wrong rule found first? | ADR-0002, ADR-0028, J40, J41 |
 
 ### EN8. Watch before blocking
 
@@ -214,7 +214,7 @@ Gate 3 is also tried while Perses is stopped: a warning must not depend on the s
 | | Gate | Checks |
 | :-: | :-- | :-- |
 | 1 | Is one attempt refused for every empty cell of the flow matrix, for a metadata address, and for a direct call to the outside? | NET-01, NET-03, NET-06, EDG-05 |
-| 2 | Does the edge refuse a test attack and too many requests, and has every port one owner of its HTTP rules? | EDG-03, EDG-04, NET-02 |
+| 2 | Does the edge refuse a test attack and too many requests, does Suricata refuse a test pattern, and has every port one owner of its HTTP rules? | EDG-03, EDG-04, NET-02, NET-08, NET-09 |
 | 3 | Are an unsigned image, a shell in a web service, a forbidden write and a container without limits refused, and does nothing new start without Kyverno? | KRN-02, KRN-03, KRN-04, KRN-09 to KRN-13 |
 | 4 | Is each of these refusals in the log store, and do they continue with Nautobot, Forgejo and Flux stopped? | TEL-01, INT-09 |
 
@@ -263,4 +263,4 @@ A runway that is longer than the planes need is waste. These are sensible places
 | Base distribution and kernel for Kairos | EN1 | Whoever builds the environment |
 | Where OpenBao's automatic key lives | EN3 | Maintainer, for the reference |
 | Longest time from attack to alert | EN6 | Whoever answers the alerts |
-| Firewall platforms in scope | EN7 | Whoever builds the environment |
+| Firewall platforms besides OPNsense | EN7 | Whoever builds the environment |

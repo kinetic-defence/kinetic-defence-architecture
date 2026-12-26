@@ -37,6 +37,7 @@ Part of the [arc42 documentation](README.md).
 | AppArmor | A mandatory access control in the Linux kernel. Its rules name file paths. [Explained](08-concepts-explained.md#mandatory-access-control) |
 | Architectural runway | The technical foundation that later work needs, built just ahead of it. [See the runway](07-runway.md) |
 | Artefact | Anything the pipeline produces and stores, such as an image or a policy bundle |
+| Attack pattern | A description of what a known attack looks like in traffic. Often called a *signature*, which here means only the proof of origin of software |
 | Authentication | Proving who someone or something is. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | Authorisation | Deciding what they may do. [Explained](08-concepts-explained.md#authentication-and-authorisation) |
 | Autonomous attacker | A program that chooses its own steps in an attack, usually with AI agents. [Explained](08-concepts-explained.md#testing-the-layers) |
@@ -54,13 +55,16 @@ Part of the [arc42 documentation](README.md).
 | eBPF | A Linux kernel feature that runs small, checked programs inside the kernel. [Explained](08-concepts-explained.md#ebpf-and-the-kernel) |
 | Egress | Traffic that leaves a workload or a zone |
 | Enabler | One piece of the architectural runway. It makes later protection possible |
+| Exception policy | Suricata's setting for what happens to traffic that it cannot check, for example when its memory is full |
 | Fail closed | When a control fails, requests are refused |
 | Fail loud | When a part fails, traffic continues and a person is told |
 | Fail static | When a control fails, the last approved rules stay in force and no new ones are accepted |
 | Fault injection | Stopping a part or cutting a connection on purpose, to see what is left. [Explained](08-concepts-explained.md#testing-the-layers) |
 | GitOps | A controller applies what is in Git, and corrects differences. [Explained](08-concepts-explained.md#policy-as-code-and-gitops) |
+| Firewall | A machine between networks that passes only listed connections. In KINETIC it is OPNsense |
 | Gate | The questions that must be answered with "yes" before the next step starts |
 | Glue code | Code that connects two projects without being a control itself |
+| IDS, IPS | Intrusion detection system, and intrusion prevention system. Both compare traffic with known attack patterns. The first tells, the second also refuses. [Explained](08-concepts-explained.md#detecting-and-preventing-known-attacks) |
 | Image | A complete, fixed copy of a program or an operating system, ready to start |
 | Immutable host image | An operating system that is read-only while it runs, and is replaced as a whole to change it |
 | Intent | What should exist and be allowed, as opposed to what is configured now |

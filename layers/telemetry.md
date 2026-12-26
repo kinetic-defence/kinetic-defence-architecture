@@ -105,6 +105,7 @@ None is implemented or tested yet.
 
 ## Limits
 
+- Zeek and Suricata have different tasks. Zeek records what happened, from a copy of the traffic. Suricata, on the firewall, looks for known attacks and can refuse them ([ADR-0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md)). If the firewall is attacked, Zeek is the witness.
 - Zeek does not see content inside TLS. Encrypted ClientHello also hides the server name.
 - An address match alone is a weak signal. Correlate before blocking automatically.
 - **VictoriaMetrics and VictoriaLogs are open core.** What we use is under Apache-2.0. Long-term support releases and mutual TLS at the stores are only in the paid Enterprise edition, so follow the regular releases and keep the stores behind the gateway.
