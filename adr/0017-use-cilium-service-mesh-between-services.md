@@ -8,6 +8,8 @@ Accepted
 
 Supersedes [3. Cilium owns L3/L4 policy and Envoy owns L7 policy](0003-cilium-owns-l4-envoy-owns-l7.md)
 
+Amended by [39. Let the called service check the identity of its caller](0039-let-the-called-service-check-the-identity-of-its-caller.md)
+
 ## Context
 
 The maintainer rejected [ADR-0013](0013-run-envoy-without-a-service-mesh-first.md) and asked for Cilium Service Mesh rather than Istio. We read this as: use it from the start, not when a trigger is met.

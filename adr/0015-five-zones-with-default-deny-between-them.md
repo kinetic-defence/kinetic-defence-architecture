@@ -6,6 +6,8 @@ Date: 2026-12-24
 
 Accepted
 
+Amended by [34. Reach consoles out of band with Guacamole when identity services are down](0034-reach-consoles-out-of-band-with-guacamole-when-identity-services-are-down.md)
+
 ## Context
 
 NET-01 denies traffic between zones unless it is listed, but no zones were defined. Without them there is no deployment view, no firewall rule and no answer to "what can an attacker reach from here?".

@@ -61,7 +61,10 @@ Debt is something we know is not right yet, and must pay back.
 - ADRs 0002, 0009, 0012 and 0017 were accepted before the tests that they name were done here.
 - Seven joints between products still need a test before anything is built on them. [How the parts connect](08-integration.md) lists them, and the [runway](07-runway.md) says when.
 - ADRs 0023, 0024 and 0026 to 0028 were accepted from documentation. Neither the seed nor the telemetry road has been tried, nor Perses with vmalert, Alertmanager and ntfy, nor SELinux or AppArmor with Kubernetes, Cilium and Tetragon, nor OPNsense with Suricata.
-- Calls inside a cluster carry no certificate until Cilium's ztunnel passes the conditions in [ADR-0017](../adr/0017-use-cilium-service-mesh-between-services.md). Review them with each Cilium release.
+- ADRs 0030, 0033, 0034, 0038 and 0039 were accepted from documentation. Whether NetBird can be closed for its own passwords is not tested. Whether midPoint can create the client of an AI agent in Keycloak, without rights over other clients, is not tested. Whether SPIRE can stop for an hour, and whether Keycloak can issue a token for the next service, is not tested.
+- The deployment view, the flow matrix and the C4 model do not show the second Keycloak of ADR-0030 or the island of ADR-0034 yet.
+- The layers, requirements, flows and the C4 model still describe calls inside a cluster as ADR-0017 did, before [ADR-0039](../adr/0039-let-the-called-service-check-the-identity-of-its-caller.md) changed it.
+- Calls inside a cluster carry no proof of the caller until ADR-0039 is built.
 - When ztunnel is switched on, its names differ from the ones in ADR-0014, and one of the two must change.
 - SPIRE Controller Manager is labelled pre-production by its own project ([ADR-0014](../adr/0014-one-spiffe-trust-domain-per-environment.md)).
 - The handover of events from the Collector to Wazuh 5 is not verified ([ADR-0018](../adr/0018-collect-telemetry-with-the-opentelemetry-collector.md#verification)).

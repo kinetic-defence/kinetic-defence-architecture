@@ -58,6 +58,28 @@ The important word is **independent**. Two controls that share a password, a pro
 
 **What it does not do:** more layers also mean more to run and more to misconfigure. A control that nobody maintains is not a layer.
 
+### The picture: slices of cheese
+
+James Reason, who studied accidents, compared protective layers with [slices of Swiss cheese](https://pmc.ncbi.nlm.nih.gov/articles/PMC1117770/). Each slice has holes. Harm is done only when the holes of all slices line up.
+
+![Three rows of cheese slices: an attack that is stopped, a trust chain that passes, and the same chain closed by moving one slice](../assets/diagrams/slices-of-cheese.svg)
+
+1. **An attack** looks for holes. It passes one slice, perhaps two, and meets solid cheese in the next.
+2. **A trust chain** is a hole that we make on purpose, through every slice, for one identity and one task. The device, the sign-in and the gateway must all agree. If one does not, there is no way through.
+3. **A suspension** moves one slice. The chain is closed there, whatever the other slices say. It can be any slice on the way: the device, the private network, the sign-in, the gateway or the service. To trust again is to move the slice back, after a new proof ([ADR-0029](../adr/0029-suspend-a-suspect-identity-until-it-is-reauthorised.md), proposed).
+
+Reason adds that the holes of real layers open, shut and move all the time. So three things follow for KINETIC:
+
+- **Slices must not be cut from the same piece.** If two depend on one password or one product, their holes line up. This is why *independent* matters.
+- **No stack is proof against everything.** The holes can still line up. More slices make it rare, and do not make it impossible. That is why Telemetry watches, and why the layers are [tested](#testing-the-layers) with the first one switched off.
+- **Every trust chain is a hole.** It should be narrow, for one task, and close by itself after a short time.
+
+### The aim: to stay in control, not to be a fortress
+
+The aim is not one hard wall. It is to survive a break-in without losing everything, and to decide what happens next. Think of a castle with an outer courtyard and several inner ones. Whoever breaks the first gate has not won. They stand in a yard, are seen, and need another key for the next gate.
+
+Every gate costs the attacker time, and shows us something. That matters most against attackers who use many AI agents: when one hole closes, they look for the next at once. If we see where they look, we can be there first. [ADR-0036](../adr/0036-slow-watch-and-steer-an-intruder-instead-of-only-refusing.md) proposes to do this on purpose, also with decoys, which are paths that lead nowhere.
+
 ## Zero trust
 
 **The problem.** Networks used to have a trusted inside and an untrusted outside. An attacker who got inside, through one laptop or one server, was trusted too.
@@ -79,6 +101,8 @@ flowchart LR
 Two roles matter in this picture. The **enforcement point** stops or passes a request. The **decision point** knows the rules. Keeping them apart means that rules can change without touching what enforces them.
 
 **In KINETIC:** Cilium and Envoy enforce, and Open Policy Agent (OPA) decides where a rule needs data. See [Control](../layers/control.md).
+
+**It holds for the guards too.** Keycloak answers sign-ins, and that is all it may do. If it suddenly calls somewhere else, it is a suspect like any other. The old saying is "trust, but verify". Zero trust drops the first half: verify, every time ([ADR-0038](../adr/0038-trust-nothing-by-itself-and-act-when-anything-leaves-its-declared-role.md)).
 
 **What it does not do:** zero trust is a way to design, not a product. It does not say that people are dishonest.
 

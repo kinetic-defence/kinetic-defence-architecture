@@ -209,7 +209,7 @@ So the form is not the problem, and we can use the new one. The gap is on the ho
 
 **Answer:** a third group, *release runners*. They build and sign only from the protected branch, on hosts that never saw a proposed change. OpenBao enforces it: the token from Forgejo [names the branch and the workflow](https://forgejo.org/docs/latest/user/actions/security-openid-connect/), and a job of a pull request gets a token that says so. The test confirmed it: only the release workflow on the protected branch got a credential. Another workflow, another branch, a pull request and `pull_request_target` were refused, and a pull request from a fork was offered no token.
 
-The test also showed what the role must name. A role without the workflow file let another workflow sign in. In Forgejo 15.0.15, the field `ref_protected` said "false" for a protected branch, and `pull_request_target` carried the same `sub` as an approved change, so neither can be relied on alone. **Still to write:** a short decision record that adds the third group to ADR-0012.
+The test also showed what the role must name. A role without the workflow file let another workflow sign in. In Forgejo 15.0.15, the field `ref_protected` said "false" for a protected branch, and `pull_request_target` carried the same `sub` as an approved change, so neither can be relied on alone. [ADR-0037](../adr/0037-treat-every-change-as-hostile-until-it-has-passed-the-gates.md), proposed, adds the third group to ADR-0012.
 
 The open question of ADR-0012 also looks better now: an [independent example](https://eyenx.ch/2026/08/26/forgejo-actions-jwt-id-tokens-for-openbao/) of Forgejo signing in to OpenBao was published in August 2026, and our own test worked too.
 

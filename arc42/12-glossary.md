@@ -68,6 +68,7 @@ Part of the [arc42 documentation](README.md).
 | Image | A complete, fixed copy of a program or an operating system, ready to start |
 | Immutable host image | An operating system that is read-only while it runs, and is replaced as a whole to change it |
 | Intent | What should exist and be allowed, as opposed to what is configured now |
+| Intentional architecture | The part of a design that is decided on purpose, before building. [See the page](04-intentional-architecture.md) |
 | Joint | A place where one product must understand another. [See how the parts connect](08-integration.md) |
 | Kernel | The core of an operating system, which every program must ask for files, memory and network. [Explained](08-concepts-explained.md#ebpf-and-the-kernel) |
 | L3/L4, L7 | Network layers. L3/L4 is about addresses and ports, L7 about the content of requests such as HTTP. [Explained](08-concepts-explained.md#layers-3-4-and-7-of-the-network) |

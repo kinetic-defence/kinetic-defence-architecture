@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Layers as slices of cheese</title>
+<desc id="d">Three rows of the same five slices, each with holes. In the first, an attack passes two slices and is stopped by the third, because the holes do not line up. In the second, a trust chain is a planned hole through all five slices to the resource. In the third, the gateway slice has moved, and the same chain is closed there.</desc>
+<rect x="1" y="1" width="1198" height="718" rx="10" fill="#F6F8FA" stroke="#CBD5E1" stroke-width="2"/>
+<defs><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B91C1C"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F766E"/></marker></defs>
+<text x="287.0" y="34" font-size="15" fill="#162436" text-anchor="middle" font-weight="700">End-user device</text>
+<text x="447.0" y="34" font-size="15" fill="#162436" text-anchor="middle" font-weight="700">Private network</text>
+<text x="607.0" y="34" font-size="15" fill="#162436" text-anchor="middle" font-weight="700">Sign-in</text>
+<text x="767.0" y="34" font-size="15" fill="#162436" text-anchor="middle" font-weight="700">Gateway</text>
+<text x="927.0" y="34" font-size="15" fill="#162436" text-anchor="middle" font-weight="700">Service</text>
+<text x="24" y="126" font-size="18" fill="#162436" text-anchor="start" font-weight="700">Attack</text>
+<text x="24" y="150" font-size="14" fill="#475569" text-anchor="start">Some holes, but</text>
+<text x="24" y="170" font-size="14" fill="#475569" text-anchor="start">not in line</text>
+<rect x="250" y="60" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="272" cy="88" r="11" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="304" cy="180" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="287" cy="135" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="410" y="60" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="460" cy="90" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="432" cy="182" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="447" cy="135" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="570" y="60" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="594" cy="94" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="622" cy="178" r="13" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="730" y="60" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="782" cy="92" r="11" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="750" cy="180" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="890" y="60" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="912" cy="90" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="944" cy="184" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<line x1="205" y1="135" x2="566" y2="135" stroke="#B91C1C" stroke-width="5" marker-end="url(#r)"/>
+<rect x="1020" y="105" width="150" height="60" rx="10" fill="#475569"/>
+<text x="1095" y="141" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">Resource</text>
+<text x="1095" y="188" font-size="14" fill="#162436" text-anchor="middle">not reached</text>
+<text x="24" y="356" font-size="18" fill="#162436" text-anchor="start" font-weight="700">Trust chain</text>
+<text x="24" y="380" font-size="14" fill="#475569" text-anchor="start">A planned hole</text>
+<text x="24" y="400" font-size="14" fill="#475569" text-anchor="start">through every slice</text>
+<rect x="250" y="290" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="272" cy="318" r="11" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="304" cy="410" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="287" cy="365" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="410" y="290" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="460" cy="320" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="432" cy="412" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="447" cy="365" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="570" y="290" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="594" cy="324" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="622" cy="408" r="13" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="607" cy="365" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="730" y="290" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="782" cy="322" r="11" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="750" cy="410" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="767" cy="365" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="890" y="290" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="912" cy="320" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="944" cy="414" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="927" cy="365" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<line x1="205" y1="365" x2="1006" y2="365" stroke="#0F766E" stroke-width="5" marker-end="url(#g)"/>
+<rect x="1020" y="335" width="150" height="60" rx="10" fill="#0F766E"/>
+<text x="1095" y="371" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">Resource</text>
+<text x="1095" y="418" font-size="14" fill="#162436" text-anchor="middle">reached</text>
+<text x="24" y="591" font-size="18" fill="#162436" text-anchor="start" font-weight="700">Suspended</text>
+<text x="24" y="615" font-size="14" fill="#475569" text-anchor="start">One slice moved,</text>
+<text x="24" y="635" font-size="14" fill="#475569" text-anchor="start">the chain is closed</text>
+<rect x="250" y="525" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="272" cy="553" r="11" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="304" cy="645" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="287" cy="600" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="410" y="525" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="460" cy="555" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="432" cy="647" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="447" cy="600" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="570" y="525" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="594" cy="559" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="622" cy="643" r="13" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="607" cy="600" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="730" y="491" width="74" height="150" rx="12" fill="#F59E0B" stroke="#162436" stroke-width="2"/>
+<circle cx="782" cy="523" r="11" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="750" cy="611" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="767" cy="566" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<rect x="890" y="525" width="74" height="150" rx="12" fill="#FCD34D" stroke="#162436" stroke-width="2"/>
+<circle cx="912" cy="555" r="12" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="944" cy="649" r="10" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<circle cx="927" cy="600" r="14" fill="#FFFFFF" stroke="#162436" stroke-width="1.5"/>
+<line x1="205" y1="600" x2="726" y2="600" stroke="#0F766E" stroke-width="5" marker-end="url(#g)"/>
+<rect x="1020" y="570" width="150" height="60" rx="10" fill="#475569"/>
+<text x="1095" y="606" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">Resource</text>
+<text x="1095" y="653" font-size="14" fill="#162436" text-anchor="middle">not reached</text>
+<text x="767.0" y="700" font-size="14" fill="#162436" text-anchor="middle" font-weight="700">moved</text>
+</svg>

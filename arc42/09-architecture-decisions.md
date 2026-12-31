@@ -51,10 +51,21 @@ Each important decision has an **architecture decision record** (ADR): a short n
 | [0026](../adr/0026-confine-programs-with-selinux-or-apparmor.md) | Confine programs with SELinux or AppArmor, as the host's distribution does | Accepted |
 | [0027](../adr/0027-show-telemetry-with-perses-and-alert-with-vmalert.md) | Show telemetry with Perses, and raise alerts with vmalert and Alertmanager | Accepted |
 | [0028](../adr/0028-guard-the-zone-borders-with-opnsense-and-suricata.md) | Guard the zone borders with OPNsense, and look for known attacks there with Suricata | Accepted |
+| [0029](../adr/0029-suspend-a-suspect-identity-until-it-is-reauthorised.md) | Suspend a suspect identity until it is reauthorised | Proposed |
+| [0030](../adr/0030-separate-everyday-privileged-and-root-access-into-three-trust-chains.md) | Separate everyday, privileged and root access into three trust chains | Accepted |
+| [0031](../adr/0031-govern-the-identities-of-people-and-ai-agents-with-midpoint.md) | Govern the identities of people and AI agents with midPoint | Proposed |
+| [0032](../adr/0032-give-end-user-devices-their-own-identity-starting-with-linux-administrator-workstations.md) | Give end-user devices their own identity, starting with Linux administrator workstations | Proposed |
+| [0033](../adr/0033-separate-identity-management-from-access-management.md) | Separate identity management from access management | Accepted |
+| [0034](../adr/0034-reach-consoles-out-of-band-with-guacamole-when-identity-services-are-down.md) | Reach consoles out of band with Guacamole when identity services are down | Accepted |
+| [0035](../adr/0035-judge-each-product-by-the-capability-that-it-provides.md) | Judge each product by the capability that it provides | Proposed |
+| [0036](../adr/0036-slow-watch-and-steer-an-intruder-instead-of-only-refusing.md) | Slow, watch and steer an intruder instead of only refusing | Proposed |
+| [0037](../adr/0037-treat-every-change-as-hostile-until-it-has-passed-the-gates.md) | Treat every change as hostile until it has passed the gates | Proposed |
+| [0038](../adr/0038-trust-nothing-by-itself-and-act-when-anything-leaves-its-declared-role.md) | Trust nothing by itself, and act when anything leaves its declared role | Accepted |
+| [0039](../adr/0039-let-the-called-service-check-the-identity-of-its-caller.md) | Let the called service check the identity of its caller | Accepted |
 
 ### How they depend on each other
 
-An arrow means "makes sense only with". All of these are accepted. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
+An arrow means "makes sense only with". Green is accepted, and grey with a dashed border is proposed. The superseded 0003 and the rejected 0013 are left out. If a decision changes, look at what points to it.
 
 ```mermaid
 flowchart BT
@@ -100,16 +111,64 @@ flowchart BT
     A28 --> A2
     A28 --> A16
     A28 --> A24
+    A29["0029 proposed<br/>Suspend until<br/>reauthorised"] --> A27
+    A29 --> A15
+    A29 --> A14
+    A29 --> A16
+    A29 --> A7
+    A30["0030<br/>Three trust chains"] --> A1
+    A30 --> A15
+    A30 --> A14
+    A31["0031 proposed<br/>midPoint"] --> A30
+    A31 --> A2
+    A31 --> A6
+    A29 --> A30
+    A33["0033<br/>Identity apart<br/>from access"] --> A1
+    A30 --> A33
+    A31 --> A33
+    A29 --> A33
+    A32["0032 proposed<br/>Device identity"] --> A33
+    A32 --> A30
+    A32 --> A29
+    A32 --> A14
+    A32 --> A24
+    A34["0034<br/>Guacamole,<br/>out of band"] --> A15
+    A34 --> A16
+    A34 --> A30
+    A34 --> A33
+    A34 --> A27
+    A35["0035 proposed<br/>Capability first"] --> A6
+    A35 --> A22
+    A35 --> A16
+    A36["0036 proposed<br/>Slow, watch, steer"] --> A29
+    A36 --> A15
+    A36 --> A22
+    A36 --> A27
+    A37["0037 proposed<br/>Hostile until<br/>proven"] --> A12
+    A37 --> A11
+    A37 --> A25
+    A37 --> A29
+    A38["0038<br/>Declared roles"] --> A1
+    A38 --> A16
+    A38 --> A26
+    A39["0039<br/>Service checks<br/>its caller"] --> A38
+    A39 --> A17
+    A39 --> A14
+    A39 --> A16
+    A33 --> A38
+    A29 --> A38
+    classDef p fill:#475569,stroke:#A5C0FF,color:#FFFFFF,stroke-dasharray:5 4
+    class A29,A31,A32,A35,A36,A37 p
     classDef k fill:#1D4ED8,stroke:#162436,color:#FFFFFF
     classDef n fill:#475569,stroke:#162436,color:#FFFFFF
     classDef d fill:#162436,stroke:#A5C0FF,color:#FFFFFF
     classDef h fill:#0F766E,stroke:#162436,color:#FFFFFF
-    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22,A23,A24,A25,A26,A27,A28 h
+    class A1,A2,A4,A5,A6,A7,A8,A9,A10,A11,A12,A14,A15,A16,A17,A18,A19,A20,A21,A22,A23,A24,A25,A26,A27,A28,A30,A33,A34,A38,A39 h
 ```
 
-None is left to decide. 0028 answers the question of 0002 about firewall platforms. 0027 changes one point of 0019: who shows, and who warns. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
+**Six are left to decide:** 0029, 0031, 0032, and 0035 to 0037. Decide 0031 first, then 0029, 0032 and 0036. 0035 stands alone, and most of 0037 can be decided without the others. 0028 answers the question of 0002 about firewall platforms. 0027 changes one point of 0019: who shows, and who warns. 0039 carries out 0038, and changes 0017: the called service checks its caller, and Cilium is the fallback. 0034 adds one named exception to the five zones of 0015. The [runway](07-runway.md#decisions-that-the-runway-waits-for) lists other choices that it still waits for. 0017 takes the place of both 0003 and 0013.
 
-0002, 0009, 0012, 0017 to 0020 and 0022 to 0028 were accepted with tests still open. Each record names them under Verification.
+0002, 0009, 0012, 0017 to 0020, 0022 to 0028, 0030, 0033, 0034, 0038 and 0039 were accepted with tests still open. Each record names them under Verification.
 
 ## 9.2 What a status means
 

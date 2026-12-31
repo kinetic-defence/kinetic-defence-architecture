@@ -14,7 +14,7 @@ This repository holds the architecture: principles, requirements, decisions, C4 
 - **Next: examples to try.** Once the prototype can demonstrate the architecture, tangible examples that people can try out will be released.
 - **Ambition: the missing glue code.** We also aim to build all the glue code for integrations that are not in place today. [Where our own code is needed](arc42/08-integration.md#where-our-own-code-is-needed) lists what we have found so far.
 
-The design is a first draft, 26 December 2026. The maintainer has decided on all 28 ADRs: 26 are accepted, 0003 is superseded and 0013 is rejected. Some connections were [tried on throwaway machines](arc42/08-integration.md#what-the-first-test-showed).
+The design is a first draft, 26 December 2026. The maintainer has decided on ADRs 0001 to 0028, 0030, 0033, 0034, 0038 and 0039: 31 are accepted, 0003 is superseded and 0013 is rejected. ADRs 0029, 0031, 0032 and 0035 to 0037 are proposed. Only the runway shows where they would fit. Some connections were [tried on throwaway machines](arc42/08-integration.md#what-the-first-test-showed).
 
 ## Principles
 

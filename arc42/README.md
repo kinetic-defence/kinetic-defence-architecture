@@ -43,7 +43,7 @@ flowchart LR
 | [1. Introduction and goals](01-introduction-and-goals.md) | The problem, the answer on one page, and what matters most |
 | [2. Constraints](02-constraints.md) | What the design had to accept |
 | [3. Context and scope](03-context-and-scope.md) | Who and what is around KINETIC, and what it leaves out |
-| [4. Solution strategy](04-solution-strategy.md) | The seven layers, nine principles, and the choices behind them |
+| [4. Solution strategy](04-solution-strategy.md) | The seven layers, nine principles, and the choices behind them. Proposed: the [intentional architecture](04-intentional-architecture.md), the whole on one page |
 | [5. Building block view](05-building-block-view.md) | The parts of each layer, drawn |
 | [6. Runtime view](06-runtime-view.md) | Requests, identities, changes and alerts, step by step, and what happens when a part stops |
 | [7. Deployment view](07-deployment-view.md) | Five zones, who may talk to whom, the build order, and the [architectural runway](07-runway.md) under it |
